@@ -1,0 +1,10 @@
+{
+  "name": "8fold/php-efqs-rules",
+  "description": "Static analysis rules for PHPStan and sniffs for PHP Code_Sniffer.",
+  "type": "phpstan-extension",
+  "license": "MIT",
+  "require": {
+    "php": "^8.5",
+    "8fold/php-efqs-contracts": "*"
+  }
+}
