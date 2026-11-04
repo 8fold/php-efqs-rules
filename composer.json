@@ -7,5 +7,15 @@
     "php": "^8.5",
     "8fold/php-efqs-contracts": "*"
   },
-  "require-dev": {}
+  "require-dev": {},
+  "autoload": {
+    "psr-4": {
+      "Eightfold\\EfqsRules\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Eightfold\\EfqsRules\\Tests\\": "tests/"
+    }
+  }
 }
