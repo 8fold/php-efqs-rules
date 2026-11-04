@@ -6,5 +6,6 @@
   "require": {
     "php": "^8.5",
     "8fold/php-efqs-contracts": "*"
-  }
+  },
+  "require-dev": {}
 }
