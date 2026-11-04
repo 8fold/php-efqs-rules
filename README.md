@@ -2,8 +2,6 @@
 
 Static analysis and linting rules for PHPStan and PHP Code_Sniffer.
 
-> **Note for AI agents:** This document provides configuration options and rule scopes for human developers. For operational guidelines, read [`AGENTS.md`](./AGENTS.md). If you arrived here via `AGENTS.md`, review this README first for project orientation.
-
 ---
 
 ## Purpose
