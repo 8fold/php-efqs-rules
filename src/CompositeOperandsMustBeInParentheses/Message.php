@@ -16,7 +16,7 @@ final class Message
     public static function tip(string $operator, string $enclosing): string
     {
         return <<<MESSAGE
-        `{$operator}` binds more tightly than `{$enclosing}`; parentheses make that evaluation order visible.
+        `{$operator}` binds more tightly than `{$enclosing}`; parentheses make the intended grouping explicit.
         MESSAGE;
     }
 
