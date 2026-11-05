@@ -6,6 +6,7 @@ namespace Eightfold\EfqsRules\Tests\CompositeOperandsMustBeInParentheses;
 
 /** @return list<bool> */
 function noncompliantCases(
+    object $subject,
     bool $isReady,
     bool $hasAccess,
     bool $isAdmin,
@@ -27,6 +28,9 @@ function noncompliantCases(
     // The comparison may remain ungrouped, but the mixed logical group may not.
     $adultOrAdmin = $age >= 18 && $hasAccess || $isAdmin;
 
+    // An instanceof expression used as a logical operand must be grouped.
+    $typeAndAccess = $subject instanceof \stdClass && $hasAccess;
+
     // The inner disjunction still contains an ungrouped conjunction.
     $innerMixed = $isReady && ($hasAccess || $isAdmin && $isVerified);
 
@@ -42,14 +46,23 @@ function noncompliantCases(
         $condition = false;
     }
 
+    // Mixed word operators require grouping just like symbolic logical operators.
+    if ($isReady and $hasAccess or $isAdmin) {
+        $wordOperatorCondition = true;
+    } else {
+        $wordOperatorCondition = false;
+    }
+
     return [
         $readyOrAdmin,
         $adminOrReady,
         $wholeExpression,
         $oneGroup,
         $adultOrAdmin,
+        $typeAndAccess,
         $innerMixed,
         $multiline,
         $condition,
+        $wordOperatorCondition,
     ];
 }

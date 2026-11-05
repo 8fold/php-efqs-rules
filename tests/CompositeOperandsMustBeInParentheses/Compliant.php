@@ -6,6 +6,7 @@ namespace Eightfold\EfqsRules\Tests\CompositeOperandsMustBeInParentheses;
 
 /** @return list<bool|string|list<bool>> */
 function compliantCases(
+    object $subject,
     bool $isReady,
     bool $hasAccess,
     bool $isAdmin,
@@ -37,6 +38,9 @@ function compliantCases(
     // The comparison remains ungrouped inside an explicitly grouped conjunction.
     $adultOrAdmin = ($age >= 18 && $hasAccess) || $isAdmin;
 
+    // An instanceof expression used as a logical operand is grouped independently.
+    $typeAndAccess = ($subject instanceof \stdClass) && $hasAccess;
+
     // Separate array elements are independent expressions, not one mixed chain.
     $independent = [$isReady && $hasAccess, $isAdmin || $isVerified];
 
@@ -65,6 +69,7 @@ function compliantCases(
         $groupedChain,
         $adultWithAccess,
         $adultOrAdmin,
+        $typeAndAccess,
         $independent,
         $operatorText,
         $multiline,
