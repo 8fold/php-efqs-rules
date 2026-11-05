@@ -34,10 +34,8 @@ final class PHPCSSniffTest extends TestCase
     #[Test]
     #[Group('phpcs')]
     #[DataProvider('sourceCases')]
-    public function file_level_detection_reports_once_and_respects_suppressions(
-        string $source,
-        int $expected,
-    ): void {
+    public function file_level_detection_reports_once(string $source, int $expected): void
+    {
         [$ruleset, $config] = self::configuration();
         $file = new DummyFile($source, $ruleset, $config);
         $file->process();
@@ -55,14 +53,40 @@ final class PHPCSSniffTest extends TestCase
                 2,
             ],
             'short echo tags are analyzed' => ['<?= $a && $b || $c ?>', 1],
-            'code-specific suppression is honored' => [
-                '<?php // phpcs:disable ' . self::CODE . "\n" . '$a && $b || $c;',
-                0,
-            ],
-            'selective suppression leaves other violations visible' => [
-                '<?php // phpcs:ignore ' . self::CODE . "\n" . '$a && $b || $c;' . "\n" . '$d && $e || $f;',
-                1,
-            ],
+        ];
+    }
+
+    /**
+     * PHPCS limitation: a sniff cannot refuse suppression, so MUST enforcement
+     * depends on the run disabling annotations.
+     */
+    #[Test]
+    #[Group('phpcs')]
+    #[DataProvider('suppressionCases')]
+    public function suppressions_apply_only_while_annotations_are_enabled(
+        string $source,
+        bool $annotations,
+        int $expected,
+    ): void {
+        [$ruleset, $config] = self::configuration();
+        $config->annotations = $annotations;
+        $file = new DummyFile($source, $ruleset, $config);
+        $file->process();
+
+        parent::assertSame($expected, $file->getErrorCount());
+    }
+
+    /** @return array<string, array{string, bool, int}> */
+    public static function suppressionCases(): array
+    {
+        $disabled = '<?php // phpcs:disable ' . self::CODE . "\n" . '$a && $b || $c;';
+        $ignored = '<?php // phpcs:ignore ' . self::CODE . "\n" . '$a && $b || $c;' . "\n" . '$d && $e || $f;';
+
+        return [
+            'disable annotation suppresses by default' => [$disabled, true, 0],
+            'ignore annotation suppresses its line by default' => [$ignored, true, 1],
+            'disabled annotations enforce the convention' => [$disabled, false, 1],
+            'disabled annotations report every ignored line' => [$ignored, false, 2],
         ];
     }
 

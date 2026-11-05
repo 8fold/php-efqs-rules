@@ -29,6 +29,14 @@ Rules can be registered piecemeal in your project's `phpstan.neon` or `phpcs.xml
 
 `CompositeOperandsMustBeInParentheses` has a convention-local detector shared by PHPStan and PHPCS. The detector parses PHP expressions and checks the original tokens for parentheses around mixed logical operands and `instanceof` operands. It returns raw violations; neither analyzer needs the other's run or report.
 
-The [PHPStan adapter](src/CompositeOperandsMustBeInParentheses/PHPStanRule.php) reports a violation message, source line, separate tip, and violation identifier. The [PHPCS adapter](src/CompositeOperandsMustBeInParentheses/PHPCSSniff.php) reports the combined message and tip, source line and column, and violation code. Each analyzer retains its own configuration and suppression settings.
+The [PHPStan adapter](src/CompositeOperandsMustBeInParentheses/PHPStanRule.php) reports a violation message, source line, separate tip, and violation identifier. The [PHPCS adapter](src/CompositeOperandsMustBeInParentheses/PHPCSSniff.php) reports the combined message and tip, source line and column, and violation code. Each analyzer retains its own configuration.
+
+This is a MUST convention, so its diagnostics cannot be suppressed. PHPStan reports them as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
+
+```xml
+<arg name="ignore-annotations"/>
+```
+
+PHPCS rulesets can also exclude the sniff; that configuration remains the consumer's responsibility.
 
 ---

@@ -8,6 +8,10 @@ use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 use LogicException;
 
+/**
+ * PHPCS applies suppression annotations before a sniff can intervene, so this MUST
+ * convention is only non-ignorable when the run disables annotations (see README).
+ */
 final class PHPCSSniff implements Sniff
 {
     private const string CODE = 'LogicalOperandNotInParentheses';

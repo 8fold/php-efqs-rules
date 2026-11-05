@@ -36,6 +36,7 @@ final class PHPStanRule implements Rule
                 ->line($violation->line)
                 ->tip(Message::tip($violation->operator, $violation->enclosing))
                 ->identifier(self::IDENTIFIER)
+                ->nonIgnorable()
                 ->build();
         }
 

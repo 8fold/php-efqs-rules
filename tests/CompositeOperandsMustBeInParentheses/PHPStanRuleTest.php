@@ -59,4 +59,16 @@ final class PHPStanRuleTest extends RuleTestCase
             $identifiers
         );
     }
+
+    #[Test]
+    #[Group('phpstan')]
+    public function diagnostics_cannot_be_ignored(): void
+    {
+        $errors = $this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']);
+
+        parent::assertCount(count(Diagnostics::noncompliant()), $errors);
+        foreach ($errors as $error) {
+            parent::assertFalse($error->canBeIgnored());
+        }
+    }
 }
