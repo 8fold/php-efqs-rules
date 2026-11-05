@@ -10,7 +10,8 @@
   "require-dev": {},
   "autoload": {
     "psr-4": {
-      "Eightfold\\EfqsRules\\": "src/"
+      "Eightfold\\EfqsRules\\": "src/",
+      "Eightfold\\EfqsPHPCS\\": "phpcs/EfqsPHPCS/"
     }
   },
   "autoload-dev": {
