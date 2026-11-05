@@ -25,6 +25,34 @@ composer require --dev 8fold/php-efqs-rules
 
 Rules can be registered piecemeal in your project's `phpstan.neon` or `phpcs.xml` configuration, or imported en masse using the planned `extension.neon` file.
 
+PHPStan:
+
+```neon
+rules:
+	- Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule
+```
+
+PHPCS:
+
+```xml
+<config name="installed_paths" value="vendor/8fold/php-efqs-rules/phpcs"/>
+<rule ref="EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses"/>
+```
+
+A convention's intentionally noncompliant fixtures are excluded from that convention while compliant fixtures stay in scope as false-positive checks:
+
+```neon
+# phpstan.neon
+parameters:
+	excludePaths:
+		- */tests/*/Noncompliant.php
+```
+
+```xml
+<!-- phpcs.xml, inside the rule element -->
+<exclude-pattern>*/tests/*/Noncompliant.php</exclude-pattern>
+```
+
 ## Logical operand grouping
 
 `LogicalOperandsMustBeInParentheses` has a convention-local detector shared by PHPStan and PHPCS. The detector parses PHP expressions and checks the original tokens for parentheses around mixed logical operands and `instanceof` operands. It returns raw violations; neither analyzer needs the other's run or report.
