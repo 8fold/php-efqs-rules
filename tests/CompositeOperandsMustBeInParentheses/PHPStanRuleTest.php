@@ -15,6 +15,8 @@ use PHPUnit\Framework\Attributes\Test;
  */
 final class PHPStanRuleTest extends RuleTestCase
 {
+    private const string IDENTIFIER = 'efqs.logicalOperandNotInParentheses';
+
     protected function getRule(): PHPStanRule
     {
         return new PHPStanRule();
@@ -32,10 +34,29 @@ final class PHPStanRuleTest extends RuleTestCase
     public function each_ungrouped_composite_operand_is_reported_where_it_begins(): void
     {
         $expected = [];
-        foreach (Diagnostics::noncompliant() as [$line, $operand, $operator]) {
-            $expected[] = [Message::operandMustBeInParentheses($operand, $operator), $line];
+        foreach (Diagnostics::noncompliant() as $diagnostic) {
+            $expected[] = [
+                Message::violation($diagnostic['operand']),
+                $diagnostic['line'],
+                Message::tip($diagnostic['operator'], $diagnostic['enclosing']),
+            ];
         }
 
         parent::analyse([__DIR__ . '/Noncompliant.php'], $expected);
+    }
+
+    #[Test]
+    #[Group('phpstan')]
+    public function each_diagnostic_uses_the_convention_identifier(): void
+    {
+        $identifiers = [];
+        foreach ($this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']) as $error) {
+            $identifiers[] = $error->getIdentifier();
+        }
+
+        parent::assertSame(
+            array_fill(0, count(Diagnostics::noncompliant()), self::IDENTIFIER),
+            $identifiers
+        );
     }
 }

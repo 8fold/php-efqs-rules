@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 final class PHPCSSniffTest extends TestCase
 {
     private const string CODE =
-        'EfqsPHPCS.Operators.CompositeOperandsMustBeInParentheses.OperandNotInParentheses';
+        'EfqsPHPCS.Operators.CompositeOperandsMustBeInParentheses.LogicalOperandNotInParentheses';
 
     #[Test]
     #[Group('phpcs')]
@@ -33,10 +33,15 @@ final class PHPCSSniffTest extends TestCase
     public function each_ungrouped_composite_operand_is_reported_where_it_begins(): void
     {
         $expected = [];
-        foreach (Diagnostics::noncompliant() as [$line, $operand, $operator]) {
+        foreach (Diagnostics::noncompliant() as $diagnostic) {
             $expected[] = [
-                'line' => $line,
-                'message' => Message::operandMustBeInParentheses($operand, $operator),
+                'line' => $diagnostic['line'],
+                'column' => $diagnostic['column'],
+                'message' => Message::full(
+                    $diagnostic['operand'],
+                    $diagnostic['operator'],
+                    $diagnostic['enclosing']
+                ),
                 'code' => self::CODE,
             ];
         }
@@ -48,7 +53,7 @@ final class PHPCSSniffTest extends TestCase
     }
 
     /**
-     * @return list<array{line: int, message: mixed, code: mixed}>
+     * @return list<array{line: int, column: int, message: mixed, code: mixed}>
      */
     private static function errors(LocalFile $file): array
     {
@@ -57,7 +62,7 @@ final class PHPCSSniffTest extends TestCase
             if (is_array($columns) === false) {
                 continue;
             }
-            foreach ($columns as $reports) {
+            foreach ($columns as $column => $reports) {
                 if (is_array($reports) === false) {
                     continue;
                 }
@@ -67,6 +72,7 @@ final class PHPCSSniffTest extends TestCase
                     }
                     $errors[] = [
                         'line' => $line,
+                        'column' => $column,
                         'message' => $report['message'] ?? null,
                         'code' => $report['source'] ?? null,
                     ];

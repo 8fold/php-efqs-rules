@@ -6,10 +6,25 @@ namespace Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses;
 
 final class Message
 {
-    public static function operandMustBeInParentheses(string $operand, string $operator): string
+    public static function violation(string $operand): string
     {
         return <<<MESSAGE
-        Enclose the `{$operand}` expression used as an operand of `{$operator}` in parentheses.
+        Composite logical operands must be enclosed in parentheses: write `({$operand})`.
         MESSAGE;
+    }
+
+    public static function tip(string $operator, string $enclosing): string
+    {
+        return <<<MESSAGE
+        `{$operator}` binds more tightly than `{$enclosing}`; parentheses make that evaluation order visible.
+        MESSAGE;
+    }
+
+    /**
+     * For analyzers that cannot report a tip separately.
+     */
+    public static function full(string $operand, string $operator, string $enclosing): string
+    {
+        return self::violation($operand) . ' ' . self::tip($operator, $enclosing);
     }
 }
