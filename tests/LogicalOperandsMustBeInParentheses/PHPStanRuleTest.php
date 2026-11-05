@@ -36,9 +36,9 @@ final class PHPStanRuleTest extends RuleTestCase
         $expected = [];
         foreach (Diagnostics::noncompliant() as $diagnostic) {
             $expected[] = [
-                Message::violation($diagnostic['operand']),
+                Message::main($diagnostic['operand']),
                 $diagnostic['line'],
-                Message::tip($diagnostic['operator'], $diagnostic['enclosing']),
+                Message::help($diagnostic['operator'], $diagnostic['enclosing']),
             ];
         }
 

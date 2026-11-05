@@ -102,7 +102,7 @@ final class PHPCSSniffTest extends TestCase
         $errors = self::errors($file);
 
         parent::assertCount(1, $errors);
-        parent::assertSame(Message::full($operand, '&&', '||'), $errors[0]['message']);
+        parent::assertSame(Message::combined($operand, '&&', '||'), $errors[0]['message']);
     }
 
     #[Test]
@@ -114,7 +114,7 @@ final class PHPCSSniffTest extends TestCase
             $expected[] = [
                 'line' => $diagnostic['line'],
                 'column' => $diagnostic['column'],
-                'message' => Message::full(
+                'message' => Message::combined(
                     $diagnostic['operand'],
                     $diagnostic['operator'],
                     $diagnostic['enclosing']
