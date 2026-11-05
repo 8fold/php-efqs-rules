@@ -25,4 +25,10 @@ composer require --dev 8fold/php-efqs-rules
 
 Rules can be registered piecemeal in your project's `phpstan.neon` or `phpcs.xml` configuration, or imported en masse using the planned `extension.neon` file.
 
+## Composite operand grouping
+
+`CompositeOperandsMustBeInParentheses` has a convention-local detector shared by PHPStan and PHPCS. The detector parses PHP expressions and checks the original tokens for parentheses around mixed logical operands and `instanceof` operands. It returns raw violations; neither analyzer needs the other's run or report.
+
+The [PHPStan adapter](src/CompositeOperandsMustBeInParentheses/PHPStanRule.php) reports a violation message, source line, separate tip, and violation identifier. The [PHPCS adapter](src/CompositeOperandsMustBeInParentheses/PHPCSSniff.php) reports the combined message and tip, source line and column, and violation code. Each analyzer retains its own configuration and suppression settings.
+
 ---

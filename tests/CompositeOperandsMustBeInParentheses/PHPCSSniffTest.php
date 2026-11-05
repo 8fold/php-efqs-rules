@@ -6,9 +6,12 @@ namespace Eightfold\EfqsRules\Tests\CompositeOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses\Message;
 use PHP_CodeSniffer\Config;
+use PHP_CodeSniffer\Files\DummyFile;
+use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Files\LocalFile;
 use PHP_CodeSniffer\Ruleset;
 use PHP_CodeSniffer\Util\Tokens;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -26,6 +29,56 @@ final class PHPCSSniffTest extends TestCase
 
         parent::assertSame([], $file->getErrors());
         parent::assertSame([], $file->getWarnings());
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    #[DataProvider('sourceCases')]
+    public function file_level_detection_reports_once_and_respects_suppressions(
+        string $source,
+        int $expected,
+    ): void {
+        [$ruleset, $config] = self::configuration();
+        $file = new DummyFile($source, $ruleset, $config);
+        $file->process();
+
+        parent::assertSame($expected, $file->getErrorCount());
+        parent::assertSame([], $file->getWarnings());
+    }
+
+    /** @return array<string, array{string, int}> */
+    public static function sourceCases(): array
+    {
+        return [
+            'multiple PHP blocks do not repeat diagnostics' => [
+                '<?php $a && $b || $c; ?>text<?php $d && $e || $f;',
+                2,
+            ],
+            'short echo tags are analyzed' => ['<?= $a && $b || $c ?>', 1],
+            'code-specific suppression is honored' => [
+                '<?php // phpcs:disable ' . self::CODE . "\n" . '$a && $b || $c;',
+                0,
+            ],
+            'selective suppression leaves other violations visible' => [
+                '<?php // phpcs:ignore ' . self::CODE . "\n" . '$a && $b || $c;' . "\n" . '$d && $e || $f;',
+                1,
+            ],
+        ];
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    public function quoted_literal_content_survives_tab_expansion(): void
+    {
+        [$ruleset, $config] = self::configuration();
+        $config->tabWidth = 4;
+        $operand = '"a' . "\t" . 'b" === $value && $ready';
+        $file = new DummyFile('<?php ' . $operand . ' || $admin;', $ruleset, $config);
+        $file->process();
+        $errors = self::errors($file);
+
+        parent::assertCount(1, $errors);
+        parent::assertSame(Message::full($operand, '&&', '||'), $errors[0]['message']);
     }
 
     #[Test]
@@ -55,7 +108,7 @@ final class PHPCSSniffTest extends TestCase
     /**
      * @return list<array{line: int, column: int, message: mixed, code: mixed}>
      */
-    private static function errors(LocalFile $file): array
+    private static function errors(File $file): array
     {
         $errors = [];
         foreach ($file->getErrors() as $line => $columns) {
@@ -85,6 +138,16 @@ final class PHPCSSniffTest extends TestCase
 
     private static function process(string $path): LocalFile
     {
+        [$ruleset, $config] = self::configuration();
+        $file = new LocalFile($path, $ruleset, $config);
+        $file->process();
+
+        return $file;
+    }
+
+    /** @return array{Ruleset, Config} */
+    private static function configuration(): array
+    {
         require_once dirname(__DIR__, 4) . '/vendor/squizlabs/php_codesniffer/autoload.php';
 
         if (defined('PHP_CODESNIFFER_CBF') === false) {
@@ -101,9 +164,6 @@ final class PHPCSSniffTest extends TestCase
         $config = new Config(['--standard=' . $standard, '--severity=1']);
         $config->cache = false;
 
-        $file = new LocalFile($path, new Ruleset($config), $config);
-        $file->process();
-
-        return $file;
+        return [new Ruleset($config), $config];
     }
 }

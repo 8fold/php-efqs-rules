@@ -23,8 +23,8 @@ final class CompositeOperandsMustBeInParenthesesSniff implements Sniff
         return $this->sniff->register();
     }
 
-    public function process(File $phpcsFile, int $stackPtr): void
+    public function process(File $phpcsFile, int $stackPtr): int
     {
-        $this->sniff->process($phpcsFile, $stackPtr);
+        return $this->sniff->process($phpcsFile, $stackPtr);
     }
 }
