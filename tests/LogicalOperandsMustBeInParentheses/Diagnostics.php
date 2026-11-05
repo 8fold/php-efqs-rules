@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\Tests\CompositeOperandsMustBeInParentheses;
+namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
 /**
  * The agreed diagnostics for Noncompliant.php, shared by every analyzer's test

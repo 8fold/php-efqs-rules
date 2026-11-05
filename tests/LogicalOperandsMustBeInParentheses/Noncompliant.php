@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\Tests\CompositeOperandsMustBeInParentheses;
+namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
 /** @return list<bool> */
 function noncompliantCases(

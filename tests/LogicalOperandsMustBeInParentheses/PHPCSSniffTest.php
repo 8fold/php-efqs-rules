@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\Tests\CompositeOperandsMustBeInParentheses;
+namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
-use Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses\Message;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;
 use PHP_CodeSniffer\Files\File;
@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 final class PHPCSSniffTest extends TestCase
 {
     private const string CODE =
-        'EfqsPHPCS.Operators.CompositeOperandsMustBeInParentheses.LogicalOperandNotInParentheses';
+        'EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses.Violation';
 
     #[Test]
     #[Group('phpcs')]

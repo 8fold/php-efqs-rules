@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses;
+namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
@@ -14,7 +14,7 @@ use LogicException;
  */
 final class PHPCSSniff implements Sniff
 {
-    private const string CODE = 'LogicalOperandNotInParentheses';
+    private const string CODE = 'Violation';
 
     /** @return list<int|string> */
     public function register(): array

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses;
+namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
@@ -16,7 +16,10 @@ use RuntimeException;
  */
 final class PHPStanRule implements Rule
 {
-    private const string IDENTIFIER = 'efqs.logicalOperandNotInParentheses';
+    private static function identifier(): string
+    {
+        return 'efqs.' . lcfirst(basename(__DIR__));
+    }
 
     public function getNodeType(): string
     {
@@ -35,7 +38,7 @@ final class PHPStanRule implements Rule
             $errors[] = RuleErrorBuilder::message(Message::violation($violation->operand))
                 ->line($violation->line)
                 ->tip(Message::tip($violation->operator, $violation->enclosing))
-                ->identifier(self::IDENTIFIER)
+                ->identifier(self::identifier())
                 ->nonIgnorable()
                 ->build();
         }

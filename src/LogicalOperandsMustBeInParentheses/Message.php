@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses;
+namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
 final class Message
 {

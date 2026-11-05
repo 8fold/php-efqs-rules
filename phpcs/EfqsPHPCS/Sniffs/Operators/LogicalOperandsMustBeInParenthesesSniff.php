@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsPHPCS\Sniffs\Operators;
 
-use Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses\PHPCSSniff;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPCSSniff;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 
-final class CompositeOperandsMustBeInParenthesesSniff implements Sniff
+final class LogicalOperandsMustBeInParenthesesSniff implements Sniff
 {
     private PHPCSSniff $sniff;
 

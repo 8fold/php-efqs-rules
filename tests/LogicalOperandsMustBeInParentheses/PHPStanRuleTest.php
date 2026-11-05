@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\Tests\CompositeOperandsMustBeInParentheses;
+namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
-use Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses\Message;
-use Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses\PHPStanRule;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule;
 use PHPStan\Testing\RuleTestCase;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\Test;
  */
 final class PHPStanRuleTest extends RuleTestCase
 {
-    private const string IDENTIFIER = 'efqs.logicalOperandNotInParentheses';
+    private const string IDENTIFIER = 'efqs.logicalOperandsMustBeInParentheses';
 
     protected function getRule(): PHPStanRule
     {

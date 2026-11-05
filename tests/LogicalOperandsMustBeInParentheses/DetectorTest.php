@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\Tests\CompositeOperandsMustBeInParentheses;
+namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
-use Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses\Detector;
-use Eightfold\EfqsRules\CompositeOperandsMustBeInParentheses\Violation;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Detector;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Violation;
 use PhpParser\Error;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
