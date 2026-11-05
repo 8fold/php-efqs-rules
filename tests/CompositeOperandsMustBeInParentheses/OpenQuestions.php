@@ -11,13 +11,13 @@ function openQuestions(
     bool $hasAccess,
     bool $isAdmin,
 ): array {
-    // Open: whether an instanceof logical operand requires its own grouping.
+    // The instanceof logical operand needs grouping.
     $typeOperand = $subject instanceof \stdClass && $hasAccess;
 
-    // The grouped form provides a comparison for the same type check.
+    // The grouped form is compliant; the ungrouped form above is not.
     $groupedTypeOperand = ($subject instanceof \stdClass) && $hasAccess;
 
-    // Open: whether the word operators and/or belong to this convention.
+    // The unparenthesized word-operator expression is noncompliant.
     if ($isReady and $hasAccess or $isAdmin) {
         $wordOperators = true;
     } else {
