@@ -20,16 +20,76 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            ['line' => 17, 'column' => 21, 'operand' => '$isReady && $hasAccess', 'operator' => '&&', 'enclosing' => '||'],
-            ['line' => 20, 'column' => 33, 'operand' => '$isReady && $hasAccess', 'operator' => '&&', 'enclosing' => '||'],
-            ['line' => 23, 'column' => 25, 'operand' => '$isReady && $hasAccess', 'operator' => '&&', 'enclosing' => '||'],
-            ['line' => 26, 'column' => 45, 'operand' => '$isAdmin && $isVerified', 'operator' => '&&', 'enclosing' => '||'],
-            ['line' => 29, 'column' => 21, 'operand' => '$age >= 18 && $hasAccess', 'operator' => '&&', 'enclosing' => '||'],
-            ['line' => 32, 'column' => 22, 'operand' => '$subject instanceof \stdClass', 'operator' => 'instanceof', 'enclosing' => '&&'],
-            ['line' => 35, 'column' => 46, 'operand' => '$isAdmin && $isVerified', 'operator' => '&&', 'enclosing' => '||'],
-            ['line' => 38, 'column' => 18, 'operand' => '$isReady && $hasAccess', 'operator' => '&&', 'enclosing' => '||'],
-            ['line' => 43, 'column' => 9, 'operand' => '$isReady && $hasAccess', 'operator' => '&&', 'enclosing' => '||'],
-            ['line' => 50, 'column' => 9, 'operand' => '$isReady and $hasAccess', 'operator' => 'and', 'enclosing' => 'or'],
+            [
+                'line' => 17, 
+                'column' => 21, 
+                'operand' => '$isReady && $hasAccess', 
+                'operator' => '&&', 
+                'enclosing' => '||'
+            ],
+            [
+                'line' => 20, 
+                'column' => 33, 
+                'operand' => '$isReady && $hasAccess', 
+                'operator' => '&&', 
+                'enclosing' => '||'
+            ],
+            [
+                'line' => 23, 
+                'column' => 25, 
+                'operand' => '$isReady && $hasAccess', 
+                'operator' => '&&', 
+                'enclosing' => '||'
+            ],
+            [
+                'line' => 26, 
+                'column' => 45, 
+                'operand' => '$isAdmin && $isVerified', 
+                'operator' => '&&', 
+                'enclosing' => '||'
+            ],
+            [
+                'line' => 29, 
+                'column' => 21, 
+                'operand' => '$age >= 18 && $hasAccess', 
+                'operator' => '&&', 
+                'enclosing' => '||'
+            ],
+            [
+                'line' => 32, 
+                'column' => 22, 
+                'operand' => '$subject instanceof \stdClass', 
+                'operator' => 'instanceof', 
+                'enclosing' => '&&'
+            ],
+            [
+                'line' => 35, 
+                'column' => 46, 
+                'operand' => '$isAdmin && $isVerified', 
+                'operator' => '&&', 
+                'enclosing' => '||'
+            ],
+            [
+                'line' => 38, 
+                'column' => 18, 
+                'operand' => '$isReady && $hasAccess', 
+                'operator' => '&&', 
+                'enclosing' => '||'
+            ],
+            [
+                'line' => 43, 
+                'column' => 9, 
+                'operand' => '$isReady && $hasAccess', 
+                'operator' => '&&', 
+                'enclosing' => '||'
+            ],
+            [
+                'line' => 50, 
+                'column' => 9, 
+                'operand' => '$isReady and $hasAccess', 
+                'operator' => 'and', 
+                'enclosing' => 'or'
+            ],
         ];
     }
 }
