@@ -14,9 +14,12 @@ final class Diagnostics
 {
     /**
      * Each entry locates where the mis-cased class name begins and quotes the
-     * written name alongside its StudlyCaps normalisation. The fixture's
-     * comments and docblock prose deliberately mention stdClass and datetime
-     * in running text; prose is not a type position and must not be flagged.
+     * written name alongside its StudlyCaps normalisation. Docblock entries
+     * locate the start of the tag's type expression instead: PHPCS reports
+     * positions at token starts, and a docblock type expression is a single
+     * token (PHPStan asserts lines only). The fixture's comments and docblock
+     * prose deliberately mention stdClass and datetime in running text; prose
+     * is not a type position and must not be flagged.
      *
      * @return list<StdClass>
      */
@@ -28,17 +31,17 @@ final class Diagnostics
             self::diagnostic(27, 13, 'stdClass', 'StdClass'),
             self::diagnostic(31, 33, 'stdClass', 'StdClass'),
             self::diagnostic(39, 11, 'stdClass', 'StdClass'),
-            self::diagnostic(39, 20, 'datetime', 'DateTime'),
-            self::diagnostic(40, 17, 'stdClass', 'StdClass'),
+            self::diagnostic(39, 11, 'datetime', 'DateTime'),
+            self::diagnostic(40, 12, 'stdClass', 'StdClass'),
             self::diagnostic(42, 33, 'stdClass', 'StdClass'),
             self::diagnostic(42, 55, 'stdClass', 'StdClass'),
             self::diagnostic(42, 64, 'datetime', 'DateTime'),
             self::diagnostic(45, 23, 'stdClass', 'StdClass'),
             self::diagnostic(50, 15, 'datetime', 'DateTime'),
             self::diagnostic(53, 14, 'datetime', 'DateTime'),
-            self::diagnostic(56, 40, 'stdClass', 'StdClass'),
+            self::diagnostic(56, 41, 'stdClass', 'StdClass'),
             self::diagnostic(60, 13, 'stdClass', 'StdClass'),
-            self::diagnostic(64, 13, 'exception', 'Exception'),
+            self::diagnostic(64, 14, 'exception', 'Exception'),
         ];
     }
 
