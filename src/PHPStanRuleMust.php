@@ -16,9 +16,13 @@ use stdClass;
  * Base for MUST-level conventions: diagnostics are non-ignorable, and the
  * identifier derives from the convention name, so a rename propagates.
  *
- * A convention implements the seams: detect(), main(), and help().
+ * A convention implements the seams: nodeType(), detect(), main(), and
+ * help(). nodeType() declares the observed node — FileNode::class for
+ * whole-file conventions, or for example Class_::class for class
+ * declarations.
  *
- * @implements Rule<FileNode>
+ * @template TNode of Node
+ * @implements Rule<TNode>
  */
 abstract class PHPStanRuleMust implements Rule
 {
@@ -37,11 +41,22 @@ abstract class PHPStanRuleMust implements Rule
             |> (fn ($a) => 'efqs.' . $a);
     }
 
+    /** @return class-string<TNode> */
     public function getNodeType(): string
     {
-        return FileNode::class;
+        return static::nodeType();
     }
 
+    /**
+     * The PhpParser node type the convention observes: FileNode::class for
+     * whole-file conventions, or for example Class_::class to analyze class
+     * declarations.
+     *
+     * @return class-string<TNode>
+     */
+    abstract protected static function nodeType(): string;
+
+    /** @param TNode $node */
     public function processNode(Node $node, Scope $scope): array
     {
         $source = file_get_contents($scope->getFile());
