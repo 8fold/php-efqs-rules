@@ -9,7 +9,6 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
-use RuntimeException;
 use stdClass;
 
 /**
@@ -20,8 +19,8 @@ use stdClass;
  * help() — all static, so tests can exercise messages directly. nodeType()
  * declares the observed node — FileNode::class for whole-file conventions,
  * or for example Class_::class for class declarations. detect() receives
- * the node and scope; whole-file conventions read the source via
- * static::source($scope).
+ * the node and scope; whole-file conventions read the source from the
+ * scope there.
  *
  * @template TNode of Node
  * @implements Rule<TNode>
@@ -63,44 +62,28 @@ abstract class PHPStanRuleMust implements Rule
     {
         $errors = [];
         foreach (static::detect($node, $scope) as $diagnostic) {
-            if (
-                property_exists($diagnostic, 'line') === false
-                || is_int($diagnostic->line) === false
-            ) {
-                $errors[] = RuleErrorBuilder::message(
-                    'The detector returned a result without a usable line number; reporting defaults to line 1.'
-                )
-                    ->line(1)
-                    ->identifier('efqs.conventionNotFound')
-                    ->nonIgnorable()
-                    ->build();
+            $line = 1;
+            $message = 'The detector returned a result without a usable line number; reporting defaults to line 1.';
+            $help = '';
 
-                continue;
+            if (
+                property_exists($diagnostic, 'line')
+                && is_int($diagnostic->line)
+            ) {
+                $line = $diagnostic->line;
+                $message = static::main($diagnostic);
+                $help = static::help($diagnostic);
             }
 
-            $errors[] = RuleErrorBuilder::message(static::main($diagnostic))
-                ->line($diagnostic->line)
-                ->tip(static::help($diagnostic))
+            $errors[] = RuleErrorBuilder::message($message)
+                ->line($line)
+                ->tip($help)
                 ->identifier(static::identifier())
                 ->nonIgnorable()
                 ->build();
         }
 
         return $errors;
-    }
-
-    /**
-     * The full source of the file under analysis, for whole-file
-     * conventions.
-     */
-    final protected static function source(Scope $scope): string
-    {
-        $source = file_get_contents($scope->getFile());
-        if ($source === false) {
-            throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
-        }
-
-        return $source;
     }
 
     /**
