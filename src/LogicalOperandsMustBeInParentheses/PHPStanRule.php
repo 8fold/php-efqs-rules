@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\PHPStanRuleMust;
+use PhpParser\Node;
+use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use stdClass;
 
@@ -19,18 +21,21 @@ final class PHPStanRule extends PHPStanRuleMust
         return FileNode::class;
     }
 
-    /** @return list<stdClass> */
-    protected function detect(string $source): array
+    /**
+     * @param FileNode $node
+     * @return list<stdClass>
+     */
+    protected static function detect(Node $node, Scope $scope): array
     {
-        return Detector::detect($source);
+        return Detector::detect(static::source($scope));
     }
 
-    protected function main(stdClass $diagnostic): string
+    protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
-    protected function help(stdClass $diagnostic): string
+    protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }
