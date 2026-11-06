@@ -28,10 +28,13 @@ abstract class PHPStanRuleMust implements Rule
      */
     final public static function identifier(): string
     {
-        $segments = explode('\\', static::class);
-        $convention = $segments[count($segments) - 2] ?? '';
-
-        return 'efqs.' . lcfirst($convention);
+        return static::class
+            |> (fn ($y) => explode('\\', $y))
+            |> (fn ($z) => array_slice($z, 2, -1))
+            |> 'array_first'
+            |> (fn ($s) => $s ?? '')
+            |> 'lcfirst'
+            |> (fn ($a) => 'efqs.' . $a);
     }
 
     public function getNodeType(): string
