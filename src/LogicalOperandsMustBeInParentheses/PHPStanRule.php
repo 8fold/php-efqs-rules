@@ -34,10 +34,10 @@ final class PHPStanRule implements Rule
         }
 
         $errors = [];
-        foreach (Detector::detect($source) as $violation) {
-            $errors[] = RuleErrorBuilder::message(Message::main($violation))
-                ->line($violation->line)
-                ->tip(Message::help($violation))
+        foreach (Detector::detect($source) as $diagnostic) {
+            $errors[] = RuleErrorBuilder::message(Message::main($diagnostic))
+                ->line($diagnostic->line)
+                ->tip(Message::help($diagnostic))
                 ->identifier(self::identifier())
                 ->nonIgnorable()
                 ->build();

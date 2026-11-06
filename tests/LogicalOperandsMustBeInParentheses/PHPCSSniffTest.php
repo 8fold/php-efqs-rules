@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
-use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Violation;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Diagnostic;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;
 use PHP_CodeSniffer\Files\File;
@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 final class PHPCSSniffTest extends TestCase
 {
     private const string CODE =
-        'EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses.Violation';
+        'EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses.Diagnostic';
 
     #[Test]
     #[Group('phpcs')]
@@ -105,7 +105,7 @@ final class PHPCSSniffTest extends TestCase
         parent::assertCount(1, $errors);
 
         parent::assertSame(
-            Message::combined(new Violation(0, 0, 0, $operand, '&&', '||')),
+            Message::combined(new Diagnostic(0, 0, 0, $operand, '&&', '||')),
             $errors[0]['message'],
         );
     }

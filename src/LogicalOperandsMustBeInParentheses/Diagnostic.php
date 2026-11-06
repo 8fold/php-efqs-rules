@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
-final readonly class Violation
+final readonly class Diagnostic
 {
     public function __construct(
         public int $offset,

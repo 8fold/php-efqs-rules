@@ -55,9 +55,9 @@ parameters:
 
 ## Logical operand grouping
 
-`LogicalOperandsMustBeInParentheses` has a convention-local detector shared by PHPStan and PHPCS. The detector parses PHP expressions and checks the original tokens for parentheses around mixed logical operands and `instanceof` operands. It returns raw violations; neither analyzer needs the other's run or report.
+`LogicalOperandsMustBeInParentheses` has a convention-local detector shared by PHPStan and PHPCS. The detector parses PHP expressions and checks the original tokens for parentheses around mixed logical operands and `instanceof` operands. It returns raw diagnostics; neither analyzer needs the other's run or report.
 
-The [PHPStan adapter](src/LogicalOperandsMustBeInParentheses/PHPStanRule.php) reports a violation message, source line, separate tip, and violation identifier. The [PHPCS adapter](src/LogicalOperandsMustBeInParentheses/PHPCSSniff.php) reports the combined message and tip, source line and column, and violation code. Each analyzer retains its own configuration.
+The [PHPStan adapter](src/LogicalOperandsMustBeInParentheses/PHPStanRule.php) reports a main message, source line, separate help, and diagnostic identifier. The [PHPCS adapter](src/LogicalOperandsMustBeInParentheses/PHPCSSniff.php) reports the combined message and tip, source line and column, and diagnostic code. Each analyzer retains its own configuration.
 
 This is a MUST convention, so its diagnostics cannot be suppressed. PHPStan reports them as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
 

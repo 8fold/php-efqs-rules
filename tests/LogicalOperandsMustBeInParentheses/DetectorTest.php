@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Detector;
-use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Violation;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Diagnostic;
 use PhpParser\Error;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -24,10 +24,10 @@ final class DetectorTest extends TestCase
         array $expected,
     ): void {
         $actual = array_map(
-            static fn (Violation $violation): array => [
-                $violation->operand,
-                $violation->operator,
-                $violation->enclosing,
+            static fn (Diagnostic $diagnostic): array => [
+                $diagnostic->operand,
+                $diagnostic->operator,
+                $diagnostic->enclosing,
             ],
             Detector::detect('<?php ' . $expression . ';'),
         );
@@ -91,15 +91,15 @@ final class DetectorTest extends TestCase
     public function multiline_diagnostics_locate_the_start_of_the_operand(): void
     {
         $source = "<?php\n\t\$a\n\t&& \$b\n\t|| \$c;";
-        $violations = Detector::detect($source);
+        $diagnostics = Detector::detect($source);
 
-        parent::assertCount(1, $violations);
+        parent::assertCount(1, $diagnostics);
         parent::assertSame([2, 2, 7], [
-            $violations[0]->line,
-            $violations[0]->column,
-            $violations[0]->offset,
+            $diagnostics[0]->line,
+            $diagnostics[0]->column,
+            $diagnostics[0]->offset,
         ]);
-        parent::assertSame('$a && $b', $violations[0]->operand);
+        parent::assertSame('$a && $b', $diagnostics[0]->operand);
     }
 
     #[Test]

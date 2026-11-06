@@ -18,7 +18,7 @@ use PhpParser\Token;
 
 final class Detector
 {
-    /** @return list<Violation> */
+    /** @return list<Diagnostic> */
     public static function detect(string $source): array
     {
         $parser = (new ParserFactory())->createForNewestSupportedVersion();
@@ -29,7 +29,7 @@ final class Detector
         }
 
         $parentheses = self::parentheses($tokens);
-        $violations = [];
+        $diagnostics = [];
 
         foreach ((new NodeFinder())->findInstanceOf($nodes, BinaryOp::class) as $node) {
             $enclosing = self::operator($node);
@@ -52,7 +52,7 @@ final class Detector
 
                 $offset = $operand->getStartFilePos();
                 $newline = strrpos(substr($source, 0, $offset), "\n");
-                $violations[] = new Violation(
+                $diagnostics[] = new Diagnostic(
                     $offset,
                     $operand->getStartLine(),
                     $newline === false ? $offset + 1 : $offset - $newline,
@@ -63,9 +63,9 @@ final class Detector
             }
         }
 
-        usort($violations, static fn (Violation $a, Violation $b): int => $a->offset <=> $b->offset);
+        usort($diagnostics, static fn (Diagnostic $a, Diagnostic $b): int => $a->offset <=> $b->offset);
 
-        return $violations;
+        return $diagnostics;
     }
 
     private static function operator(Expr $expression): ?string

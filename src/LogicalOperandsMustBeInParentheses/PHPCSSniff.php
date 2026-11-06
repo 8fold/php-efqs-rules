@@ -14,7 +14,7 @@ use LogicException;
  */
 final class PHPCSSniff implements Sniff
 {
-    private const string CODE = 'Violation';
+    private const string CODE = 'Diagnostic';
 
     /** @return list<int|string> */
     public function register(): array
@@ -24,16 +24,16 @@ final class PHPCSSniff implements Sniff
 
     public function process(File $phpcsFile, int $stackPtr): int
     {
-        $violations = Detector::detect($phpcsFile->getTokensAsString(0, $phpcsFile->numTokens, true));
+        $diagnostics = Detector::detect($phpcsFile->getTokensAsString(0, $phpcsFile->numTokens, true));
         $next = 0;
         $offset = 0;
 
-        for ($position = 0; $position < $phpcsFile->numTokens && $next < count($violations); ++$position) {
+        for ($position = 0; $position < $phpcsFile->numTokens && $next < count($diagnostics); ++$position) {
             $end = $offset + strlen($phpcsFile->getTokensAsString($position, 1, true));
-            while ($next < count($violations) && $violations[$next]->offset < $end) {
-                $violation = $violations[$next];
+            while ($next < count($diagnostics) && $diagnostics[$next]->offset < $end) {
+                $diagnostic = $diagnostics[$next];
                 $phpcsFile->addError(
-                    Message::combined($violation),
+                    Message::combined($diagnostic),
                     $position,
                     self::CODE,
                 );
@@ -42,7 +42,7 @@ final class PHPCSSniff implements Sniff
             $offset = $end;
         }
 
-        if ($next !== count($violations)) {
+        if ($next !== count($diagnostics)) {
             throw new LogicException('A logical operand could not be located in the PHPCS token stream.');
         }
 
