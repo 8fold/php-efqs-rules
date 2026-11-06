@@ -8,35 +8,35 @@ use stdClass;
 
 final class Message
 {
-    public static function main(stdClass $violation): string
+    public static function main(stdClass $diagnostic): string
     {
         if (
-            property_exists($violation, 'operand') === false
-            || is_string($violation->operand) === false
+            property_exists($diagnostic, 'operand') === false
+            || is_string($diagnostic->operand) === false
         ) {
             return '';
         }
 
-        $operand = $violation->operand;
+        $operand = $diagnostic->operand;
 
         return <<<MESSAGE
         Composite logical operands must be enclosed in parentheses: write `({$operand})`.
         MESSAGE;
     }
 
-    public static function help(stdClass $violation): string
+    public static function help(stdClass $diagnostic): string
     {
         if (
-            property_exists($violation, 'operator') === false
-            || property_exists($violation, 'enclosing') === false
-            || is_string($violation->operator) === false
-            || is_string($violation->enclosing) === false
+            property_exists($diagnostic, 'operator') === false
+            || property_exists($diagnostic, 'enclosing') === false
+            || is_string($diagnostic->operator) === false
+            || is_string($diagnostic->enclosing) === false
         ) {
             return '';
         }
 
-        $operator = $violation->operator;
-        $enclosing = $violation->enclosing;
+        $operator = $diagnostic->operator;
+        $enclosing = $diagnostic->enclosing;
 
         return <<<MESSAGE
         `{$operator}` binds more tightly than `{$enclosing}`; parentheses make the intended grouping explicit.
@@ -46,8 +46,8 @@ final class Message
     /**
      * For analyzers that cannot report a tip separately.
      */
-    public static function combined(stdClass $violation): string
+    public static function combined(stdClass $diagnostic): string
     {
-        return self::main($violation) . ' ' . self::help($violation);
+        return self::main($diagnostic) . ' ' . self::help($diagnostic);
     }
 }
