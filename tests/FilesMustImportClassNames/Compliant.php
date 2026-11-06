@@ -10,7 +10,7 @@ use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
-use stdClass;
+use StdClass;
 
 // An extends reference uses the imported unqualified name.
 /**
@@ -23,7 +23,7 @@ abstract class CompliantExtension extends PHPStanRuleMust
 /**
  * A parameter type declaration (see the signature) uses the imported name.
  *
- * @return array{PHPStanRule, list<stdClass>, Scope, DateTime}
+ * @return array{PHPStanRule, list<StdClass>, Scope, DateTime}
  */
 function compliantReferences(Scope $scope): array
 {

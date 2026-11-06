@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\FilesMustNotGroupImportedClassNames;
 
-use stdClass;
+use StdClass;
 
 /**
  * The agreed diagnostics for Noncompliant.php, shared by every analyzer's test
@@ -15,7 +15,7 @@ final class Diagnostics
     /**
      * Each entry locates the group use declaration and quotes it as written.
      *
-     * @return list<stdClass>
+     * @return list<StdClass>
      */
     public static function noncompliant(): array
     {
@@ -26,9 +26,9 @@ final class Diagnostics
         ];
     }
 
-    private static function diagnostic(int $line, int $column, string $operand): stdClass
+    private static function diagnostic(int $line, int $column, string $operand): StdClass
     {
-        $diagnostic = new stdClass();
+        $diagnostic = new StdClass();
         $diagnostic->line = $line;
         $diagnostic->column = $column;
         $diagnostic->operand = $operand;

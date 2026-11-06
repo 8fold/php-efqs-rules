@@ -7,7 +7,7 @@ namespace Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames;
 use PhpParser\Node\Stmt\GroupUse;
 use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
-use stdClass;
+use StdClass;
 
 final class Detector
 {
@@ -15,7 +15,7 @@ final class Detector
      * The operand quotes the declaration as written, from after `use` to the
      * closing brace, so spacing survives verbatim.
      *
-     * @return list<stdClass>
+     * @return list<StdClass>
      */
     public static function detect(string $source): array
     {
@@ -27,7 +27,7 @@ final class Detector
             $start = $node->getStartFilePos();
             $end = $node->getEndFilePos();
             $newline = strrpos(substr($source, 0, $start), "\n");
-            $diagnostic = new stdClass();
+            $diagnostic = new StdClass();
             $diagnostic->offset = $start;
             $diagnostic->line = $node->getStartLine();
             $diagnostic->column = $newline === false ? $start + 1 : $start - $newline;

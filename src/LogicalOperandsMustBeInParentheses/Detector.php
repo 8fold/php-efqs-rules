@@ -15,11 +15,11 @@ use PhpParser\Node\Expr\Instanceof_;
 use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
 use PhpParser\Token;
-use stdClass;
+use StdClass;
 
 final class Detector
 {
-    /** @return list<stdClass> */
+    /** @return list<StdClass> */
     public static function detect(string $source): array
     {
         $parser = (new ParserFactory())->createForNewestSupportedVersion();
@@ -53,7 +53,7 @@ final class Detector
 
                 $offset = $operand->getStartFilePos();
                 $newline = strrpos(substr($source, 0, $offset), "\n");
-                $diagnostic = new stdClass();
+                $diagnostic = new StdClass();
                 $diagnostic->offset = $offset;
                 $diagnostic->line = $operand->getStartLine();
                 $diagnostic->column = $newline === false ? $offset + 1 : $offset - $newline;
@@ -69,7 +69,7 @@ final class Detector
         return $diagnostics;
     }
 
-    private static function byOffset(stdClass $a, stdClass $b): int
+    private static function byOffset(StdClass $a, StdClass $b): int
     {
         $left = property_exists($a, 'offset') && is_int($a->offset) ? $a->offset : 0;
         $right = property_exists($b, 'offset') && is_int($b->offset) ? $b->offset : 0;
