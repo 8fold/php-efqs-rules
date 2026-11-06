@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
+use stdClass;
+
 /** @return list<bool|string|list<bool>> */
 function compliantCases(
     object $subject,
@@ -39,7 +41,7 @@ function compliantCases(
     $adultOrAdmin = ($age >= 18 && $hasAccess) || $isAdmin;
 
     // An instanceof expression used as a logical operand is grouped independently.
-    $typeAndAccess = ($subject instanceof \stdClass) && $hasAccess;
+    $typeAndAccess = ($subject instanceof stdClass) && $hasAccess;
 
     // Separate array elements are independent expressions, not one mixed chain.
     $independent = [$isReady && $hasAccess, $isAdmin || $isVerified];
