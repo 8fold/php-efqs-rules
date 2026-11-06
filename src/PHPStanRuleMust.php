@@ -37,7 +37,7 @@ abstract class PHPStanRuleMust implements Rule
             |> (fn ($y) => explode('\\', $y))
             |> (fn ($z) => array_slice($z, 2, -1))
             |> 'array_first'
-            |> (fn ($s) => $s ?? '')
+            |> (fn ($s) => $s ?? 'conventionNotFound')
             |> 'lcfirst'
             |> (fn ($a) => 'efqs.' . $a);
     }
