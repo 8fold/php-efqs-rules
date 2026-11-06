@@ -33,7 +33,7 @@ final class PHPCSSniff implements Sniff
             while ($next < count($violations) && $violations[$next]->offset < $end) {
                 $violation = $violations[$next];
                 $phpcsFile->addError(
-                    Message::combined($violation->operand, $violation->operator, $violation->enclosing),
+                    Message::combined($violation),
                     $position,
                     self::CODE,
                 );

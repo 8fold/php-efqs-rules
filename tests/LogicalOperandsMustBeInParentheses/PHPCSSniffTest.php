@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Violation;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;
 use PHP_CodeSniffer\Files\File;
@@ -102,7 +103,11 @@ final class PHPCSSniffTest extends TestCase
         $errors = self::errors($file);
 
         parent::assertCount(1, $errors);
-        parent::assertSame(Message::combined($operand, '&&', '||'), $errors[0]['message']);
+
+        parent::assertSame(
+            Message::combined(new Violation(0, 0, 0, $operand, '&&', '||')),
+            $errors[0]['message'],
+        );
     }
 
     #[Test]
@@ -112,13 +117,9 @@ final class PHPCSSniffTest extends TestCase
         $expected = [];
         foreach (Diagnostics::noncompliant() as $diagnostic) {
             $expected[] = [
-                'line' => $diagnostic['line'],
-                'column' => $diagnostic['column'],
-                'message' => Message::combined(
-                    $diagnostic['operand'],
-                    $diagnostic['operator'],
-                    $diagnostic['enclosing']
-                ),
+                'line' => $diagnostic->line,
+                'column' => $diagnostic->column,
+                'message' => Message::combined($diagnostic),
                 'code' => self::CODE,
             ];
         }

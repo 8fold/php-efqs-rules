@@ -6,15 +6,18 @@ namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
 final class Message
 {
-    public static function main(string $operand): string
+    public static function main(Violation $violation): string
     {
         return <<<MESSAGE
-        Composite logical operands must be enclosed in parentheses: write `({$operand})`.
+        Composite logical operands must be enclosed in parentheses: write `({$violation->operand})`.
         MESSAGE;
     }
 
-    public static function help(string $operator, string $enclosing): string
+    public static function help(Violation $violation): string
     {
+        $operator = $violation->operator;
+        $enclosing = $violation->enclosing;
+
         return <<<MESSAGE
         `{$operator}` binds more tightly than `{$enclosing}`; parentheses make the intended grouping explicit.
         MESSAGE;
@@ -23,8 +26,8 @@ final class Message
     /**
      * For analyzers that cannot report a tip separately.
      */
-    public static function combined(string $operand, string $operator, string $enclosing): string
+    public static function combined(Violation $violation): string
     {
-        return self::main($operand) . ' ' . self::help($operator, $enclosing);
+        return self::main($violation) . ' ' . self::help($violation);
     }
 }

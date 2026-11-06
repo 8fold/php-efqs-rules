@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Violation;
+
 /**
  * The agreed diagnostics for Noncompliant.php, shared by every analyzer's test
  * so the analyzers cannot drift apart.
@@ -13,83 +15,33 @@ final class Diagnostics
     /**
      * Each entry locates where the ungrouped operand begins, quotes the operand
      * with whitespace collapsed, and names the operand's operator and the
-     * operator it is an operand of.
+     * operator it is an operand of. Expectations carry no offset; it is 0.
      *
-     * @return list<array{line: int, column: int, operand: string, operator: string, enclosing: string}>
+     * @return list<Violation>
      */
     public static function noncompliant(): array
     {
         return [
-            [
-                'line' => 17,
-                'column' => 21,
-                'operand' => '$isReady && $hasAccess',
-                'operator' => '&&',
-                'enclosing' => '||'
-            ],
-            [
-                'line' => 20,
-                'column' => 33,
-                'operand' => '$isReady && $hasAccess',
-                'operator' => '&&',
-                'enclosing' => '||'
-            ],
-            [
-                'line' => 23,
-                'column' => 25,
-                'operand' => '$isReady && $hasAccess',
-                'operator' => '&&',
-                'enclosing' => '||'
-            ],
-            [
-                'line' => 26,
-                'column' => 45,
-                'operand' => '$isAdmin && $isVerified',
-                'operator' => '&&',
-                'enclosing' => '||'
-            ],
-            [
-                'line' => 29,
-                'column' => 21,
-                'operand' => '$age >= 18 && $hasAccess',
-                'operator' => '&&',
-                'enclosing' => '||'
-            ],
-            [
-                'line' => 32,
-                'column' => 22,
-                'operand' => '$subject instanceof \stdClass',
-                'operator' => 'instanceof',
-                'enclosing' => '&&'
-            ],
-            [
-                'line' => 35,
-                'column' => 46,
-                'operand' => '$isAdmin && $isVerified',
-                'operator' => '&&',
-                'enclosing' => '||'
-            ],
-            [
-                'line' => 38,
-                'column' => 18,
-                'operand' => '$isReady && $hasAccess',
-                'operator' => '&&',
-                'enclosing' => '||'
-            ],
-            [
-                'line' => 43,
-                'column' => 9,
-                'operand' => '$isReady && $hasAccess',
-                'operator' => '&&',
-                'enclosing' => '||'
-            ],
-            [
-                'line' => 50,
-                'column' => 9,
-                'operand' => '$isReady and $hasAccess',
-                'operator' => 'and',
-                'enclosing' => 'or'
-            ],
+            self::diagnostic(17, 21, '$isReady && $hasAccess', '&&', '||'),
+            self::diagnostic(20, 33, '$isReady && $hasAccess', '&&', '||'),
+            self::diagnostic(23, 25, '$isReady && $hasAccess', '&&', '||'),
+            self::diagnostic(26, 45, '$isAdmin && $isVerified', '&&', '||'),
+            self::diagnostic(29, 21, '$age >= 18 && $hasAccess', '&&', '||'),
+            self::diagnostic(32, 22, '$subject instanceof \stdClass', 'instanceof', '&&'),
+            self::diagnostic(35, 46, '$isAdmin && $isVerified', '&&', '||'),
+            self::diagnostic(38, 18, '$isReady && $hasAccess', '&&', '||'),
+            self::diagnostic(43, 9, '$isReady && $hasAccess', '&&', '||'),
+            self::diagnostic(50, 9, '$isReady and $hasAccess', 'and', 'or'),
         ];
+    }
+
+    private static function diagnostic(
+        int $line,
+        int $column,
+        string $operand,
+        string $operator,
+        string $enclosing,
+    ): Violation {
+        return new Violation(0, $line, $column, $operand, $operator, $enclosing);
     }
 }
