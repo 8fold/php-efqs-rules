@@ -6,6 +6,7 @@ namespace Eightfold\EfqsRules\Tests\ClassNamesMustBeStudlyCaps;
 
 use DateTime;
 use Exception;
+use PhpParser\Node\Stmt\Use_;
 use StdClass;
 use Stringable;
 
@@ -83,4 +84,19 @@ function compliantReferences(StdClass $diagnostic, StdClass|DateTime $subject, ?
     }
 
     return [$diagnostic, $at, $epoch, $isDiagnostic, $name, $instance, $anonymous];
+}
+
+/**
+ * Array-shape keys are not class names: lowercase keys are not flagged,
+ * while class names in shape values remain subject to the convention.
+ *
+ * @return array{line: int, name: class-string}
+ */
+function compliantShapes(): array
+{
+    // A single trailing underscore accommodates a reserved-word collision;
+    // PHP-Parser's declared name Use_ is compliant.
+    $type = Use_::TYPE_NORMAL;
+
+    return ['line' => $type, 'name' => StdClass::class];
 }

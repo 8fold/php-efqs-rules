@@ -55,7 +55,8 @@ final class Detector
         'value-of', 'void',
     ];
 
-    private const string STUDLY = '/\A[A-Z][A-Za-z0-9]*\z/';
+    /** StudlyCaps tolerates one trailing underscore for reserved-word collisions (PHP-Parser's Class_, Use_). */
+    private const string STUDLY = '/\A[A-Z][A-Za-z0-9]*_?\z/';
 
     /**
      * @return list<StdClass>
@@ -305,6 +306,13 @@ final class Detector
             );
 
             foreach ($tokenMatches[0] as [$token, $tokenOffset]) {
+                // An array-shape key is not a class name; a key is the token
+                // immediately followed by a colon. Shape values stay checked.
+                $after = substr($typeExpression, $tokenOffset + strlen($token));
+                if (preg_match('/\A\s*:/', $after) === 1) {
+                    continue;
+                }
+
                 $last = str_contains($token, '\\') ? (string) substr($token, (int) strrpos($token, '\\') + 1) : $token;
 
                 if (
