@@ -30,8 +30,16 @@ final class PHPCSSniff implements Sniff
 
         for ($position = 0; $position < $phpcsFile->numTokens && $next < count($diagnostics); ++$position) {
             $end = $offset + strlen($phpcsFile->getTokensAsString($position, 1, true));
-            while ($next < count($diagnostics) && $diagnostics[$next]->offset < $end) {
+            while ($next < count($diagnostics)) {
                 $diagnostic = $diagnostics[$next];
+                if (
+                    property_exists($diagnostic, 'offset') === false
+                    || is_int($diagnostic->offset) === false
+                    || $diagnostic->offset >= $end
+                ) {
+                    break;
+                }
+
                 $phpcsFile->addError(
                     Message::combined($diagnostic),
                     $position,

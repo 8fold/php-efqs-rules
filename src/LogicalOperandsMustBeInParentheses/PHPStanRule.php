@@ -35,6 +35,13 @@ final class PHPStanRule implements Rule
 
         $errors = [];
         foreach (Detector::detect($source) as $diagnostic) {
+            if (
+                property_exists($diagnostic, 'line') === false
+                || is_int($diagnostic->line) === false
+            ) {
+                continue;
+            }
+
             $errors[] = RuleErrorBuilder::message(Message::main($diagnostic))
                 ->line($diagnostic->line)
                 ->tip(Message::help($diagnostic))

@@ -6,6 +6,7 @@ namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule;
+use LogicException;
 use PHPStan\Testing\RuleTestCase;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -35,6 +36,13 @@ final class PHPStanRuleTest extends RuleTestCase
     {
         $expected = [];
         foreach (Diagnostics::noncompliant() as $diagnostic) {
+            if (
+                property_exists($diagnostic, 'line') === false
+                || is_int($diagnostic->line) === false
+            ) {
+                throw new LogicException('Diagnostics entries must carry an integer line.');
+            }
+
             $expected[] = [
                 Message::main($diagnostic),
                 $diagnostic->line,

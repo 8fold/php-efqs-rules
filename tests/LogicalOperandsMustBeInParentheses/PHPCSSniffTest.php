@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
-use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Diagnostic;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;
 use PHP_CodeSniffer\Files\File;
@@ -16,6 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 final class PHPCSSniffTest extends TestCase
 {
@@ -104,10 +104,11 @@ final class PHPCSSniffTest extends TestCase
 
         parent::assertCount(1, $errors);
 
-        parent::assertSame(
-            Message::combined(new Diagnostic(0, 0, 0, $operand, '&&', '||')),
-            $errors[0]['message'],
-        );
+        $diagnostic = new stdClass();
+        $diagnostic->operand = $operand;
+        $diagnostic->operator = '&&';
+        $diagnostic->enclosing = '||';
+        parent::assertSame(Message::combined($diagnostic), $errors[0]['message']);
     }
 
     #[Test]

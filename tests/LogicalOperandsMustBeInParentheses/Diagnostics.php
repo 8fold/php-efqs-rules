@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
-use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Diagnostic;
+use stdClass;
 
 /**
  * The agreed diagnostics for Noncompliant.php, shared by every analyzer's test
@@ -15,9 +15,9 @@ final class Diagnostics
     /**
      * Each entry locates where the ungrouped operand begins, quotes the operand
      * with whitespace collapsed, and names the operand's operator and the
-     * operator it is an operand of. Expectations carry no offset; it is 0.
+     * operator it is an operand of. Expectations carry no offset.
      *
-     * @return list<Diagnostic>
+     * @return list<stdClass>
      */
     public static function noncompliant(): array
     {
@@ -41,7 +41,14 @@ final class Diagnostics
         string $operand,
         string $operator,
         string $enclosing,
-    ): Diagnostic {
-        return new Diagnostic(0, $line, $column, $operand, $operator, $enclosing);
+    ): stdClass {
+        $diagnostic = new stdClass();
+        $diagnostic->line = $line;
+        $diagnostic->column = $column;
+        $diagnostic->operand = $operand;
+        $diagnostic->operator = $operator;
+        $diagnostic->enclosing = $enclosing;
+
+        return $diagnostic;
     }
 }

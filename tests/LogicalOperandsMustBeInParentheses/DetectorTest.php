@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Detector;
-use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Diagnostic;
 use PhpParser\Error;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 final class DetectorTest extends TestCase
 {
@@ -24,7 +24,7 @@ final class DetectorTest extends TestCase
         array $expected,
     ): void {
         $actual = array_map(
-            static fn (Diagnostic $diagnostic): array => [
+            static fn (stdClass $diagnostic): array => [
                 $diagnostic->operand,
                 $diagnostic->operator,
                 $diagnostic->enclosing,

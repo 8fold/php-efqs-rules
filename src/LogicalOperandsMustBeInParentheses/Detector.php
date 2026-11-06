@@ -15,10 +15,11 @@ use PhpParser\Node\Expr\Instanceof_;
 use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
 use PhpParser\Token;
+use stdClass;
 
 final class Detector
 {
-    /** @return list<Diagnostic> */
+    /** @return list<stdClass> */
     public static function detect(string $source): array
     {
         $parser = (new ParserFactory())->createForNewestSupportedVersion();
@@ -52,20 +53,28 @@ final class Detector
 
                 $offset = $operand->getStartFilePos();
                 $newline = strrpos(substr($source, 0, $offset), "\n");
-                $diagnostics[] = new Diagnostic(
-                    $offset,
-                    $operand->getStartLine(),
-                    $newline === false ? $offset + 1 : $offset - $newline,
-                    self::excerpt($operand, $tokens),
-                    $operator,
-                    $enclosing,
-                );
+                $diagnostic = new stdClass();
+                $diagnostic->offset = $offset;
+                $diagnostic->line = $operand->getStartLine();
+                $diagnostic->column = $newline === false ? $offset + 1 : $offset - $newline;
+                $diagnostic->operand = self::excerpt($operand, $tokens);
+                $diagnostic->operator = $operator;
+                $diagnostic->enclosing = $enclosing;
+                $diagnostics[] = $diagnostic;
             }
         }
 
-        usort($diagnostics, static fn (Diagnostic $a, Diagnostic $b): int => $a->offset <=> $b->offset);
+        usort($diagnostics, self::byOffset(...));
 
         return $diagnostics;
+    }
+
+    private static function byOffset(stdClass $a, stdClass $b): int
+    {
+        $left = property_exists($a, 'offset') && is_int($a->offset) ? $a->offset : 0;
+        $right = property_exists($b, 'offset') && is_int($b->offset) ? $b->offset : 0;
+
+        return $left <=> $right;
     }
 
     private static function operator(Expr $expression): ?string
