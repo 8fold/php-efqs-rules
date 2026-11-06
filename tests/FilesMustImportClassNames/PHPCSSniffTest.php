@@ -18,8 +18,9 @@ use PHPUnit\Framework\TestCase;
 
 final class PHPCSSniffTest extends TestCase
 {
-    private const string CODE =
-        'EfqsPHPCS.Files.FilesMustImportClassNames.Diagnostic';
+    private const string SNIFF = 'EfqsPHPCS.Files.FilesMustImportClassNames';
+
+    private const string CODE = self::SNIFF . '.Diagnostic';
 
     #[Test]
     #[Group('phpcs')]
@@ -144,7 +145,7 @@ final class PHPCSSniffTest extends TestCase
         class_exists(Tokens::class);
 
         $standard = dirname(__DIR__, 2) . '/phpcs/EfqsPHPCS/ruleset.xml';
-        $config = new Config(['--standard=' . $standard, '--severity=1']);
+        $config = new Config(['--standard=' . $standard, '--sniffs=' . self::SNIFF, '--severity=1']);
         $config->cache = false;
 
         return [new Ruleset($config), $config];

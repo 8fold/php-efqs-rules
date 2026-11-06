@@ -8,6 +8,7 @@ use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
+use RuntimeException;
 use stdClass;
 
 /**
@@ -22,14 +23,17 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /**
-     * Stub pending implementation (gate 6): detects nothing.
-     *
      * @param FileNode $node
      * @return list<stdClass>
      */
     protected static function detect(Node $node, Scope $scope): array
     {
-        return [];
+        $source = file_get_contents($scope->getFile());
+        if ($source === false) {
+            throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
+        }
+
+        return Detector::detect($source);
     }
 
     protected static function main(stdClass $diagnostic): string
