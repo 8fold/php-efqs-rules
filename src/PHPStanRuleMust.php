@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eightfold\EfqsRules;
+
+use PhpParser\Node;
+use PHPStan\Analyser\Scope;
+use PHPStan\Node\FileNode;
+use PHPStan\Rules\Rule;
+use PHPStan\Rules\RuleErrorBuilder;
+use RuntimeException;
+use stdClass;
+
+/**
+ * Base for MUST-level conventions: diagnostics are non-ignorable, and the
+ * identifier derives from the convention name, so a rename propagates.
+ *
+ * A convention implements the seams: detect(), main(), and help().
+ *
+ * @implements Rule<FileNode>
+ */
+abstract class PHPStanRuleMust implements Rule
+{
+    /**
+     * `efqs.` plus the lower-camel convention name, derived from the
+     * convention's namespace segment (Eightfold\EfqsRules\<ConventionName>).
+     */
+    final public static function identifier(): string
+    {
+        $segments = explode('\\', static::class);
+        $convention = $segments[count($segments) - 2] ?? '';
+
+        return 'efqs.' . lcfirst($convention);
+    }
+
+    public function getNodeType(): string
+    {
+        return FileNode::class;
+    }
+
+    public function processNode(Node $node, Scope $scope): array
+    {
+        $source = file_get_contents($scope->getFile());
+        if ($source === false) {
+            throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
+        }
+
+        $errors = [];
+        foreach ($this->detect($source) as $diagnostic) {
+            if (
+                property_exists($diagnostic, 'line') === false
+                || is_int($diagnostic->line) === false
+            ) {
+                continue;
+            }
+
+            $errors[] = RuleErrorBuilder::message($this->main($diagnostic))
+                ->line($diagnostic->line)
+                ->tip($this->help($diagnostic))
+                ->identifier(static::identifier())
+                ->nonIgnorable()
+                ->build();
+        }
+
+        return $errors;
+    }
+
+    /** @return list<stdClass> */
+    abstract protected function detect(string $source): array;
+
+    abstract protected function main(stdClass $diagnostic): string;
+
+    abstract protected function help(stdClass $diagnostic): string;
+}

@@ -4,52 +4,24 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
-use PhpParser\Node;
-use PHPStan\Analyser\Scope;
-use PHPStan\Node\FileNode;
-use PHPStan\Rules\Rule;
-use PHPStan\Rules\RuleErrorBuilder;
-use RuntimeException;
+use Eightfold\EfqsRules\PHPStanRuleMust;
+use stdClass;
 
-/**
- * @implements Rule<FileNode>
- */
-final class PHPStanRule implements Rule
+final class PHPStanRule extends PHPStanRuleMust
 {
-    private static function identifier(): string
+    /** @return list<stdClass> */
+    protected function detect(string $source): array
     {
-        return 'efqs.' . lcfirst(basename(__DIR__));
+        return Detector::detect($source);
     }
 
-    public function getNodeType(): string
+    protected function main(stdClass $diagnostic): string
     {
-        return FileNode::class;
+        return Message::main($diagnostic);
     }
 
-    public function processNode(Node $node, Scope $scope): array
+    protected function help(stdClass $diagnostic): string
     {
-        $source = file_get_contents($scope->getFile());
-        if ($source === false) {
-            throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
-        }
-
-        $errors = [];
-        foreach (Detector::detect($source) as $diagnostic) {
-            if (
-                property_exists($diagnostic, 'line') === false
-                || is_int($diagnostic->line) === false
-            ) {
-                continue;
-            }
-
-            $errors[] = RuleErrorBuilder::message(Message::main($diagnostic))
-                ->line($diagnostic->line)
-                ->tip(Message::help($diagnostic))
-                ->identifier(self::identifier())
-                ->nonIgnorable()
-                ->build();
-        }
-
-        return $errors;
+        return Message::help($diagnostic);
     }
 }
