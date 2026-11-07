@@ -25,7 +25,6 @@ final class EffectiveAnalysisTest extends TestCase
 {
     /** @var list<string> every identifier emitted by phpstan-strict-rules */
     private const array DISABLED_IDENTIFIERS = [
-        'arrayFilter.strict',
         'booleanAnd.leftNotBoolean',
         'booleanAnd.rightNotBoolean',
         'booleanNot.exprNotBoolean',
@@ -91,6 +90,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('closure.useThis', $identifiers);
         self::assertContains('method.nameCase', $identifiers);
         self::assertContains('function.strict', $identifiers);
+        self::assertContains('arrayFilter.strict', $identifiers);
     }
 
     #[Test]
@@ -133,6 +133,7 @@ final class EffectiveAnalysisTest extends TestCase
         $short = $one ?: 2;
         $list = [$one, $two];
         $found = in_array($one, $list);
+        $filtered = array_filter($list);
 
         $scratch = new \STDCLASS();
 
@@ -197,8 +198,6 @@ final class EffectiveAnalysisTest extends TestCase
 
         $name = 'int';
         $$name = 2;
-
-        $filtered = array_filter($list);
 
         class ProbeParent extends ArrayObject
         {
