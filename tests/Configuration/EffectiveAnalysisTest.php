@@ -30,7 +30,6 @@ final class EffectiveAnalysisTest extends TestCase
         'booleanNot.exprNotBoolean',
         'booleanOr.leftNotBoolean',
         'booleanOr.rightNotBoolean',
-        'constructor.call',
         'constructor.missingParentCall',
         'div.leftNonNumeric',
         'div.rightNonNumeric',
@@ -91,6 +90,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('method.nameCase', $identifiers);
         self::assertContains('function.strict', $identifiers);
         self::assertContains('arrayFilter.strict', $identifiers);
+        self::assertContains('constructor.call', $identifiers);
     }
 
     #[Test]
@@ -154,6 +154,9 @@ final class EffectiveAnalysisTest extends TestCase
                 return 0;
             }
         }
+
+        $override = new ProbeCaseOverride();
+        $override->__construct();
         PHP;
     }
 
@@ -215,9 +218,6 @@ final class EffectiveAnalysisTest extends TestCase
 
         $probe = new ProbeStatic();
         $probe->go();
-
-        $parent = new ProbeParent();
-        $parent->__construct();
         PHP;
     }
 
