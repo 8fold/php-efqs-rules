@@ -78,7 +78,7 @@ final class PHPStanRule extends PHPStanRuleMust
                 $diagnostic = new stdClass();
                 $diagnostic->offset = $offset;
                 $diagnostic->line = $operand->getStartLine();
-                $diagnostic->column = $newline === false ? $offset + 1 : $offset - $newline;
+                $diagnostic->column = ($newline === false) ? $offset + 1 : $offset - $newline;
                 $diagnostic->operand = self::excerpt($operand, $tokens);
                 $diagnostic->operator = $operator;
                 $diagnostic->enclosing = $enclosing;
@@ -103,8 +103,8 @@ final class PHPStanRule extends PHPStanRuleMust
 
     private static function byOffset(stdClass $a, stdClass $b): int
     {
-        $left = property_exists($a, 'offset') && is_int($a->offset) ? $a->offset : 0;
-        $right = property_exists($b, 'offset') && is_int($b->offset) ? $b->offset : 0;
+        $left = (property_exists($a, 'offset') && is_int($a->offset)) ? $a->offset : 0;
+        $right = (property_exists($b, 'offset') && is_int($b->offset)) ? $b->offset : 0;
 
         return $left <=> $right;
     }

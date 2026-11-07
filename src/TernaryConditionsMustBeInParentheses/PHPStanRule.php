@@ -63,7 +63,7 @@ final class PHPStanRule extends PHPStanRuleMust
 
             $diagnostic = new stdClass();
             $diagnostic->line = $tokens[$after]->line;
-            $diagnostic->operator = $ternary->if === null ? '?:' : '?';
+            $diagnostic->operator = ($ternary->if === null) ? '?:' : '?';
             $found[$after] = $diagnostic;
         }
 

@@ -191,7 +191,7 @@ final class PHPCSSniff implements Sniff
 
             if ($depth === 0) {
                 $rank = self::PRECEDENCE[$token['code']] ?? null;
-                if ($rank !== null && ($direction > 0 ? $rank <= $precedence : $rank < $precedence)) {
+                if ($rank !== null && (($direction > 0) ? $rank <= $precedence : $rank < $precedence)) {
                     break;
                 }
             }
@@ -240,7 +240,7 @@ final class PHPCSSniff implements Sniff
                 continue;
             }
 
-            $rank = $depth === 0 ? (self::PRECEDENCE[$token['code']] ?? null) : null;
+            $rank = ($depth === 0) ? (self::PRECEDENCE[$token['code']] ?? null) : null;
             if ($rank !== null && $rank > 0 && $rank < $loosest) {
                 $loosest = $rank;
                 $root = $token['code'];
