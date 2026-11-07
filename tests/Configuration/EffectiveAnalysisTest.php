@@ -41,7 +41,6 @@ final class EffectiveAnalysisTest extends TestCase
         'doWhile.condNotBoolean',
         'elseif.condNotBoolean',
         'empty.notAllowed',
-        'equal.notAllowed',
         'for.variableOverwrite',
         'foreach.keyOverwrite',
         'foreach.valueOverwrite',
@@ -59,7 +58,6 @@ final class EffectiveAnalysisTest extends TestCase
         'mod.rightNonNumeric',
         'mul.leftNonNumeric',
         'mul.rightNonNumeric',
-        'notEqual.notAllowed',
         'plus.leftNonNumeric',
         'plus.rightNonNumeric',
         'postDec.nonNumeric',
@@ -91,6 +89,8 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('efqs.filesMustImportClassNames', $identifiers);
         self::assertContains('efqs.filesMustNotGroupImportedClassNames', $identifiers);
         self::assertContains('efqs.logicalOperandsMustBeInParentheses', $identifiers);
+        self::assertContains('equal.notAllowed', $identifiers);
+        self::assertContains('notEqual.notAllowed', $identifiers);
     }
 
     #[Test]
@@ -122,6 +122,11 @@ final class EffectiveAnalysisTest extends TestCase
         if ($ready && $admin || $legacy) {
         }
 
+        $one = 1;
+        $two = 2;
+        $equal = $one == $two;
+        $different = $one != $two;
+
         $scratch = new \STDCLASS();
         PHP;
     }
@@ -141,8 +146,6 @@ final class EffectiveAnalysisTest extends TestCase
 
         $int = 1;
         $str = 'x';
-
-        $loose = $int == 1;
 
         if ($int && $str) {
         }
