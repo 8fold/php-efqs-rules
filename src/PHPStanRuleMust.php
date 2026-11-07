@@ -9,6 +9,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
+use RuntimeException;
 use stdClass;
 
 /**
@@ -19,8 +20,8 @@ use stdClass;
  * help() — all static, so tests can exercise messages directly. nodeType()
  * declares the observed node — FileNode::class for whole-file conventions,
  * or for example Class_::class for class declarations. detect() receives
- * the node and scope; whole-file conventions read the source from the
- * scope there.
+ * the node and scope; whole-file conventions read the source via
+ * static::source($scope).
  *
  * @template TNode of Node
  * @implements Rule<TNode>
@@ -84,6 +85,19 @@ abstract class PHPStanRuleMust implements Rule
         }
 
         return $errors;
+    }
+
+    /**
+     * The whole-file source for detect() seams observing FileNode.
+     */
+    final protected static function source(Scope $scope): string
+    {
+        $source = file_get_contents($scope->getFile());
+        if ($source === false) {
+            throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
+        }
+
+        return $source;
     }
 
     /**
