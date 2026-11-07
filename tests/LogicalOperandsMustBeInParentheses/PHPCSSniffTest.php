@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
+use LogicException;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;
 use PHP_CodeSniffer\Files\File;
@@ -22,6 +23,118 @@ final class PHPCSSniffTest extends TestCase
     private const string SNIFF = 'EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses';
 
     private const string CODE = self::SNIFF . '.Diagnostic';
+
+    /**
+     * Each expected triple quotes the operand with whitespace collapsed, then
+     * names the operand's operator and the operator it is an operand of.
+     *
+     * @param list<array{string, string, string}> $expected
+     */
+    #[Test]
+    #[Group('phpcs')]
+    #[DataProvider('expressions')]
+    public function detection_preserves_expression_boundaries_and_literal_content(
+        string $expression,
+        array $expected,
+    ): void {
+        $messages = [];
+        foreach ($expected as [$operand, $operator, $enclosing]) {
+            $diagnostic = new stdClass();
+            $diagnostic->operand = $operand;
+            $diagnostic->operator = $operator;
+            $diagnostic->enclosing = $enclosing;
+            $messages[] = Message::combined($diagnostic);
+        }
+
+        [$ruleset, $config] = self::configuration();
+        $file = new DummyFile('<?php ' . $expression . ';', $ruleset, $config);
+        $file->process();
+
+        parent::assertSame($messages, array_column(self::errors($file), 'message'));
+    }
+
+    /** @return array<string, array{string, list<array{string, string, string}>}> */
+    public static function expressions(): array
+    {
+        return [
+            'complete grouping with grouped leaves' => ['(($a) && ($b)) || $c', []],
+            'leaf grouping is not composite grouping' => [
+                '($a) && ($b) || $c',
+                [['($a) && ($b)', '&&', '||']],
+            ],
+            'whole expression is not operand grouping' => [
+                '($a && $b || $c)',
+                [['$a && $b', '&&', '||']],
+            ],
+            'reversed operands' => ['$a || $b && $c', [['$b && $c', '&&', '||']]],
+            'independent arguments' => ['verify($a && $b, $c || $d)', []],
+            'independent array elements' => ['[$a && $b, $c || $d]', []],
+            'conditional delimiters are not operand grouping' => [
+                'if ($a && $b || $c) {}',
+                [['$a && $b', '&&', '||']],
+            ],
+            'operator text is not code' => ['"&& ||"', []],
+            'literal whitespace is preserved' => [
+                '"a  b" === $value && $ready || $admin',
+                [['"a  b" === $value && $ready', '&&', '||']],
+            ],
+            'literal parentheses do not affect grouping' => [
+                '"{$value}(" && $ready || $admin',
+                [['"{$value}(" && $ready', '&&', '||']],
+            ],
+            'comments are normalized as whitespace' => [
+                '$a && /* rationale */ $b || $c',
+                [['$a && $b', '&&', '||']],
+            ],
+            'grouping comments do not hide parentheses' => [
+                '( /* rationale */ $a && $b /* rationale */ ) || $c',
+                [],
+            ],
+            'same conjunction family' => ['$a && $b and $c', []],
+            'same disjunction family' => ['$a || $b or $c', []],
+            'mixed operator spellings' => ['$a && $b or $c', [['$a && $b', '&&', 'or']]],
+            'comparison operand' => ['$age >= 18 && $ready', []],
+            'instanceof operand' => [
+                '$subject instanceof \stdClass && $ready',
+                [['$subject instanceof \stdClass', 'instanceof', '&&']],
+            ],
+            'grouped instanceof operand' => ['($subject instanceof \stdClass) && $ready', []],
+            'negated grouped expression' => ['!($a && $b) || $c', []],
+        ];
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    public function multiline_diagnostics_locate_the_start_of_the_operand(): void
+    {
+        $diagnostic = new stdClass();
+        $diagnostic->operand = '$a && $b';
+        $diagnostic->operator = '&&';
+        $diagnostic->enclosing = '||';
+
+        [$ruleset, $config] = self::configuration();
+        $file = new DummyFile("<?php\n\t\$a\n\t&& \$b\n\t|| \$c;", $ruleset, $config);
+        $file->process();
+
+        parent::assertSame([[
+            'line' => 2,
+            'column' => 2,
+            'message' => Message::combined($diagnostic),
+            'code' => self::CODE,
+        ]], self::errors($file));
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    public function invalid_php_is_not_reported_as_compliant(): void
+    {
+        [$ruleset, $config] = self::configuration();
+        $file = new DummyFile('<?php $a && || $b;', $ruleset, $config);
+
+        $this->expectException(LogicException::class);
+
+        $file->process();
+    }
 
     #[Test]
     #[Group('phpcs')]
