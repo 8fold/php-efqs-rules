@@ -41,7 +41,6 @@ final class EffectiveAnalysisTest extends TestCase
         'for.variableOverwrite',
         'foreach.keyOverwrite',
         'foreach.valueOverwrite',
-        'function.strict',
         'if.condNotBoolean',
         'logicalAnd.leftNotBoolean',
         'logicalAnd.rightNotBoolean',
@@ -91,6 +90,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('ternary.shortNotAllowed', $identifiers);
         self::assertContains('closure.useThis', $identifiers);
         self::assertContains('method.nameCase', $identifiers);
+        self::assertContains('function.strict', $identifiers);
     }
 
     #[Test]
@@ -131,6 +131,8 @@ final class EffectiveAnalysisTest extends TestCase
         $out = `echo hi`;
         $implicit[] = 1;
         $short = $one ?: 2;
+        $list = [$one, $two];
+        $found = in_array($one, $list);
 
         $scratch = new \STDCLASS();
 
@@ -187,8 +189,6 @@ final class EffectiveAnalysisTest extends TestCase
         $arith = '5' + $int;
         $minus = -$str;
         $inc = $str++;
-
-        $found = in_array(1, $list);
 
         switch ($int) {
             case 'one':
