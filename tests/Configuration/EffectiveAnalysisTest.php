@@ -31,7 +31,6 @@ final class EffectiveAnalysisTest extends TestCase
         'booleanNot.exprNotBoolean',
         'booleanOr.leftNotBoolean',
         'booleanOr.rightNotBoolean',
-        'closure.useThis',
         'constructor.call',
         'constructor.missingParentCall',
         'div.leftNonNumeric',
@@ -91,6 +90,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('backtick.notAllowed', $identifiers);
         self::assertContains('variable.implicitArray', $identifiers);
         self::assertContains('ternary.shortNotAllowed', $identifiers);
+        self::assertContains('closure.useThis', $identifiers);
     }
 
     #[Test]
@@ -132,6 +132,16 @@ final class EffectiveAnalysisTest extends TestCase
         $short = $one ?: 2;
 
         $scratch = new \STDCLASS();
+
+        class ProbeClosureBinding
+        {
+            public function make(): void
+            {
+                $self = $this;
+                $closure = function () use ($self): void {
+                };
+            }
+        }
         PHP;
     }
 
@@ -205,16 +215,6 @@ final class EffectiveAnalysisTest extends TestCase
 
         $parent = new ProbeParent();
         $parent->__construct();
-
-        class ProbeClosure
-        {
-            public function make(): void
-            {
-                $self = $this;
-                $closure = function () use ($self): void {
-                };
-            }
-        }
         PHP;
     }
 
