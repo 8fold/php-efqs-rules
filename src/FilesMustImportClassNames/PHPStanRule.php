@@ -6,6 +6,9 @@ namespace Eightfold\EfqsRules\FilesMustImportClassNames;
 
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
+use PhpParser\Node\Name\FullyQualified;
+use PhpParser\NodeFinder;
+use PhpParser\ParserFactory;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use RuntimeException;
@@ -23,6 +26,10 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /**
+     * Docblocks are not nodes and import use declarations are not
+     * FullyQualified nodes, so both stay compliant without filtering; trait
+     * use is FullyQualified and stays flagged.
+     *
      * @param FileNode $node
      * @return list<stdClass>
      */
@@ -33,7 +40,17 @@ final class PHPStanRule extends PHPStanRuleMust
             throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
         }
 
-        return Detector::detect($source);
+        $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse($source) ?? [];
+
+        $diagnostics = [];
+        foreach ((new NodeFinder())->findInstanceOf($nodes, FullyQualified::class) as $name) {
+            $diagnostic = new stdClass();
+            $diagnostic->line = $name->getStartLine();
+            $diagnostic->operand = $name->toCodeString();
+            $diagnostics[] = $diagnostic;
+        }
+
+        return $diagnostics;
     }
 
     protected static function main(stdClass $diagnostic): string
