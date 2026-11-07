@@ -30,6 +30,7 @@ PHPStan:
 ```neon
 rules:
 	- Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule
+	- Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals\PHPStanRule
 ```
 
 PHPCS:
@@ -37,6 +38,7 @@ PHPCS:
 ```xml
 <config name="installed_paths" value="vendor/8fold/php-efqs-rules/phpcs"/>
 <rule ref="EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses"/>
+<rule ref="EfqsPHPCS.Operators.TernaryOperatorsMustNotBeInConditionals"/>
 ```
 
 A convention's intentionally noncompliant fixtures are excluded from that convention while compliant fixtures stay in scope as false-positive checks:
@@ -66,5 +68,9 @@ This is a MUST convention, so its diagnostics cannot be suppressed. PHPStan repo
 ```
 
 PHPCS rulesets can also exclude the sniff; that configuration remains the consumer's responsibility.
+
+## Ternary operators in conditionals
+
+`TernaryOperatorsMustNotBeInConditionals` keeps full and shorthand ternaries out of `if`, `elseif`, `while`, `do…while`, and `for` conditions. Ternaries nested inside ternary conditions are included; `switch` and `match` subjects are excluded. Extract the ternary result into a named variable before testing it.
 
 ---

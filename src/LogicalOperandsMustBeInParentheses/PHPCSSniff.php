@@ -191,8 +191,11 @@ final class PHPCSSniff implements Sniff
 
             if ($depth === 0) {
                 $rank = self::PRECEDENCE[$token['code']] ?? null;
-                if ($rank !== null && (($direction > 0) ? $rank <= $precedence : $rank < $precedence)) {
-                    break;
+                if ($rank !== null) {
+                    $bindsAway = ($direction > 0) ? $rank <= $precedence : $rank < $precedence;
+                    if ($bindsAway) {
+                        break;
+                    }
                 }
             }
 
