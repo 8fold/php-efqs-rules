@@ -25,7 +25,7 @@ function compliantCases(
     $comparison = ($age >= 18) ? 'adult' : 'minor';
 
     // The shorthand ternary groups its condition too.
-    $shorthand = ($name) ?: 'anonymous'; // @phpstan-ignore ternary.shortNotAllowed
+    $shorthand = ($name) ?: 'anonymous';
 
     // Grouping applies outside assignments, such as in a return value.
     $returned = (static fn(bool $flag): string => ($flag) ? 'yes' : 'no')($isAdult);
