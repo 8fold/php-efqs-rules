@@ -5,12 +5,10 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
 use DateTime;
-use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Detector;
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
-use stdClass;
 
 // An extends reference uses the imported unqualified name.
 /**
@@ -23,7 +21,7 @@ abstract class CompliantExtension extends PHPStanRuleMust
 /**
  * A parameter type declaration (see the signature) uses the imported name.
  *
- * @return array{PHPStanRule, list<stdClass>, Scope, DateTime}
+ * @return array{PHPStanRule, string, Scope, DateTime}
  */
 function compliantReferences(Scope $scope): array
 {
@@ -31,7 +29,7 @@ function compliantReferences(Scope $scope): array
     $rule = new PHPStanRule();
 
     // A static call uses the imported unqualified name.
-    $diagnostics = Detector::detect('<?php echo 1;');
+    $identifier = PHPStanRule::identifier();
 
     // SPL classes are imported too; global classes are not exempt.
     $now = new DateTime();
@@ -41,5 +39,5 @@ function compliantReferences(Scope $scope): array
     /** @var \Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPCSSniff|null */
     $sniff = null;
 
-    return [$rule, $diagnostics, $scope, $now];
+    return [$rule, $identifier, $scope, $now];
 }

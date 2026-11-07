@@ -21,7 +21,7 @@ final class Diagnostics
     {
         return [
             self::diagnostic(11, 17, '\Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
-            self::diagnostic(14, 20, '\Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Detector'),
+            self::diagnostic(14, 19, '\Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
             self::diagnostic(17, 32, '\Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
             self::diagnostic(20, 36, '\Eightfold\EfqsRules\PHPStanRuleMust'),
             self::diagnostic(24, 13, '\Eightfold\EfqsRules\PHPStanRuleMust'),

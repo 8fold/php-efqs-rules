@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
-/** @return list<object> */
+/** @return list<object|string> */
 function noncompliantReferences(): array
 {
     // Instantiation with a fully qualified name hides the dependency in the body.
     $rule = new \Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule();
 
     // A static call on a fully qualified name is the same hidden dependency.
-    $diagnostics = \Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Detector::detect('<?php echo 1;');
+    $identifier = \Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule::identifier();
 
     // An instanceof check on a fully qualified name is the same hidden dependency.
     $isRule = $rule instanceof \Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule;
@@ -26,7 +26,7 @@ function noncompliantReferences(): array
     // SPL classes are not exempt: a fully qualified DateTime hides the dependency.
     $now = new \DateTime();
 
-    return [$rule, $diagnostics, $isRule, $extension, $name, $now];
+    return [$rule, $identifier, $isRule, $extension, $name, $now];
 }
 
 // A fully qualified parameter type is a dependency the import list does not declare.
