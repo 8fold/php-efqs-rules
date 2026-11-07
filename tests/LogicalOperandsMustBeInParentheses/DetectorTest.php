@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use StdClass;
+use stdClass;
 
 final class DetectorTest extends TestCase
 {
@@ -24,7 +24,7 @@ final class DetectorTest extends TestCase
         array $expected,
     ): void {
         $actual = array_map(
-            static fn (StdClass $diagnostic): array => [
+            static fn (stdClass $diagnostic): array => [
                 $diagnostic->operand,
                 $diagnostic->operator,
                 $diagnostic->enclosing,

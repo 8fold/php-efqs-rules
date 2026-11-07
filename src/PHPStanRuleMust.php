@@ -9,7 +9,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
-use StdClass;
+use stdClass;
 
 /**
  * Base for MUST-level conventions: diagnostics are non-ignorable, and the
@@ -88,11 +88,11 @@ abstract class PHPStanRuleMust implements Rule
 
     /**
      * @param TNode $node
-     * @return list<StdClass>
+     * @return list<stdClass>
      */
     abstract protected static function detect(Node $node, Scope $scope): array;
 
-    abstract protected static function main(StdClass $diagnostic): string;
+    abstract protected static function main(stdClass $diagnostic): string;
 
-    abstract protected static function help(StdClass $diagnostic): string;
+    abstract protected static function help(stdClass $diagnostic): string;
 }

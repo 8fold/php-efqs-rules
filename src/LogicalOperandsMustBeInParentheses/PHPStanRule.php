@@ -9,7 +9,7 @@ use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use RuntimeException;
-use StdClass;
+use stdClass;
 
 /**
  * @extends PHPStanRuleMust<FileNode>
@@ -24,7 +24,7 @@ final class PHPStanRule extends PHPStanRuleMust
 
     /**
      * @param FileNode $node
-     * @return list<StdClass>
+     * @return list<stdClass>
      */
     protected static function detect(Node $node, Scope $scope): array
     {
@@ -36,12 +36,12 @@ final class PHPStanRule extends PHPStanRuleMust
         return Detector::detect($source);
     }
 
-    protected static function main(StdClass $diagnostic): string
+    protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
-    protected static function help(StdClass $diagnostic): string
+    protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }

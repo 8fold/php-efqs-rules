@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use StdClass;
+use stdClass;
 
 final class PHPCSSniffTest extends TestCase
 {
@@ -105,7 +105,7 @@ final class PHPCSSniffTest extends TestCase
 
         parent::assertCount(1, $errors);
 
-        $diagnostic = new StdClass();
+        $diagnostic = new stdClass();
         $diagnostic->operand = $operand;
         $diagnostic->operator = '&&';
         $diagnostic->enclosing = '||';

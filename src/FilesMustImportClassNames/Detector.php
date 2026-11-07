@@ -7,7 +7,7 @@ namespace Eightfold\EfqsRules\FilesMustImportClassNames;
 use PhpParser\Node\Name\FullyQualified;
 use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
-use StdClass;
+use stdClass;
 
 final class Detector
 {
@@ -15,7 +15,7 @@ final class Detector
      * Docblocks are not nodes and use declarations are not FullyQualified
      * nodes, so both stay compliant without filtering.
      *
-     * @return list<StdClass>
+     * @return list<stdClass>
      */
     public static function detect(string $source): array
     {
@@ -26,7 +26,7 @@ final class Detector
         foreach ((new NodeFinder())->findInstanceOf($nodes, FullyQualified::class) as $node) {
             $offset = $node->getStartFilePos();
             $newline = strrpos(substr($source, 0, $offset), "\n");
-            $diagnostic = new StdClass();
+            $diagnostic = new stdClass();
             $diagnostic->offset = $offset;
             $diagnostic->line = $node->getStartLine();
             $diagnostic->column = $newline === false ? $offset + 1 : $offset - $newline;
@@ -39,7 +39,7 @@ final class Detector
         return $diagnostics;
     }
 
-    private static function byOffset(StdClass $a, StdClass $b): int
+    private static function byOffset(stdClass $a, stdClass $b): int
     {
         $left = property_exists($a, 'offset') && is_int($a->offset) ? $a->offset : 0;
         $right = property_exists($b, 'offset') && is_int($b->offset) ? $b->offset : 0;
