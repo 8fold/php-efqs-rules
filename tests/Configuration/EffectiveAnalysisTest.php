@@ -1,0 +1,287 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eightfold\EfqsRules\Tests\Configuration;
+
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Behavioral guard for phpstan.neon: the checks we believe are enabled must
+ * actually fire, and the strict-rules toggles we believe are off must stay
+ * silent. A parameter can be set yet inert (the master-switch case), so the
+ * assertion runs real analysis and reads error identifiers, never settings.
+ *
+ * Probes are generated into a unique temp directory per run: no fixture file
+ * sits in tests/ for the repository's own analysis to trip over, and no
+ * result-cache state can leak between runs.
+ *
+ * Adoption protocol for the strict-rules triage: when a toggle is enabled,
+ * move its identifiers from DISABLED_IDENTIFIERS to the enabled probe and
+ * its expectation list.
+ */
+final class EffectiveAnalysisTest extends TestCase
+{
+    /** @var list<string> every identifier emitted by phpstan-strict-rules */
+    private const array DISABLED_IDENTIFIERS = [
+        'arrayFilter.strict',
+        'backtick.notAllowed',
+        'booleanAnd.leftNotBoolean',
+        'booleanAnd.rightNotBoolean',
+        'booleanNot.exprNotBoolean',
+        'booleanOr.leftNotBoolean',
+        'booleanOr.rightNotBoolean',
+        'cast.useless',
+        'closure.useThis',
+        'constructor.call',
+        'constructor.missingParentCall',
+        'div.leftNonNumeric',
+        'div.rightNonNumeric',
+        'doWhile.condNotBoolean',
+        'elseif.condNotBoolean',
+        'empty.notAllowed',
+        'equal.notAllowed',
+        'for.variableOverwrite',
+        'foreach.keyOverwrite',
+        'foreach.valueOverwrite',
+        'function.strict',
+        'if.condNotBoolean',
+        'logicalAnd.leftNotBoolean',
+        'logicalAnd.rightNotBoolean',
+        'logicalOr.leftNotBoolean',
+        'logicalOr.rightNotBoolean',
+        'method.dynamicName',
+        'method.nameCase',
+        'minus.leftNonNumeric',
+        'minus.rightNonNumeric',
+        'mod.leftNonNumeric',
+        'mod.rightNonNumeric',
+        'mul.leftNonNumeric',
+        'mul.rightNonNumeric',
+        'notEqual.notAllowed',
+        'plus.leftNonNumeric',
+        'plus.rightNonNumeric',
+        'postDec.nonNumeric',
+        'postInc.nonNumeric',
+        'pow.leftNonNumeric',
+        'pow.rightNonNumeric',
+        'preDec.nonNumeric',
+        'preInc.nonNumeric',
+        'property.dynamicName',
+        'staticMethod.dynamicCall',
+        'staticMethod.dynamicName',
+        'staticProperty.dynamicName',
+        'switch.type',
+        'ternary.condNotBoolean',
+        'ternary.shortNotAllowed',
+        'unaryMinus.nonNumeric',
+        'unaryPlus.nonNumeric',
+        'variable.dynamicName',
+        'variable.implicitArray',
+        'while.condNotBoolean',
+    ];
+
+    #[Test]
+    public function enabled_checks_produce_their_identifiers(): void
+    {
+        $identifiers = self::identifiersOf(self::enabledProbe());
+
+        self::assertContains('class.nameCase', $identifiers);
+        self::assertContains('efqs.filesMustImportClassNames', $identifiers);
+        self::assertContains('efqs.filesMustNotGroupImportedClassNames', $identifiers);
+        self::assertContains('efqs.logicalOperandsMustBeInParentheses', $identifiers);
+    }
+
+    #[Test]
+    public function disabled_strict_toggles_produce_none_of_their_identifiers(): void
+    {
+        $identifiers = self::identifiersOf(self::disabledProbe());
+
+        self::assertSame([], array_values(array_intersect($identifiers, self::DISABLED_IDENTIFIERS)));
+    }
+
+    /**
+     * One trigger per enabled check: group use (our no-group convention),
+     * unparenthesized mixed logical operators (our parentheses convention),
+     * and a mis-cased inline fully qualified name (native class.nameCase
+     * plus our import convention — one line, two independent checks).
+     */
+    private static function enabledProbe(): string
+    {
+        return <<<'PHP'
+        <?php
+
+        declare(strict_types=1);
+
+        use Foo\{Bar};
+
+        $ready = true;
+        $admin = false;
+        $legacy = true;
+        if ($ready && $admin || $legacy) {
+        }
+
+        $scratch = new \STDCLASS();
+        PHP;
+    }
+
+    /**
+     * One trigger per disabled strict-rules toggle, written clean against
+     * this repository's own conventions so only a drifted toggle can fire.
+     */
+    private static function disabledProbe(): string
+    {
+        return <<<'PHP'
+        <?php
+
+        declare(strict_types=1);
+
+        use ArrayObject;
+
+        $int = 1;
+        $str = 'x';
+
+        $loose = $int == 1;
+
+        if ($int && $str) {
+        }
+        while ($int) {
+            break;
+        }
+
+        $cast = (int) $int;
+
+        $backtick = `echo hi`;
+
+        $empty = empty($str);
+
+        $implicit[] = 1;
+
+        $short = $int ?: 2;
+
+        $list = [1, 2];
+        foreach ($list as $int) {
+        }
+        for ($int = 0; $int < 1; ++$int) {
+        }
+
+        $arith = '5' + $int;
+        $minus = -$str;
+        $inc = $str++;
+
+        $found = in_array(1, $list);
+
+        switch ($int) {
+            case 'one':
+                break;
+        }
+
+        $name = 'int';
+        $$name = 2;
+
+        $filtered = array_filter($list);
+
+        class ProbeParent extends ArrayObject
+        {
+            public function __construct()
+            {
+            }
+
+            public function COUNT(): int
+            {
+                return 0;
+            }
+        }
+
+        class ProbeStatic
+        {
+            public static function go(): void
+            {
+            }
+        }
+
+        $probe = new ProbeStatic();
+        $probe->go();
+
+        $parent = new ProbeParent();
+        $parent->__construct();
+
+        class ProbeClosure
+        {
+            public function make(): void
+            {
+                $self = $this;
+                $closure = function () use ($self): void {
+                };
+            }
+        }
+        PHP;
+    }
+
+    /**
+     * Runs the repository's real PHPStan configuration against the probe in
+     * a throwaway directory and returns the reported identifiers.
+     *
+     * @return list<string>
+     */
+    private static function identifiersOf(string $source): array
+    {
+        $root = dirname(__DIR__, 4);
+        $dir = sys_get_temp_dir() . '/efqs-config-probe-' . uniqid('', true);
+        if (mkdir($dir) === false) {
+            self::fail('Unable to create the probe directory.');
+        }
+        file_put_contents($dir . '/Probe.php', $source);
+
+        $command = implode(' ', [
+            escapeshellarg(PHP_BINARY),
+            escapeshellarg($root . '/vendor/bin/phpstan'),
+            'analyse',
+            '--configuration=' . escapeshellarg($root . '/phpstan.neon'),
+            '--error-format=json',
+            '--no-progress',
+            escapeshellarg($dir),
+            '2>/dev/null',
+        ]);
+
+        $output = [];
+        $exitCode = 0;
+        exec($command, $output, $exitCode);
+
+        unlink($dir . '/Probe.php');
+        rmdir($dir);
+
+        $decoded = json_decode(implode("\n", $output), true);
+        if (is_array($decoded) === false || array_key_exists('files', $decoded) === false) {
+            self::fail('PHPStan did not return a JSON result: ' . implode("\n", $output));
+        }
+
+        $files = $decoded['files'];
+        if (is_array($files) === false) {
+            self::fail('PHPStan returned a malformed files section.');
+        }
+
+        $identifiers = [];
+        foreach ($files as $file) {
+            if (is_array($file) === false) {
+                continue;
+            }
+            $messages = $file['messages'] ?? [];
+            if (is_array($messages) === false) {
+                continue;
+            }
+            foreach ($messages as $message) {
+                if (is_array($message) === false) {
+                    continue;
+                }
+                $identifier = $message['identifier'] ?? null;
+                if (is_string($identifier)) {
+                    $identifiers[] = $identifier;
+                }
+            }
+        }
+
+        return $identifiers;
+    }
+}
