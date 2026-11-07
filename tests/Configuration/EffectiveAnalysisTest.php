@@ -48,7 +48,6 @@ final class EffectiveAnalysisTest extends TestCase
         'logicalOr.leftNotBoolean',
         'logicalOr.rightNotBoolean',
         'method.dynamicName',
-        'method.nameCase',
         'minus.leftNonNumeric',
         'minus.rightNonNumeric',
         'mod.leftNonNumeric',
@@ -91,6 +90,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('variable.implicitArray', $identifiers);
         self::assertContains('ternary.shortNotAllowed', $identifiers);
         self::assertContains('closure.useThis', $identifiers);
+        self::assertContains('method.nameCase', $identifiers);
     }
 
     #[Test]
@@ -114,6 +114,7 @@ final class EffectiveAnalysisTest extends TestCase
 
         declare(strict_types=1);
 
+        use ArrayObject;
         use Foo\{Bar};
 
         $ready = true;
@@ -140,6 +141,14 @@ final class EffectiveAnalysisTest extends TestCase
                 $self = $this;
                 $closure = function () use ($self): void {
                 };
+            }
+        }
+
+        class ProbeCaseOverride extends ArrayObject
+        {
+            public function COUNT(): int
+            {
+                return 0;
             }
         }
         PHP;
@@ -195,11 +204,6 @@ final class EffectiveAnalysisTest extends TestCase
         {
             public function __construct()
             {
-            }
-
-            public function COUNT(): int
-            {
-                return 0;
             }
         }
 
