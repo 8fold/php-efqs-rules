@@ -19,6 +19,15 @@ use stdClass;
  * than `||`; `and`, `xor`, and `or` bind looser than assignment — so an operand's
  * top-level construct classifies as an opposite-polarity logical expression, an
  * instanceof expression, or other (not flagged).
+ *
+ * @phpstan-type TokenArray array{
+ *     code: int|string,
+ *     content: string,
+ *     orig_content?: string,
+ *     parenthesis_closer?: int,
+ *     bracket_opener?: int,
+ *     bracket_closer?: int,
+ * }
  */
 final class PHPCSSniff implements Sniff
 {
@@ -91,10 +100,10 @@ final class PHPCSSniff implements Sniff
 
     public function process(File $phpcsFile, int $stackPtr): int
     {
-        /** @var list<array<string, mixed>> $tokens */
+        /** @var list<TokenArray> $tokens */
         $tokens = $phpcsFile->getTokens();
 
-        $enclosing = strtolower((string) $tokens[$stackPtr]['content']);
+        $enclosing = strtolower($tokens[$stackPtr]['content']);
 
         foreach ([-1, 1] as $direction) {
             $span = self::operand($tokens, $stackPtr, $direction);
@@ -138,7 +147,7 @@ final class PHPCSSniff implements Sniff
      * same-precedence chains stay left-associative. Null when no significant
      * token remains, which only invalid syntax produces.
      *
-     * @param list<array<string, mixed>> $tokens
+     * @param list<TokenArray> $tokens
      * @return array{int, int}|null
      */
     private static function operand(array $tokens, int $operator, int $direction): ?array
@@ -212,7 +221,7 @@ final class PHPCSSniff implements Sniff
      * operator at the operand's own nesting level — or null when the operand
      * is not a logical or instanceof expression.
      *
-     * @param list<array<string, mixed>> $tokens
+     * @param list<TokenArray> $tokens
      */
     private static function operator(array $tokens, int $start, int $end): ?string
     {
@@ -257,7 +266,7 @@ final class PHPCSSniff implements Sniff
      * Parentheses around the enclosing expression do not group the operand;
      * only a pair wrapping exactly the operand counts.
      *
-     * @param list<array<string, mixed>> $tokens
+     * @param list<TokenArray> $tokens
      */
     private static function isGrouped(array $tokens, int $start, int $end): bool
     {
@@ -269,7 +278,7 @@ final class PHPCSSniff implements Sniff
      * Quotes the operand with ignorable runs collapsed to single spaces, from
      * the original content so literal tabs survive tab-width expansion.
      *
-     * @param list<array<string, mixed>> $tokens
+     * @param list<TokenArray> $tokens
      */
     private static function excerpt(array $tokens, int $start, int $end): string
     {
@@ -286,21 +295,21 @@ final class PHPCSSniff implements Sniff
             if ($space && $text !== '') {
                 $text .= ' ';
             }
-            $text .= (string) ($token['orig_content'] ?? $token['content']);
+            $text .= $token['orig_content'] ?? $token['content'];
             $space = false;
         }
 
         return $text;
     }
 
-    /** @param array<string, mixed> $token */
+    /** @param TokenArray $token */
     private static function opens(array $token, int $position): bool
     {
         return $token['code'] === T_OPEN_PARENTHESIS
             || ($token['bracket_opener'] ?? null) === $position;
     }
 
-    /** @param array<string, mixed> $token */
+    /** @param TokenArray $token */
     private static function closes(array $token, int $position): bool
     {
         return $token['code'] === T_CLOSE_PARENTHESIS
