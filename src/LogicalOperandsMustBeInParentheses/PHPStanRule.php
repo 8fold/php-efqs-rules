@@ -5,7 +5,18 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\PHPStanRuleMust;
+use LogicException;
 use PhpParser\Node;
+use PhpParser\Node\Expr;
+use PhpParser\Node\Expr\BinaryOp;
+use PhpParser\Node\Expr\BinaryOp\BooleanAnd;
+use PhpParser\Node\Expr\BinaryOp\BooleanOr;
+use PhpParser\Node\Expr\BinaryOp\LogicalAnd;
+use PhpParser\Node\Expr\BinaryOp\LogicalOr;
+use PhpParser\Node\Expr\Instanceof_;
+use PhpParser\NodeFinder;
+use PhpParser\ParserFactory;
+use PhpParser\Token;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use RuntimeException;
@@ -33,7 +44,51 @@ final class PHPStanRule extends PHPStanRuleMust
             throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
         }
 
-        return Detector::detect($source);
+        $parser = (new ParserFactory())->createForNewestSupportedVersion();
+        $nodes = $parser->parse($source) ?? [];
+        $tokens = $parser->getTokens();
+        if (array_is_list($tokens) === false) {
+            throw new LogicException('Parser tokens must be indexed in source order.');
+        }
+
+        $parentheses = self::parentheses($tokens);
+        $diagnostics = [];
+
+        foreach ((new NodeFinder())->findInstanceOf($nodes, BinaryOp::class) as $binaryOp) {
+            $enclosing = self::operator($binaryOp);
+            if ($enclosing === null) {
+                continue;
+            }
+
+            foreach ([$binaryOp->left, $binaryOp->right] as $operand) {
+                $operator = self::operator($operand);
+                if (
+                    $operator === null
+                    || (
+                        $operator !== 'instanceof'
+                        && self::isConjunction($operator) === self::isConjunction($enclosing)
+                    )
+                    || self::isGrouped($operand, $tokens, $parentheses)
+                ) {
+                    continue;
+                }
+
+                $offset = $operand->getStartFilePos();
+                $newline = strrpos(substr($source, 0, $offset), "\n");
+                $diagnostic = new stdClass();
+                $diagnostic->offset = $offset;
+                $diagnostic->line = $operand->getStartLine();
+                $diagnostic->column = $newline === false ? $offset + 1 : $offset - $newline;
+                $diagnostic->operand = self::excerpt($operand, $tokens);
+                $diagnostic->operator = $operator;
+                $diagnostic->enclosing = $enclosing;
+                $diagnostics[] = $diagnostic;
+            }
+        }
+
+        usort($diagnostics, self::byOffset(...));
+
+        return $diagnostics;
     }
 
     protected static function main(stdClass $diagnostic): string
@@ -44,5 +99,93 @@ final class PHPStanRule extends PHPStanRuleMust
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
+    }
+
+    private static function byOffset(stdClass $a, stdClass $b): int
+    {
+        $left = property_exists($a, 'offset') && is_int($a->offset) ? $a->offset : 0;
+        $right = property_exists($b, 'offset') && is_int($b->offset) ? $b->offset : 0;
+
+        return $left <=> $right;
+    }
+
+    private static function operator(Expr $expression): ?string
+    {
+        return match (true) {
+            $expression instanceof BooleanAnd => '&&',
+            $expression instanceof BooleanOr => '||',
+            $expression instanceof LogicalAnd => 'and',
+            $expression instanceof LogicalOr => 'or',
+            $expression instanceof Instanceof_ => 'instanceof',
+            default => null,
+        };
+    }
+
+    private static function isConjunction(string $operator): bool
+    {
+        return $operator === '&&' || $operator === 'and';
+    }
+
+    /**
+     * @param list<Token> $tokens
+     * @return array<int, int>
+     */
+    private static function parentheses(array $tokens): array
+    {
+        $stack = [];
+        $pairs = [];
+
+        foreach ($tokens as $position => $token) {
+            if ($token->id === ord('(')) {
+                $stack[] = $position;
+            } elseif ($token->id === ord(')') && $stack !== []) {
+                $pairs[array_pop($stack)] = $position;
+            }
+        }
+
+        return $pairs;
+    }
+
+    /**
+     * @param list<Token> $tokens
+     * @param array<int, int> $parentheses
+     */
+    private static function isGrouped(Expr $operand, array $tokens, array $parentheses): bool
+    {
+        $open = $operand->getStartTokenPos() - 1;
+        while ($open >= 0 && $tokens[$open]->isIgnorable()) {
+            --$open;
+        }
+
+        $close = $operand->getEndTokenPos() + 1;
+        while (isset($tokens[$close]) && $tokens[$close]->isIgnorable()) {
+            ++$close;
+        }
+
+        // Parentheses around the enclosing expression do not group this operand.
+        return ($parentheses[$open] ?? null) === $close;
+    }
+
+    /** @param list<Token> $tokens */
+    private static function excerpt(Expr $operand, array $tokens): string
+    {
+        $text = '';
+        $space = false;
+
+        for ($position = $operand->getStartTokenPos(); $position <= $operand->getEndTokenPos(); ++$position) {
+            $token = $tokens[$position];
+            if ($token->isIgnorable()) {
+                $space = true;
+                continue;
+            }
+
+            if ($space && $text !== '') {
+                $text .= ' ';
+            }
+            $text .= $token->text;
+            $space = false;
+        }
+
+        return $text;
     }
 }
