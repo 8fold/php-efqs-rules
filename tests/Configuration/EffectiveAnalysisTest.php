@@ -26,7 +26,6 @@ final class EffectiveAnalysisTest extends TestCase
     /** @var list<string> every identifier emitted by phpstan-strict-rules */
     private const array DISABLED_IDENTIFIERS = [
         'arrayFilter.strict',
-        'backtick.notAllowed',
         'booleanAnd.leftNotBoolean',
         'booleanAnd.rightNotBoolean',
         'booleanNot.exprNotBoolean',
@@ -91,6 +90,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('equal.notAllowed', $identifiers);
         self::assertContains('notEqual.notAllowed', $identifiers);
         self::assertContains('cast.useless', $identifiers);
+        self::assertContains('backtick.notAllowed', $identifiers);
     }
 
     #[Test]
@@ -127,6 +127,7 @@ final class EffectiveAnalysisTest extends TestCase
         $equal = $one == $two;
         $different = $one != $two;
         $whole = (int) $one;
+        $out = `echo hi`;
 
         $scratch = new \STDCLASS();
         PHP;
@@ -153,8 +154,6 @@ final class EffectiveAnalysisTest extends TestCase
         while ($int) {
             break;
         }
-
-        $backtick = `echo hi`;
 
         $empty = empty($str);
 
