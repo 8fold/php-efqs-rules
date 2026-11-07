@@ -74,7 +74,6 @@ final class EffectiveAnalysisTest extends TestCase
         'unaryMinus.nonNumeric',
         'unaryPlus.nonNumeric',
         'variable.dynamicName',
-        'variable.implicitArray',
         'while.condNotBoolean',
     ];
 
@@ -91,6 +90,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('notEqual.notAllowed', $identifiers);
         self::assertContains('cast.useless', $identifiers);
         self::assertContains('backtick.notAllowed', $identifiers);
+        self::assertContains('variable.implicitArray', $identifiers);
     }
 
     #[Test]
@@ -128,6 +128,7 @@ final class EffectiveAnalysisTest extends TestCase
         $different = $one != $two;
         $whole = (int) $one;
         $out = `echo hi`;
+        $implicit[] = 1;
 
         $scratch = new \STDCLASS();
         PHP;
@@ -156,8 +157,6 @@ final class EffectiveAnalysisTest extends TestCase
         }
 
         $empty = empty($str);
-
-        $implicit[] = 1;
 
         $short = $int ?: 2;
 
