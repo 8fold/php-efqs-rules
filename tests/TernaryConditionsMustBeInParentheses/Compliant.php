@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\TernaryConditionsMustBeInParentheses;
 
+use DateTimeImmutable;
+use stdClass;
+
 /** @return list<mixed> */
 function compliantCases(
     object $subject,
+    ?DateTimeImmutable $when,
     bool $isAdult,
     bool $isReady,
     bool $hasAccess,
@@ -21,7 +25,7 @@ function compliantCases(
     $comparison = ($age >= 18) ? 'adult' : 'minor';
 
     // The shorthand ternary groups its condition too.
-    $shorthand = ($name) ?: 'anonymous';
+    $shorthand = ($name) ?: 'anonymous'; // @phpstan-ignore ternary.shortNotAllowed
 
     // Grouping applies outside assignments, such as in a return value.
     $returned = (static fn(bool $flag): string => ($flag) ? 'yes' : 'no')($isAdult);
@@ -51,11 +55,11 @@ function compliantCases(
 
     // A function call's own parentheses are the argument list, so the call is
     // wrapped in condition parentheses of its own.
-    $call = (strlen('x') > 0) ? 'set' : 'empty';
+    $call = (strlen((string) $name) > 0) ? 'set' : 'empty';
     $wrappedCall = (is_string($name)) ? 'string' : 'other';
 
     // An instanceof condition is grouped.
-    $typed = ($subject instanceof \stdClass) ? 'object' : 'other';
+    $typed = ($subject instanceof stdClass) ? 'object' : 'other';
 
     // Each ternary in a nested chain groups its own condition.
     $nested = ($isReady) ? (($hasAccess) ? 'full' : 'partial') : 'none';
@@ -79,7 +83,7 @@ function compliantCases(
     $text = 'is it? yes: no';
 
     // The nullsafe operator is not a ternary.
-    $nullsafe = $subject?->name;
+    $nullsafe = $when?->format('c');
 
     return [
         $single,
