@@ -43,7 +43,8 @@ function noncompliantCases(
     // A ternary embedded in an argument is not grouped.
     $argument = strtoupper($isAdult ? 'adult' : 'minor');
 
-    // A multiline condition without enclosing parentheses is not grouped.
+    // A multiline condition without enclosing parentheses is not grouped; the
+    // diagnostic is reported at the `?`, not where the condition begins.
     $multiline = $isReady
         && $hasAccess
         ? 'allowed'

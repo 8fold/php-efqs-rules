@@ -35,6 +35,20 @@ function compliantCases(
         && $hasAccess
     ) ? 'allowed' : 'denied';
 
+    // The condition is grouped on its own line, with the branches below it.
+    $multilineBranches = ($isReady && $hasAccess)
+        ? 'allowed'
+        : 'denied';
+
+    // Multiline condition and multiline branches; the inner operand parentheses
+    // belong to the logical-grouping convention, not this one.
+    $multilineBoth = (
+        ($isReady && $hasAccess)
+        || ($isAdmin && $isAdult)
+    )
+        ? 'allowed'
+        : 'denied';
+
     // A function call's own parentheses are the argument list, so the call is
     // wrapped in condition parentheses of its own.
     $call = (strlen('x') > 0) ? 'set' : 'empty';
@@ -74,6 +88,8 @@ function compliantCases(
         $returned,
         $logical,
         $multiline,
+        $multilineBranches,
+        $multilineBoth,
         $call,
         $wrappedCall,
         $typed,
