@@ -11,6 +11,7 @@ use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
+use RuntimeException;
 use stdClass;
 
 /**
@@ -33,7 +34,11 @@ final class PHPStanRule extends PHPStanRuleMust
      */
     protected static function detect(Node $node, Scope $scope): array
     {
-        $source = static::source($scope);
+        $source = file_get_contents($scope->getFile());
+        if ($source === false) {
+            throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
+        }
+
         $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse($source) ?? [];
 
         $diagnostics = [];
