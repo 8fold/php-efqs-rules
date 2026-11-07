@@ -70,7 +70,6 @@ final class EffectiveAnalysisTest extends TestCase
         'staticProperty.dynamicName',
         'switch.type',
         'ternary.condNotBoolean',
-        'ternary.shortNotAllowed',
         'unaryMinus.nonNumeric',
         'unaryPlus.nonNumeric',
         'variable.dynamicName',
@@ -91,6 +90,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('cast.useless', $identifiers);
         self::assertContains('backtick.notAllowed', $identifiers);
         self::assertContains('variable.implicitArray', $identifiers);
+        self::assertContains('ternary.shortNotAllowed', $identifiers);
     }
 
     #[Test]
@@ -129,6 +129,7 @@ final class EffectiveAnalysisTest extends TestCase
         $whole = (int) $one;
         $out = `echo hi`;
         $implicit[] = 1;
+        $short = $one ?: 2;
 
         $scratch = new \STDCLASS();
         PHP;
@@ -157,8 +158,6 @@ final class EffectiveAnalysisTest extends TestCase
         }
 
         $empty = empty($str);
-
-        $short = $int ?: 2;
 
         $list = [1, 2];
         foreach ($list as $int) {
