@@ -15,6 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 final class PHPCSSniffTest extends TestCase
 {
@@ -50,6 +51,95 @@ final class PHPCSSniffTest extends TestCase
 
         parent::assertSame($expected, self::errors($file));
         parent::assertSame([], $file->getWarnings());
+    }
+
+    /**
+     * Use-statement parity with the AST detection: import use is exempt under
+     * every legal spelling, trait use stays flagged, and docblocks and string
+     * literals are exempt by token type.
+     *
+     * @param list<string> $expected operands in source order
+     */
+    #[Test]
+    #[Group('phpcs')]
+    #[DataProvider('useStatementCases')]
+    public function use_statement_contexts_match_ast_detection(string $source, array $expected): void
+    {
+        $messages = [];
+        foreach ($expected as $operand) {
+            $diagnostic = new stdClass();
+            $diagnostic->operand = $operand;
+            $messages[] = Message::combined($diagnostic);
+        }
+
+        [$ruleset, $config] = self::configuration();
+        $file = new DummyFile('<?php ' . $source, $ruleset, $config);
+        $file->process();
+
+        parent::assertSame($messages, array_column(self::errors($file), 'message'));
+    }
+
+    /** @return array<string, array{string, list<string>}> */
+    public static function useStatementCases(): array
+    {
+        return [
+            'import use with leading separator is exempt' => [
+                'use \A\B; $x = new \C\D();',
+                ['\C\D'],
+            ],
+            'imported function with leading separator is exempt' => [
+                'use function \A\f; $x = new \C\D();',
+                ['\C\D'],
+            ],
+            'imported constant with leading separator is exempt' => [
+                'use const \A\C; $x = new \C\D();',
+                ['\C\D'],
+            ],
+            'group use with leading separator is exempt' => [
+                'use \A\{B, C}; $x = new \C\D();',
+                ['\C\D'],
+            ],
+            'bracketed namespace import is exempt' => [
+                'namespace A { use \B\C; $x = new \C\D(); }',
+                ['\C\D'],
+            ],
+            'namespace declaration is not a fully qualified name' => [
+                'namespace A\B; $x = new \C\D();',
+                ['\C\D'],
+            ],
+            'trait use stays flagged' => [
+                'class X { use \A\B; }',
+                ['\A\B'],
+            ],
+            'trait use list stays flagged' => [
+                'class X { use A, \C\D; }',
+                ['\C\D'],
+            ],
+            'trait use in anonymous class stays flagged' => [
+                '$x = new class { use \A\B; };',
+                ['\A\B'],
+            ],
+            'trait use in enum stays flagged' => [
+                'enum X { use \A\B; }',
+                ['\A\B'],
+            ],
+            'trait adaptations stay flagged' => [
+                'class X { use \A\B, \C\D { \A\B::m insteadof \C\D; } }',
+                ['\A\B', '\C\D', '\A\B', '\C\D'],
+            ],
+            'closure use imports only variables' => [
+                '$f = function () use ($g) { return \A\B::class; };',
+                ['\A\B'],
+            ],
+            'docblock names are exempt' => [
+                '/** @var \A\B */ $x = null; $y = new \C\D();',
+                ['\C\D'],
+            ],
+            'string literals are exempt' => [
+                '$s = "\A\B"; $x = new \C\D();',
+                ['\C\D'],
+            ],
+        ];
     }
 
     /**
