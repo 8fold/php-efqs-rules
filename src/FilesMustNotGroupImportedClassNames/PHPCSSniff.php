@@ -7,6 +7,7 @@ namespace Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames;
 use LogicException;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
+use stdClass;
 
 final class PHPCSSniff implements Sniff
 {
@@ -15,41 +16,48 @@ final class PHPCSSniff implements Sniff
     /** @return list<int|string> */
     public function register(): array
     {
-        return [T_OPEN_TAG, T_OPEN_TAG_WITH_ECHO];
+        return [T_OPEN_USE_GROUP];
     }
 
     public function process(File $phpcsFile, int $stackPtr): int
     {
-        $diagnostics = Detector::detect($phpcsFile->getTokensAsString(0, $phpcsFile->numTokens, true));
-        $next = 0;
-        $offset = 0;
+        /** @var list<array{code: int|string, content: string}> $tokens */
+        $tokens = $phpcsFile->getTokens();
+        $last = count($tokens) - 1;
 
-        for ($position = 0; $position < $phpcsFile->numTokens && $next < count($diagnostics); ++$position) {
-            $end = $offset + strlen($phpcsFile->getTokensAsString($position, 1, true));
-            while ($next < count($diagnostics)) {
-                $diagnostic = $diagnostics[$next];
-                if (
-                    property_exists($diagnostic, 'offset') === false
-                    || is_int($diagnostic->offset) === false
-                    || $diagnostic->offset >= $end
-                ) {
-                    break;
-                }
-
-                $phpcsFile->addError(
-                    Message::combined($diagnostic),
-                    $position,
-                    self::CODE,
-                );
-                ++$next;
-            }
-            $offset = $end;
+        $use = $stackPtr;
+        while ($use > 0 && $tokens[$use]['code'] !== T_USE) {
+            --$use;
         }
 
-        if ($next !== count($diagnostics)) {
+        $close = $stackPtr;
+        while ($close < $last && $tokens[$close]['code'] !== T_CLOSE_USE_GROUP) {
+            ++$close;
+        }
+
+        if (
+            $tokens[$use]['code'] !== T_USE
+            || $tokens[$close]['code'] !== T_CLOSE_USE_GROUP
+        ) {
             throw new LogicException('A group use declaration could not be located in the PHPCS token stream.');
         }
 
-        return $phpcsFile->numTokens;
+        // Quote the declaration as written, from after `use` through the
+        // closing brace, so spacing survives verbatim.
+        $operand = '';
+        for ($position = $use + 1; $position <= $close; ++$position) {
+            $operand .= $tokens[$position]['content'];
+        }
+
+        $diagnostic = new stdClass();
+        $diagnostic->operand = substr($operand, 1);
+
+        $phpcsFile->addError(
+            Message::combined($diagnostic),
+            $use,
+            self::CODE,
+        );
+
+        return $stackPtr;
     }
 }
