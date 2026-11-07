@@ -32,7 +32,6 @@ final class EffectiveAnalysisTest extends TestCase
         'booleanNot.exprNotBoolean',
         'booleanOr.leftNotBoolean',
         'booleanOr.rightNotBoolean',
-        'cast.useless',
         'closure.useThis',
         'constructor.call',
         'constructor.missingParentCall',
@@ -91,6 +90,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('efqs.logicalOperandsMustBeInParentheses', $identifiers);
         self::assertContains('equal.notAllowed', $identifiers);
         self::assertContains('notEqual.notAllowed', $identifiers);
+        self::assertContains('cast.useless', $identifiers);
     }
 
     #[Test]
@@ -126,6 +126,7 @@ final class EffectiveAnalysisTest extends TestCase
         $two = 2;
         $equal = $one == $two;
         $different = $one != $two;
+        $whole = (int) $one;
 
         $scratch = new \STDCLASS();
         PHP;
@@ -152,8 +153,6 @@ final class EffectiveAnalysisTest extends TestCase
         while ($int) {
             break;
         }
-
-        $cast = (int) $int;
 
         $backtick = `echo hi`;
 
