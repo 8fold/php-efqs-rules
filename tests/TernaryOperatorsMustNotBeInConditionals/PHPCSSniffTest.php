@@ -63,8 +63,8 @@ final class PHPCSSniffTest extends TestCase
         [$ruleset, $config] = self::configuration();
         $source = '<?php // phpcs:disable ' . self::CODE . "\n"
             . '$ready = $flag ? true : false;' . "\n"
-            . 'if ($ready) {' . "\n"
-            . '    $value = $flag ? 1 : 2;' . "\n"
+            . 'if ($flag ? true : false) {' . "\n"
+            . '    $value = $ready;' . "\n"
             . '}' . "\n";
 
         $config->annotations = true;
