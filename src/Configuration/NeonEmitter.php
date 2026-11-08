@@ -7,8 +7,20 @@ namespace Eightfold\EfqsRules\Configuration;
 use RuntimeException;
 
 /**
- * @phpstan-type AnnotatedValue array{value: mixed, comment?: string}
- * @phpstan-type AnalysisConfig array<string, mixed>
+ * @phpstan-type AnalysisConfig array{
+ *     level: int,
+ *     phpVersion: int,
+ *     paths: list<string>,
+ *     excludePaths: list<string>,
+ *     bootstrapFiles: list<string>,
+ *     ignoreErrors: list<array<string, string>>,
+ *     efqs: array<string, bool>,
+ *     phpstan: array{
+ *         core: array<string, bool>,
+ *         strict: array<string, bool>
+ *     },
+ *     extensions: list<mixed>
+ * }
  */
 final class NeonEmitter
 {
@@ -23,118 +35,84 @@ final class NeonEmitter
             'parameters:',
         ];
 
-        foreach ($configuration as $section => $value) {
-            if ($section === 'rules') {
-                continue;
-            }
-
-            $lines = array_merge($lines, $this->renderMap([$section => $value], 1));
+        foreach (['level', 'phpVersion', 'paths', 'excludePaths', 'bootstrapFiles', 'ignoreErrors'] as $section) {
+            $lines = array_merge($lines, $this->renderEntry($section, $configuration[$section], 1));
         }
 
-        if (array_key_exists('rules', $configuration) && is_array($configuration['rules'])) {
-            $lines[] = '';
-            $lines[] = 'rules:';
-            $lines = array_merge($lines, $this->renderList($configuration['rules'], 1));
+        $lines = array_merge($lines, $this->renderMapEntries($configuration['phpstan']['core'], 1));
+        $lines = array_merge($lines, $this->renderMap('strictRules', $configuration['phpstan']['strict'], 1));
+
+        $lines[] = '';
+        $lines[] = 'rules:';
+        foreach ($configuration['efqs'] as $rule => $active) {
+            if ($active) {
+                $lines[] = "\t- " . $rule;
+            }
         }
 
         return implode("\n", $lines) . "\n";
     }
 
     /**
-     * @param array<int|string, mixed> $map
      * @return list<string>
      */
-    private function renderMap(array $map, int $indent): array
+    private function renderEntry(string $key, mixed $value, int $indent): array
     {
-        $lines = [];
-        foreach ($map as $key => $value) {
-            $comment = $this->commentOf($value);
-            if ($comment !== null) {
-                $lines[] = $this->indent($indent) . '# ' . $comment;
-            }
-            $value = $this->unwrap($value);
+        if (is_array($value)) {
+            $lines = [$this->indent($indent) . $key . ':'];
+            foreach ($value as $entry) {
+                if (is_array($entry)) {
+                    $lines[] = $this->indent($indent + 1) . '-';
+                    $lines = array_merge($lines, $this->renderMapEntries($entry, $indent + 2));
+                    continue;
+                }
 
-            if (is_array($value) && $this->isList($value)) {
-                $lines[] = $this->indent($indent) . $key . ':';
-                $lines = array_merge($lines, $this->renderList($value, $indent + 1));
-                continue;
+                $lines[] = $this->indent($indent + 1) . '- ' . $this->renderScalar($entry);
             }
 
+            return $lines;
+        }
+
+        return [$this->indent($indent) . $key . ': ' . $this->renderScalar($value)];
+    }
+
+    /**
+     * @param array<string, mixed> $map
+     * @return list<string>
+     */
+    private function renderMap(string $key, array $map, int $indent): array
+    {
+        $lines = [$this->indent($indent) . $key . ':'];
+
+        foreach ($map as $entry => $value) {
             if (is_array($value)) {
-                $lines[] = $this->indent($indent) . $key . ':';
-                $lines = array_merge($lines, $this->renderMap($value, $indent + 1));
+                $lines[] = $this->indent($indent + 1) . $entry . ':';
+                $lines = array_merge($lines, $this->renderMapEntries($value, $indent + 2));
                 continue;
             }
 
-            $lines[] = $this->indent($indent) . $key . ': ' . $this->renderScalar($value);
+            $lines[] = $this->indent($indent + 1) . $entry . ': ' . $this->renderScalar($value);
         }
 
         return $lines;
     }
 
     /**
-     * @param array<int|string, mixed> $values
+     * @param array<int|string, mixed> $map
      * @return list<string>
      */
-    private function renderList(array $values, int $indent): array
+    private function renderMapEntries(array $map, int $indent): array
     {
         $lines = [];
-        foreach ($values as $value) {
-            $comment = $this->commentOf($value);
-            if ($comment !== null) {
-                $lines[] = $this->indent($indent) . '# ' . $comment;
-            }
-            $value = $this->unwrap($value);
-
-            if (is_array($value) && $this->isList($value)) {
-                $lines[] = $this->indent($indent) . '-';
-                $lines = array_merge($lines, $this->renderList($value, $indent + 1));
-                continue;
-            }
-
+        foreach ($map as $key => $value) {
             if (is_array($value)) {
-                if (array_key_exists('comment', $value)) {
-                    if (is_string($value['comment']) === false) {
-                        throw new RuntimeException('NEON comments must be strings.');
-                    }
-                    $lines[] = $this->indent($indent) . '# ' . $value['comment'];
-                    unset($value['comment']);
-                }
-                $lines[] = $this->indent($indent) . '-';
-                $lines = array_merge($lines, $this->renderMap($value, $indent + 1));
-                continue;
+                throw new RuntimeException('Nested NEON maps are not supported in this configuration.');
             }
 
-            $lines[] = $this->indent($indent) . '- ' . $this->renderScalar($value);
+            $lines[] = $this->indent($indent) . $key . ': ' . $this->renderScalar($value);
         }
 
         return $lines;
-    }
-
-    private function commentOf(mixed $value): ?string
-    {
-        if (
-            is_array($value) === false
-            || array_key_exists('value', $value) === false
-            || array_key_exists('comment', $value) === false
-        ) {
-            return null;
-        }
-
-        if (is_string($value['comment']) === false) {
-            throw new RuntimeException('NEON comments must be strings.');
-        }
-
-        return $value['comment'];
-    }
-
-    private function unwrap(mixed $value): mixed
-    {
-        if (is_array($value) && array_key_exists('value', $value)) {
-            return $value['value'];
-        }
-
-        return $value;
     }
 
     private function renderScalar(mixed $value): string
@@ -150,14 +128,6 @@ final class NeonEmitter
     private function indent(int $level): string
     {
         return str_repeat("\t", $level);
-    }
-
-    /**
-     * @param array<int|string, mixed> $value
-     */
-    private function isList(array $value): bool
-    {
-        return array_is_list($value);
     }
 
     private function renderBoolean(bool $value): string
