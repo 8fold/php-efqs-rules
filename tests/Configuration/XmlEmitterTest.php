@@ -32,8 +32,8 @@ final class XmlEmitterTest extends TestCase
     {
         $output = $this->render([
             'efqs' => [
-                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => true,
-                'Eightfold\\EfqsRules\\FilesMustImportClassNames\\PHPCSSniff' => true,
+                'logicalOperandsMustBeInParentheses' => true,
+                'filesMustImportClassNames' => true,
             ],
         ]);
 
@@ -49,11 +49,11 @@ final class XmlEmitterTest extends TestCase
     }
 
     #[Test]
-    public function rule_only_conventions_sit_out(): void
+    public function conventions_without_a_sniff_sit_out(): void
     {
         $output = $this->render([
             'efqs' => [
-                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
+                'nonexistentConvention' => true,
             ],
         ]);
 
@@ -61,11 +61,11 @@ final class XmlEmitterTest extends TestCase
     }
 
     #[Test]
-    public function false_phpcs_keys_emit_no_rule_block(): void
+    public function inactive_conventions_emit_no_rule_block(): void
     {
         $output = $this->render([
             'efqs' => [
-                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => false,
+                'logicalOperandsMustBeInParentheses' => false,
             ],
         ]);
 
@@ -77,8 +77,8 @@ final class XmlEmitterTest extends TestCase
     {
         $output = $this->render([
             'efqs' => [
-                'Eightfold\\EfqsRules\\TernaryOperatorsMustNotBeNested\\PHPCSSniff' => true,
-                'Eightfold\\EfqsRules\\FilesMustNotGroupImportedClassNames\\PHPCSSniff' => true,
+                'ternaryOperatorsMustNotBeNested' => true,
+                'filesMustNotGroupImportedClassNames' => true,
             ],
         ]);
 

@@ -12,29 +12,54 @@ use RuntimeException;
 final class ConfigurationLoaderTest extends TestCase
 {
     #[Test]
-    public function mismatched_analyzer_flags_are_rejected(): void
+    public function invalid_convention_ids_are_rejected(): void
     {
-        $path = $this->writeConfiguration([
-            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
-            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => false,
-        ]);
+        $path = $this->writeConfiguration(['LogicalOperandsMustBeInParentheses' => true]);
 
         try {
             ConfigurationLoader::load($path);
-            self::fail('Expected mismatched analyzer flags to be rejected.');
+            self::fail('Expected a PascalCase convention ID to be rejected.');
         } catch (RuntimeException $exception) {
-            self::assertStringContainsString('LogicalOperandsMustBeInParentheses', $exception->getMessage());
+            self::assertStringContainsString('lowerCamel convention IDs', $exception->getMessage());
         } finally {
             unlink($path);
         }
     }
 
     #[Test]
-    public function lone_analyzer_keys_are_accepted(): void
+    public function active_conventions_without_artifacts_are_rejected(): void
     {
-        $path = $this->writeConfiguration([
-            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
-        ]);
+        $path = $this->writeConfiguration(['nonexistentConvention' => true]);
+
+        try {
+            ConfigurationLoader::load($path);
+            self::fail('Expected an active convention with no artifacts to be rejected.');
+        } catch (RuntimeException $exception) {
+            self::assertStringContainsString('nonexistentConvention', $exception->getMessage());
+        } finally {
+            unlink($path);
+        }
+    }
+
+    #[Test]
+    public function active_conventions_with_analyzer_artifacts_pass_without_a_manifest(): void
+    {
+        // The internal state: trialing on efqs-mono before an agents manifest exists. The
+        // fixture lives outside the repository, so the manifest probe cannot fire here.
+        $path = $this->writeConfiguration(['logicalOperandsMustBeInParentheses' => true]);
+
+        try {
+            self::assertSame(10, ConfigurationLoader::load($path)['level']);
+        } finally {
+            unlink($path);
+        }
+    }
+
+    #[Test]
+    public function inactive_conventions_without_artifacts_are_accepted(): void
+    {
+        // Pre-registration: the under-consideration state.
+        $path = $this->writeConfiguration(['magicMethodsMustNotBeCalledDirectly' => false]);
 
         try {
             self::assertSame(10, ConfigurationLoader::load($path)['level']);

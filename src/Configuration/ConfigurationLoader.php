@@ -19,7 +19,7 @@ use RuntimeException;
  *     excludePaths: list<string>,
  *     bootstrapFiles: list<string>,
  *     ignoreErrors: list<array{identifier: string, path: string}>,
- *     efqs: array<class-string, bool>,
+ *     efqs: array<string, bool>,
  *     phpstan: array{
  *         core: array<string, bool>,
  *         strict: array<string, bool>
@@ -69,50 +69,51 @@ final class ConfigurationLoader
             }
         }
 
-        self::validateEfqs($configuration['efqs']);
+        self::validateEfqs($configuration['efqs'], dirname($path));
 
         /** @var AnalysisConfig $configuration */
         return $configuration;
     }
 
     /**
+     * The registry is keyed by lowerCamel convention ID. The sole failure
+     * condition: an active convention with zero artifacts (no PHPStanRule,
+     * no PHPCSSniff, no agents manifest) references nothing — most often a
+     * renamed or mistyped ID. Every inactive state is legal.
+     *
      * @param mixed $efqs
      */
-    private static function validateEfqs(mixed $efqs): void
+    private static function validateEfqs(mixed $efqs, string $repositoryRoot): void
     {
         if (is_array($efqs) === false) {
             throw new RuntimeException('Analysis configuration efqs must be an array.');
         }
 
-        /** @var array<string, array<string, bool>> $conventions */
-        $conventions = [];
-        foreach ($efqs as $key => $active) {
+        foreach ($efqs as $id => $active) {
             if (
-                is_string($key) === false
+                is_string($id) === false
                 || is_bool($active) === false
-                || preg_match('/^(?<convention>.+)\\\\(?<analyzer>PHPStanRule|PHPCSSniff)$/D', $key, $matches) !== 1
+                || preg_match('/^[a-z][a-zA-Z0-9]*$/D', $id) !== 1
             ) {
                 throw new RuntimeException(
-                    'Analysis configuration efqs key must end in \PHPStanRule or \PHPCSSniff: ' . (string) $key,
+                    'Analysis configuration efqs keys must be lowerCamel convention IDs'
+                        . ' with bool values: ' . (string) $id,
                 );
             }
 
-            $convention = $matches['convention'];
-            $analyzer = $matches['analyzer'];
-            $conventions[$convention][$analyzer] = $active;
-        }
-
-        foreach ($conventions as $convention => $analyzers) {
-            if (
-                isset($analyzers['PHPStanRule'], $analyzers['PHPCSSniff'])
-                && $analyzers['PHPStanRule'] !== $analyzers['PHPCSSniff']
-            ) {
-                $segments = explode('\\', $convention);
-                $name = $segments[count($segments) - 1] ?? $convention;
+            if ($active && self::hasNoArtifacts($id, $repositoryRoot)) {
                 throw new RuntimeException(
-                    'EFQS convention ' . $name . ' has mismatched PHPStanRule and PHPCSSniff activation flags.',
+                    'EFQS convention ' . $id . ' is active but has no artifacts:'
+                        . ' no PHPStanRule, no PHPCSSniff, no agents manifest.',
                 );
             }
         }
+    }
+
+    private static function hasNoArtifacts(string $conventionId, string $repositoryRoot): bool
+    {
+        return class_exists(ConventionArtifacts::phpstanRuleClass($conventionId)) === false
+            && class_exists(ConventionArtifacts::phpcsSniffClass($conventionId)) === false
+            && is_file(ConventionArtifacts::manifestPath($repositoryRoot, $conventionId)) === false;
     }
 }

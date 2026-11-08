@@ -21,9 +21,8 @@ final class NeonEmitterTest extends TestCase
             'bootstrapFiles' => ['bootstrap.php'],
             'ignoreErrors' => [],
             'efqs' => [
-                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
-                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => true,
-                'InactiveRule' => false,
+                'logicalOperandsMustBeInParentheses' => true,
+                'inactiveConvention' => false,
             ],
             'phpstan' => [
                 'core' => [
@@ -54,19 +53,20 @@ final class NeonEmitterTest extends TestCase
     }
 
     #[Test]
-    public function false_efqs_entries_are_not_emitted(): void
+    public function inactive_and_unavailable_conventions_are_not_emitted(): void
     {
         $output = $this->renderWith([
-            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
-            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => true,
-            'InactiveRule' => false,
+            'logicalOperandsMustBeInParentheses' => true,
+            'inactiveConvention' => false,
+            'nonexistentConvention' => true,
         ]);
 
         self::assertStringContainsString(
             "\t- Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule",
             $output,
         );
-        self::assertStringNotContainsString('InactiveRule', $output);
+        self::assertStringNotContainsString('inactiveConvention', $output);
+        self::assertStringNotContainsString('NonexistentConvention', $output);
         self::assertStringNotContainsString('PHPCSSniff', $output);
     }
 
@@ -74,8 +74,7 @@ final class NeonEmitterTest extends TestCase
     public function strict_rules_are_nested_and_sections_are_ordered(): void
     {
         $output = $this->renderWith([
-            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
-            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => true,
+            'logicalOperandsMustBeInParentheses' => true,
         ]);
 
         self::assertStringContainsString("\tstrictRules:\n\t\tallRules: false", $output);

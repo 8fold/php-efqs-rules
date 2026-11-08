@@ -11,7 +11,7 @@ use RuntimeException;
  * Projects the PHPCS ruleset from analysis.php. The template carries the static
  * surface (arguments, PSR-12 base, installed paths, global exclusions); this
  * emitter fills two regions: the file list, and one rule block per active
- * token-level convention.
+ * convention whose PHPCSSniff class exists.
  *
  * @phpstan-type PhpcsConfig array{
  *     efqs: array<string, bool>,
@@ -62,12 +62,15 @@ final class XmlEmitter
     private function renderRules(array $efqs): string
     {
         $blocks = [];
-        foreach ($efqs as $ruleClass => $active) {
-            if ($active === false || str_ends_with($ruleClass, '\\PHPCSSniff') === false) {
+        foreach ($efqs as $conventionId => $active) {
+            if ($active === false) {
                 continue;
             }
 
-            $blocks[] = $this->renderRule($ruleClass);
+            $sniffClass = ConventionArtifacts::phpcsSniffClass($conventionId);
+            if (class_exists($sniffClass)) {
+                $blocks[] = $this->renderRule($sniffClass);
+            }
         }
 
         return implode("\n", $blocks);
