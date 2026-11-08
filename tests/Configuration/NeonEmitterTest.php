@@ -35,6 +35,10 @@ final class NeonEmitterTest extends TestCase
                 ],
             ],
             'extensions' => [],
+            'disallowedCalls' => [
+                'presets' => [],
+                'allow' => [],
+            ],
         ];
         $emitter = new NeonEmitter();
 
@@ -80,19 +84,82 @@ final class NeonEmitterTest extends TestCase
         self::assertStringContainsString("\n\nrules:\n", $output);
     }
 
+    #[Test]
+    public function disallowed_call_presets_and_path_allows_are_emitted(): void
+    {
+        $output = $this->renderWith([], [
+            'exec()' => ['tests/EffectiveAnalysisTest.php'],
+        ], ['vendor/preset.neon']);
+
+        $withExtension = (new NeonEmitter())->render([
+            ...$this->configuration(),
+            'extensions' => ['vendor/extension.neon'],
+            'disallowedCalls' => [
+                'presets' => ['vendor/preset.neon'],
+                'allow' => ['exec()' => ['tests/EffectiveAnalysisTest.php']],
+            ],
+        ]);
+        self::assertStringContainsString(
+            "\t- vendor/extension.neon\n\t- vendor/preset.neon\n\nparameters:",
+            $withExtension,
+        );
+        self::assertStringContainsString(
+            "\tdisallowedFunctionCalls:\n"
+            . "\t\t-\n"
+            . "\t\t\tfunction: 'exec()'\n"
+            . "\t\t\tallowIn:\n"
+            . "\t\t\t\t- tests/EffectiveAnalysisTest.php",
+            $output,
+        );
+    }
+
     /**
      * @param array<string, bool> $efqs
+     * @param array<string, list<string>> $allow
+     * @param list<string> $presets
      */
-    private function renderWith(array $efqs): string
+    private function renderWith(array $efqs, array $allow = [], array $presets = []): string
     {
-        return (new NeonEmitter())->render([
+        $configuration = $this->configuration();
+        $configuration['efqs'] = $efqs;
+        $configuration['disallowedCalls'] = [
+            'presets' => $presets,
+            'allow' => $allow,
+        ];
+
+        return (new NeonEmitter())->render($configuration);
+    }
+
+    /**
+     * @return array{
+     *     level: int,
+     *     phpVersion: int,
+     *     paths: list<string>,
+     *     excludePaths: list<string>,
+     *     bootstrapFiles: list<string>,
+     *     ignoreErrors: list<array<string, string>>,
+     *     efqs: array<string, bool>,
+     *     phpstan: array{
+     *         core: array<string, bool>,
+     *         strict: array<string, bool>
+     *     },
+     *     extensions: list<string>,
+     *     disallowedCalls: array{
+     *         presets: list<string>,
+     *         allow: array<string, list<string>>
+     *     }
+     * }
+     */
+    private function configuration(): array
+    {
+        return [
             'level' => 10,
             'phpVersion' => 80500,
             'paths' => ['analysis.php'],
             'excludePaths' => ['*/vendor/*'],
             'bootstrapFiles' => ['bootstrap.php'],
             'ignoreErrors' => [],
-            'efqs' => $efqs,
+            'efqs' => [],
             'phpstan' => [
                 'core' => [
                     'checkClassCaseSensitivity' => true,
@@ -104,6 +171,10 @@ final class NeonEmitterTest extends TestCase
                 ],
             ],
             'extensions' => [],
-        ]);
+            'disallowedCalls' => [
+                'presets' => [],
+                'allow' => [],
+            ],
+        ];
     }
 }
