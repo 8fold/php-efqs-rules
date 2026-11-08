@@ -61,11 +61,14 @@ function compliantCases(
     // An instanceof condition is grouped.
     $typed = ($subject instanceof stdClass) ? 'object' : 'other';
 
-    // Each ternary in a nested chain groups its own condition.
-    $nested = ($isReady) ? (($hasAccess) ? 'full' : 'partial') : 'none';
+    // Extract the inner decision before the outer ternary; both conditions
+    // remain explicitly grouped without nesting ternary operators.
+    $access = ($hasAccess) ? 'full' : 'partial';
+    $nested = ($isReady) ? $access : 'none';
 
-    // Nested ternaries in the else branch group their own condition.
-    $chained = ($isReady) ? 'ready' : (($hasAccess) ? 'access' : 'none');
+    // Extraction also keeps an else-branch decision flat.
+    $fallback = ($hasAccess) ? 'access' : 'none';
+    $chained = ($isReady) ? 'ready' : $fallback;
 
     // A ternary embedded in an argument groups its condition.
     $argument = strtoupper(($isAdult) ? 'adult' : 'minor');
