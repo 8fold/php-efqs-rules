@@ -28,7 +28,7 @@ final class Diagnostics
     public static function readonlyNoncompliant(): array
     {
         return [
-            self::diagnostic(8, 1, 'ValueObject'),
+            self::diagnostic(8, 10, 'ValueObject'),
         ];
     }
 

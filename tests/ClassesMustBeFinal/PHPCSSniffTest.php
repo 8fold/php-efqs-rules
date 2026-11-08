@@ -109,11 +109,23 @@ final class PHPCSSniffTest extends TestCase
         return $file;
     }
 
-    /** @param list<\stdClass> $diagnostics */
+    /**
+     * @param list<\stdClass> $diagnostics
+     * @return list<array{line: int, column: int, message: string, code: string}>
+     */
     private static function expected(array $diagnostics): array
     {
         $expected = [];
         foreach ($diagnostics as $diagnostic) {
+            if (
+                property_exists($diagnostic, 'line') === false
+                || is_int($diagnostic->line) === false
+                || property_exists($diagnostic, 'column') === false
+                || is_int($diagnostic->column) === false
+            ) {
+                throw new LogicException('Diagnostics entries must carry integer line and column values.');
+            }
+
             $expected[] = [
                 'line' => $diagnostic->line,
                 'column' => $diagnostic->column,

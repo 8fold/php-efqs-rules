@@ -56,6 +56,18 @@ parameters:
 <exclude-pattern>*/tests/*/Noncompliant.php</exclude-pattern>
 ```
 
+## Classes must be final
+
+`ClassesMustBeFinal` reports named, concrete, non-final class declarations. Abstract classes and anonymous classes are exempt because abstract final is contradictory and anonymous classes cannot be declared final. Interfaces, traits, and enums are outside the convention by construction.
+
+This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
+
+```xml
+<arg name="ignore-annotations"/>
+```
+
+PHPCS rulesets can also exclude the sniff; that configuration remains the consumer's responsibility.
+
 ## Logical operand grouping
 
 `LogicalOperandsMustBeInParentheses` has a convention-local detector shared by PHPStan and PHPCS. The detector parses PHP expressions and checks the original tokens for parentheses around mixed logical operands and `instanceof` operands. It returns raw diagnostics; neither analyzer needs the other's run or report.
@@ -105,7 +117,7 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | unavailable | unavailable |
-| [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) | available | unavailable | unavailable |
+| [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) | available | unavailable | unavailable |
 

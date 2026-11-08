@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eightfold\EfqsRules\ClassesMustBeFinal;
+
+use stdClass;
+
+final class Message
+{
+    public static function main(stdClass $diagnostic): string
+    {
+        if (
+            property_exists($diagnostic, 'className') === false
+            || is_string($diagnostic->className) === false
+        ) {
+            return '';
+        }
+
+        return "Declare the class as final: `{$diagnostic->className}`.";
+    }
+
+    public static function help(stdClass $diagnostic): string
+    {
+        return 'Final classes prevent unintended inheritance; prefer composition over inheritance.';
+    }
+
+    /**
+     * For analyzers that cannot report a tip separately.
+     */
+    public static function combined(stdClass $diagnostic): string
+    {
+        return self::main($diagnostic) . ' ' . self::help($diagnostic);
+    }
+}
