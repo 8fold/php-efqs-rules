@@ -20,9 +20,9 @@ final class XmlEmitterTest extends TestCase
         ]);
 
         self::assertStringContainsString(
-            "\t<file>analysis.php</file>\n"
-            . "\t<file>bin</file>\n"
-            . "\t<file>packages/php-efqs-rules/src</file>",
+            "    <file>analysis.php</file>\n"
+            . "    <file>bin</file>\n"
+            . "    <file>packages/php-efqs-rules/src</file>",
             $output,
         );
     }

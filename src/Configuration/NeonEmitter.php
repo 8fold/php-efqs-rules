@@ -46,7 +46,7 @@ final class NeonEmitter
             $lines[] = '';
             $lines[] = 'includes:';
             foreach ($includes as $include) {
-                $lines[] = "\t- " . $include;
+                $lines[] = '    - ' . $include;
             }
         }
 
@@ -73,7 +73,7 @@ final class NeonEmitter
 
             $ruleClass = ConventionArtifacts::phpstanRuleClass($conventionId);
             if (class_exists($ruleClass)) {
-                $lines[] = "\t- " . $ruleClass;
+                $lines[] = '    - ' . $ruleClass;
             }
         }
 
@@ -173,7 +173,7 @@ final class NeonEmitter
 
     private function indent(int $level): string
     {
-        return str_repeat("\t", $level);
+        return str_repeat('    ', $level);
     }
 
     private function renderBoolean(bool $value): string

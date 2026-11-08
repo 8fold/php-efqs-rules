@@ -44,7 +44,7 @@ final class NeonEmitterTest extends TestCase
 
         self::assertSame($emitter->render($configuration), $emitter->render($configuration));
         self::assertStringContainsString(
-            "includes:\n\t- vendor/example.neon\n\nparameters:",
+            "includes:\n    - vendor/example.neon\n\nparameters:",
             (new NeonEmitter())->render([
                 ...$configuration,
                 'extensions' => ['vendor/example.neon'],
@@ -62,7 +62,7 @@ final class NeonEmitterTest extends TestCase
         ]);
 
         self::assertStringContainsString(
-            "\t- Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule",
+            "    - Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule",
             $output,
         );
         self::assertStringNotContainsString('inactiveConvention', $output);
@@ -77,13 +77,13 @@ final class NeonEmitterTest extends TestCase
             'logicalOperandsMustBeInParentheses' => true,
         ]);
 
-        self::assertStringContainsString("\tstrictRules:\n\t\tallRules: false", $output);
+        self::assertStringContainsString("    strictRules:\n        allRules: false", $output);
         self::assertStringContainsString(
-            "parameters:\n\tlevel: 10\n\tphpVersion: 80500\n\tpaths:",
+            "parameters:\n    level: 10\n    phpVersion: 80500\n    paths:",
             $output,
         );
         self::assertStringContainsString(
-            "\texcludePaths:\n\t\t- */vendor/*\n\tbootstrapFiles:\n\t\t- bootstrap.php\n\tignoreErrors:",
+            "    excludePaths:\n        - */vendor/*\n    bootstrapFiles:\n        - bootstrap.php\n    ignoreErrors:",
             $output,
         );
         self::assertStringContainsString("\n\nrules:\n", $output);
@@ -105,15 +105,15 @@ final class NeonEmitterTest extends TestCase
             ],
         ]);
         self::assertStringContainsString(
-            "\t- vendor/extension.neon\n\t- vendor/preset.neon\n\nparameters:",
+            "    - vendor/extension.neon\n    - vendor/preset.neon\n\nparameters:",
             $withExtension,
         );
         self::assertStringContainsString(
-            "\tdisallowedFunctionCalls:\n"
-            . "\t\t-\n"
-            . "\t\t\tfunction: 'exec()'\n"
-            . "\t\t\tallowIn:\n"
-            . "\t\t\t\t- tests/EffectiveAnalysisTest.php",
+            "    disallowedFunctionCalls:\n"
+            . "        -\n"
+            . "            function: 'exec()'\n"
+            . "            allowIn:\n"
+            . "                - tests/EffectiveAnalysisTest.php",
             $output,
         );
     }

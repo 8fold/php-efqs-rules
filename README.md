@@ -29,8 +29,8 @@ PHPStan:
 
 ```neon
 rules:
-	- Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule
-	- Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals\PHPStanRule
+    - Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule
+    - Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals\PHPStanRule
 ```
 
 PHPCS:
@@ -47,8 +47,8 @@ A convention's intentionally noncompliant fixtures are excluded from that conven
 ```neon
 # phpstan.neon
 parameters:
-	excludePaths:
-		- */tests/*/Noncompliant.php
+    excludePaths:
+        - */tests/*/Noncompliant.php
 ```
 
 ```xml

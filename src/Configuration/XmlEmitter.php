@@ -50,7 +50,7 @@ final class XmlEmitter
     {
         $lines = [];
         foreach ($files as $file) {
-            $lines[] = "\t" . '<file>' . $file . '</file>';
+            $lines[] = '    ' . '<file>' . $file . '</file>';
         }
 
         return implode("\n", $lines);
@@ -91,9 +91,9 @@ final class XmlEmitter
             throw new RuntimeException('categoryName() must return a PHPCSSniffCategory value.');
         }
 
-        return "\t" . '<rule ref="EfqsPHPCS.' . $category->value . '.' . $convention . '">' . "\n"
-            . "\t\t" . '<exclude-pattern>' . self::NONCOMPLIANT_EXCLUSION . '</exclude-pattern>' . "\n"
-            . "\t" . '</rule>';
+        return '    ' . '<rule ref="EfqsPHPCS.' . $category->value . '.' . $convention . '">' . "\n"
+            . '        ' . '<exclude-pattern>' . self::NONCOMPLIANT_EXCLUSION . '</exclude-pattern>' . "\n"
+            . '    ' . '</rule>';
     }
 
     /**
