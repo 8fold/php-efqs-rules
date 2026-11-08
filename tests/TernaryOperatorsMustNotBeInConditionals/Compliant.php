@@ -20,8 +20,9 @@ function compliantTernaryConditions(
     // Null coalescing is not a ternary.
     $name = $status ?? 'unknown';
 
-    // switch and match subjects are excluded from this convention.
-    switch (($flag) ? 'ready' : 'waiting') {
+    // Extract the subject before switch; selection subjects have their own convention.
+    $switchState = ($flag) ? 'ready' : 'waiting';
+    switch ($switchState) {
         case 'ready':
             $switch = true;
             break;
@@ -29,7 +30,8 @@ function compliantTernaryConditions(
             $switch = false;
     }
 
-    $match = match (($flag) ? 'ready' : 'waiting') {
+    $matchState = ($flag) ? 'ready' : 'waiting';
+    $match = match ($matchState) {
         'ready' => true,
         default => false,
     };
