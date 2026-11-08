@@ -39,6 +39,7 @@ PHPCS:
 <config name="installed_paths" value="vendor/8fold/php-efqs-rules/phpcs"/>
 <rule ref="EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses"/>
 <rule ref="EfqsPHPCS.Operators.TernaryOperatorsMustNotBeInConditionals"/>
+<rule ref="EfqsPHPCS.Operators.TernaryOperatorsMustNotBeNested"/>
 ```
 
 A convention's intentionally noncompliant fixtures are excluded from that convention while compliant fixtures stay in scope as false-positive checks:
@@ -72,5 +73,15 @@ PHPCS rulesets can also exclude the sniff; that configuration remains the consum
 ## Ternary operators in conditionals
 
 `TernaryOperatorsMustNotBeInConditionals` keeps full and shorthand ternaries out of `if`, `elseif`, `while`, `do…while`, and `for` conditions. Ternaries nested inside ternary conditions are included; `switch` and `match` subjects are excluded. Extract the ternary result into a named variable before testing it.
+
+## Ternary operators MUST NOT be nested
+
+`TernaryOperatorsMustNotBeNested` prohibits full and shorthand ternaries nested in another ternary's condition, then branch, or else branch. Formatting does not change the result. Extract the inner result to a named variable, or use `match (true)` for visible multi-way selection.
+
+This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS suppression comments remain effective unless the consumer disables annotations for the run:
+
+```xml
+<arg name="ignore-annotations"/>
+```
 
 ---
