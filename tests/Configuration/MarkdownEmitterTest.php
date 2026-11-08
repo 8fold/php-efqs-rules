@@ -1,0 +1,173 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eightfold\EfqsRules\Tests\Configuration;
+
+use Eightfold\EfqsRules\Configuration\MarkdownEmitter;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+use RuntimeException;
+
+/**
+ * Pins the conventions-table projection against the live repository: the
+ * manifest probes read the real packages/efqs-agents and .github/instructions
+ * trees, so a convention changing state (for example the Files* pair gaining
+ * published manifests) intentionally updates these expectations.
+ */
+final class MarkdownEmitterTest extends TestCase
+{
+    /** @var array<string, bool> deliberately interleaved to prove table grouping */
+    private const array REGISTRY = [
+        'logicalOperandsMustBeInParentheses' => true,
+        'filesMustImportClassNames' => true,
+        'abstractClassesMustDeclareRationale' => false,
+        'magicMethodsMustNotBeCalledDirectly' => false,
+    ];
+
+    #[Test]
+    public function conventions_partition_into_the_three_tables(): void
+    {
+        $output = $this->renderNewReadme();
+
+        $eightfold = strpos($output, '## Eightfold conventions');
+        $available = strpos($output, '## Available conventions');
+        $consideration = strpos($output, '## Conventions under consideration');
+        $logical = strpos($output, 'Logical Operands Must Be In Parentheses');
+        $abstract = strpos($output, 'Abstract Classes Must Declare Rationale');
+        $files = strpos($output, 'Files Must Import Class Names');
+        $magic = strpos($output, 'Magic Methods Must Not Be Called Directly');
+
+        self::assertGreaterThan($eightfold, $logical);
+        self::assertLessThan($available, $logical);
+        self::assertGreaterThan($available, $abstract);
+        self::assertLessThan($consideration, $abstract);
+        self::assertGreaterThan($consideration, $files);
+        self::assertLessThan($magic, $files);
+    }
+
+    #[Test]
+    public function rows_carry_the_availability_cells(): void
+    {
+        $output = $this->renderNewReadme();
+
+        self::assertStringContainsString(
+            '| [Logical Operands Must Be In Parentheses]'
+                . '(conventions/LogicalOperandsMustBeInParentheses/instructions.md)'
+                . ' | available | true | true |',
+            $output,
+        );
+        self::assertStringContainsString(
+            '| [Abstract Classes Must Declare Rationale]'
+                . '(conventions/AbstractClassesMustDeclareRationale/instructions.md)'
+                . ' | available | unavailable | unavailable |',
+            $output,
+        );
+        self::assertStringContainsString(
+            '| Files Must Import Class Names | internal | true | true |',
+            $output,
+        );
+        self::assertStringContainsString(
+            '| Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |',
+            $output,
+        );
+    }
+
+    #[Test]
+    public function published_rows_link_and_internal_rows_do_not(): void
+    {
+        $output = $this->renderNewReadme();
+
+        self::assertStringContainsString(
+            '](conventions/LogicalOperandsMustBeInParentheses/instructions.md)',
+            $output,
+        );
+        self::assertStringNotContainsString('[Files Must Import Class Names](', $output);
+        self::assertStringNotContainsString('[Magic Methods Must Not Be Called Directly](', $output);
+    }
+
+    #[Test]
+    public function hand_written_content_and_markers_are_preserved(): void
+    {
+        $output = $this->renderNewReadme();
+
+        self::assertStringContainsString('Hand-written intro.', $output);
+        self::assertStringContainsString('Hand-written outro.', $output);
+        self::assertStringContainsString('<!-- @conventions:start -->', $output);
+        self::assertStringContainsString('<!-- @conventions:end -->', $output);
+    }
+
+    #[Test]
+    public function rendering_is_idempotent(): void
+    {
+        $path = $this->writeReadme();
+
+        try {
+            $once = $this->render($path);
+            file_put_contents($path, $once);
+
+            self::assertSame($once, $this->render($path));
+        } finally {
+            unlink($path);
+        }
+    }
+
+    #[Test]
+    public function readmes_without_markers_fail_loud(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'efqs-readme-');
+        if ($path === false) {
+            self::fail('Unable to create a temporary README file.');
+        }
+        file_put_contents($path, "# Package\n\nNo markers here.\n");
+
+        try {
+            $this->render($path);
+            self::fail('Expected missing markers to be rejected.');
+        } catch (RuntimeException $exception) {
+            self::assertStringContainsString('markers', $exception->getMessage());
+        } finally {
+            unlink($path);
+        }
+    }
+
+    private function renderNewReadme(): string
+    {
+        $path = $this->writeReadme();
+
+        try {
+            return $this->render($path);
+        } finally {
+            unlink($path);
+        }
+    }
+
+    private function render(string $path): string
+    {
+        require_once dirname(__DIR__, 4) . '/vendor/squizlabs/php_codesniffer/autoload.php';
+
+        return (new MarkdownEmitter())->render(
+            ['efqs' => self::REGISTRY],
+            $path,
+            'conventions',
+            dirname(__DIR__, 4),
+        );
+    }
+
+    private function writeReadme(): string
+    {
+        $path = tempnam(sys_get_temp_dir(), 'efqs-readme-');
+        if ($path === false) {
+            self::fail('Unable to create a temporary README file.');
+        }
+
+        file_put_contents(
+            $path,
+            "# Package\n\nHand-written intro.\n\n"
+                . "<!-- @conventions:start -->\n<!-- @conventions:end -->\n\n"
+                . "Hand-written outro.\n",
+        );
+
+        return $path;
+    }
+}

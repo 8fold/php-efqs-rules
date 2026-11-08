@@ -26,4 +26,29 @@ final class ConventionArtifacts
         return $repositoryRoot . '/packages/efqs-agents/conventions/'
             . ucfirst($conventionId) . '/instructions.md';
     }
+
+    /**
+     * The internal proving ground: an instruction here without a published
+     * manifest means the convention is trialing internally (the internal
+     * state), not yet available in efqs-agents.
+     */
+    public static function provingGroundPath(string $repositoryRoot, string $conventionId): string
+    {
+        return $repositoryRoot . '/.github/instructions/'
+            . ucfirst($conventionId) . '.instructions.md';
+    }
+
+    /**
+     * The display name for tables and prose: logicalOperandsMustBeInParentheses
+     * becomes "Logical Operands Must Be In Parentheses".
+     */
+    public static function niceName(string $conventionId): string
+    {
+        $words = preg_split('/(?=[A-Z])/', ucfirst($conventionId), -1, PREG_SPLIT_NO_EMPTY);
+        if ($words === false) {
+            return ucfirst($conventionId);
+        }
+
+        return implode(' ', $words);
+    }
 }
