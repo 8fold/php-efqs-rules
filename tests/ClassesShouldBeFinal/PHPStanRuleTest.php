@@ -60,6 +60,13 @@ final class PHPStanRuleTest extends RuleTestCase
     {
         $expected = [];
         foreach (Diagnostics::readonlyNoncompliant() as $diagnostic) {
+            if (
+                property_exists($diagnostic, 'line') === false
+                || is_int($diagnostic->line) === false
+            ) {
+                throw new LogicException('Diagnostics entries must carry an integer line.');
+            }
+
             $expected[] = [
                 Message::main($diagnostic),
                 $diagnostic->line,

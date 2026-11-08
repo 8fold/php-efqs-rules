@@ -22,7 +22,17 @@ final class Message
 
     public static function help(stdClass $diagnostic): string
     {
-        return 'Final classes prevent unintended inheritance; prefer composition over inheritance.';
+        $help = 'Final classes prevent unintended inheritance; prefer composition over inheritance.';
+
+        if (
+            property_exists($diagnostic, 'shouldVariantActive')
+            && $diagnostic->shouldVariantActive === true
+        ) {
+            $help .= ' Only one of ClassesMustBeFinal or ClassesShouldBeFinal should be enabled;'
+                . ' the MUST convention is more restrictive.';
+        }
+
+        return $help;
     }
 
     /**

@@ -6,7 +6,7 @@ namespace Eightfold\EfqsRules\Tests\ClassesShouldBeFinal;
 
 use Eightfold\EfqsRules\ClassesMustBeFinal\PHPStanRule as MustRule;
 use Eightfold\EfqsRules\ClassesShouldBeFinal\PHPStanRule;
-use PHPStan\Rules\Registry;
+use PHPStan\DependencyInjection\Container;
 use PHPStan\Testing\RuleTestCase;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -18,13 +18,10 @@ final class PHPStanOverlapTest extends RuleTestCase
 {
     protected function getRule(): PHPStanRule
     {
-        return new PHPStanRule(new class implements Registry
-        {
-            public function getRules(string $nodeType): array
-            {
-                return [new MustRule()];
-            }
-        });
+        $container = $this->createStub(Container::class);
+        $container->method('getServicesByTag')->willReturn([new MustRule()]);
+
+        return new PHPStanRule($container);
     }
 
     #[Test]

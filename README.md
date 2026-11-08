@@ -68,6 +68,12 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS h
 
 PHPCS rulesets can also exclude the sniff; that configuration remains the consumer's responsibility.
 
+## Classes should be final
+
+`ClassesShouldBeFinal` reports the same named, concrete, non-final class declarations as `ClassesMustBeFinal`.
+
+This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS reports warnings. If both variants are enabled, `ClassesMustBeFinal` is authoritative and `ClassesShouldBeFinal` stays silent.
+
 ## Logical operand grouping
 
 `LogicalOperandsMustBeInParentheses` has a convention-local detector shared by PHPStan and PHPCS. The detector parses PHP expressions and checks the original tokens for parentheses around mixed logical operands and `instanceof` operands. It returns raw diagnostics; neither analyzer needs the other's run or report.
@@ -119,7 +125,7 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 | [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | unavailable | unavailable |
 | [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
-| [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) | available | unavailable | unavailable |
+| [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
 
 ## Conventions under consideration
 

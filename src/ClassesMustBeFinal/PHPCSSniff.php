@@ -21,6 +21,8 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
  */
 final class PHPCSSniff implements Sniff
 {
+    private const string SHOULD_SNIFF = 'Eightfold\\EfqsPHPCS\\Sniffs\\Classes\\ClassesShouldBeFinalSniff';
+
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Classes->value;
@@ -50,6 +52,7 @@ final class PHPCSSniff implements Sniff
 
         $diagnostic = new stdClass();
         $diagnostic->className = $name;
+        $diagnostic->shouldVariantActive = isset($phpcsFile->ruleset->sniffs[self::SHOULD_SNIFF]);
 
         $phpcsFile->addError(
             Message::combined($diagnostic),
