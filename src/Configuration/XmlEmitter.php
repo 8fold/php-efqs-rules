@@ -63,34 +63,25 @@ final class XmlEmitter
     {
         $blocks = [];
         foreach ($efqs as $ruleClass => $active) {
-            if ($active === false) {
+            if ($active === false || str_ends_with($ruleClass, '\\PHPCSSniff') === false) {
                 continue;
             }
 
-            $block = $this->renderRule($ruleClass);
-            if ($block === null) {
-                continue;
-            }
-
-            $blocks[] = $block;
+            $blocks[] = $this->renderRule($ruleClass);
         }
 
         return implode("\n", $blocks);
     }
 
     /**
-     * Derives the sniff code from the convention's PHPStan rule class. A
-     * convention without a PHPCSSniff is type-aware; PHPCS sits out for it.
+     * Renders the PHPCS rule identified by the efqs PHPCSSniff key.
      */
-    private function renderRule(string $ruleClass): ?string
+    private function renderRule(string $sniffClass): string
     {
-        $segments = explode('\\', $ruleClass);
-        $convention = $segments[2] ?? throw new RuntimeException('Unexpected rule class: ' . $ruleClass);
-
-        $sniffClass = implode('\\', array_slice($segments, 0, -1)) . '\\PHPCSSniff';
-        if (class_exists($sniffClass) === false) {
-            return null;
-        }
+        $segments = explode('\\', $sniffClass);
+        $convention = $segments[count($segments) - 2] ?? throw new RuntimeException(
+            'Unexpected PHPCSSniff class: ' . $sniffClass,
+        );
 
         $category = PHPCSSniffCategory::tryFrom($this->categoryName($sniffClass));
         if ($category === null) {
@@ -103,7 +94,6 @@ final class XmlEmitter
     }
 
     /**
-     * @param class-string $sniffClass
      */
     private function categoryName(string $sniffClass): string
     {

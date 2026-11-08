@@ -32,8 +32,8 @@ final class XmlEmitterTest extends TestCase
     {
         $output = $this->render([
             'efqs' => [
-                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
-                'Eightfold\\EfqsRules\\FilesMustImportClassNames\\PHPStanRule' => true,
+                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => true,
+                'Eightfold\\EfqsRules\\FilesMustImportClassNames\\PHPCSSniff' => true,
             ],
         ]);
 
@@ -49,16 +49,27 @@ final class XmlEmitterTest extends TestCase
     }
 
     #[Test]
-    public function type_aware_conventions_without_a_sniff_sit_out(): void
+    public function rule_only_conventions_sit_out(): void
     {
         $output = $this->render([
             'efqs' => [
-                'Eightfold\\EfqsRules\\TypeAwareConvention\\PHPStanRule' => true,
+                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
             ],
         ]);
 
-        self::assertStringNotContainsString('TypeAwareConvention', $output);
         self::assertStringNotContainsString('EfqsPHPCS.', $output);
+    }
+
+    #[Test]
+    public function false_phpcs_keys_emit_no_rule_block(): void
+    {
+        $output = $this->render([
+            'efqs' => [
+                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => false,
+            ],
+        ]);
+
+        self::assertStringNotContainsString('EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses', $output);
     }
 
     #[Test]
@@ -66,8 +77,8 @@ final class XmlEmitterTest extends TestCase
     {
         $output = $this->render([
             'efqs' => [
-                'Eightfold\\EfqsRules\\TernaryOperatorsMustNotBeNested\\PHPStanRule' => true,
-                'Eightfold\\EfqsRules\\FilesMustNotGroupImportedClassNames\\PHPStanRule' => true,
+                'Eightfold\\EfqsRules\\TernaryOperatorsMustNotBeNested\\PHPCSSniff' => true,
+                'Eightfold\\EfqsRules\\FilesMustNotGroupImportedClassNames\\PHPCSSniff' => true,
             ],
         ]);
 

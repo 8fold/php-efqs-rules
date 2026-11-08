@@ -67,7 +67,7 @@ final class NeonEmitter
         $lines[] = '';
         $lines[] = 'rules:';
         foreach ($configuration['efqs'] as $rule => $active) {
-            if ($active) {
+            if ($active && str_ends_with($rule, '\\PHPStanRule')) {
                 $lines[] = "\t- " . $rule;
             }
         }

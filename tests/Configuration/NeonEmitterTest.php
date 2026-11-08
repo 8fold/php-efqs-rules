@@ -21,7 +21,8 @@ final class NeonEmitterTest extends TestCase
             'bootstrapFiles' => ['bootstrap.php'],
             'ignoreErrors' => [],
             'efqs' => [
-                'ActiveRule' => true,
+                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
+                'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => true,
                 'InactiveRule' => false,
             ],
             'phpstan' => [
@@ -56,20 +57,25 @@ final class NeonEmitterTest extends TestCase
     public function false_efqs_entries_are_not_emitted(): void
     {
         $output = $this->renderWith([
-            'ActiveRule' => true,
+            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
+            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => true,
             'InactiveRule' => false,
         ]);
 
-        self::assertStringContainsString("\t- ActiveRule", $output);
+        self::assertStringContainsString(
+            "\t- Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule",
+            $output,
+        );
         self::assertStringNotContainsString('InactiveRule', $output);
+        self::assertStringNotContainsString('PHPCSSniff', $output);
     }
 
     #[Test]
     public function strict_rules_are_nested_and_sections_are_ordered(): void
     {
         $output = $this->renderWith([
-            'FirstRule' => true,
-            'SecondRule' => true,
+            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPStanRule' => true,
+            'Eightfold\\EfqsRules\\LogicalOperandsMustBeInParentheses\\PHPCSSniff' => true,
         ]);
 
         self::assertStringContainsString("\tstrictRules:\n\t\tallRules: false", $output);
