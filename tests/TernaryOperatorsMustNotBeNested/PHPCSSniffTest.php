@@ -51,6 +51,33 @@ final class PHPCSSniffTest extends TestCase
         parent::assertSame([], $file->getWarnings());
     }
 
+    #[Test]
+    #[Group('phpcs')]
+    public function sibling_and_separate_statement_ternaries_are_not_nested(): void
+    {
+        $cases = [
+            '<?php $value = ($a ? "y" : "n") . ($b ? "y" : "n");',
+            '<?php if (($a) ? $b : $c) { $value = ($d) ? $e : $f; }',
+        ];
+
+        foreach ($cases as $source) {
+            $file = self::processSource($source);
+
+            parent::assertSame([], $file->getErrors());
+            parent::assertSame([], $file->getWarnings());
+        }
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    public function shorthand_ternary_chains_are_nested(): void
+    {
+        $file = self::processSource('<?php $value = $a ?: $b ?: $c;');
+
+        parent::assertCount(2, self::errors($file));
+        parent::assertSame([], $file->getWarnings());
+    }
+
     /**
      * PHPCS limitation: a sniff cannot refuse suppression, so MUST enforcement
      * depends on the run disabling annotations.
@@ -110,6 +137,15 @@ final class PHPCSSniffTest extends TestCase
     {
         [$ruleset, $config] = self::configuration();
         $file = new LocalFile($path, $ruleset, $config);
+        $file->process();
+
+        return $file;
+    }
+
+    private static function processSource(string $source): DummyFile
+    {
+        [$ruleset, $config] = self::configuration();
+        $file = new DummyFile($source, $ruleset, $config);
         $file->process();
 
         return $file;

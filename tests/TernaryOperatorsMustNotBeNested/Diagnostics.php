@@ -20,7 +20,7 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(13, 30, '?'),
+            self::diagnostic(13, 31, '?'),
             self::diagnostic(14, 9, '?'),
             self::diagnostic(19, 9, '?'),
             self::diagnostic(19, 25, '?'),

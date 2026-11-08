@@ -10,7 +10,7 @@ function noncompliantNestedTernaries(
 ): array {
     // The inner ternary is nested in the outer condition; both operators are
     // reported because both participate in the nested expression.
-    $condition = (($isReady) ? 'ready' : 'waiting') === 'ready'
+    $condition = ((($isReady) ? 'ready' : 'waiting') === 'ready')
         ? 'active'
         : 'inactive';
 
