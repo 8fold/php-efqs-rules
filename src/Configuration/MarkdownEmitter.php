@@ -7,11 +7,11 @@ namespace Eightfold\EfqsRules\Configuration;
 use RuntimeException;
 
 /**
- * Projects the conventions catalog into the package READMEs as three tables —
- * Eightfold conventions, available conventions, and conventions under
- * consideration — a pure function of the efqs registry crossed with artifact
- * availability. The READMEs stay hand-written; this emitter owns only the
- * region between the conventions markers.
+ * Projects the efqs registry crossed with artifact availability into the
+ * package READMEs' conventions tables. The READMEs stay hand-written —
+ * headings and surrounding copy included; this emitter owns only each marker
+ * line's following block: the generated notice and the table (or "_None
+ * yet._" line) up to the next blank line.
  *
  * @phpstan-type ReadmeConfig array{
  *     efqs: array<string, bool>,
@@ -20,14 +20,24 @@ use RuntimeException;
  */
 final class MarkdownEmitter
 {
-    private const string START_MARKER = '<!-- @conventions:start -->';
-
-    private const string END_MARKER = '<!-- @conventions:end -->';
+    private const string NOTICE = '<!-- This table is generated from analysis.php; do not edit. -->';
 
     /**
-     * The generated region is identical for every README except the link
-     * target base: efqs-agents links relatively, while php-efqs-rules ships
-     * without the manifests and links to the efqs-agents repository.
+     * One marker comment per table; headings and copy around each marker are
+     * hand-written in the READMEs.
+     *
+     * @var array<string, string>
+     */
+    private const array MARKERS = [
+        'eightfold' => '<!-- @conventions:eightfold -->',
+        'available' => '<!-- @conventions:available -->',
+        'consideration' => '<!-- @conventions:consideration -->',
+    ];
+
+    /**
+     * The tables are identical for every README except the link target base:
+     * efqs-agents links relatively, while php-efqs-rules ships without the
+     * manifests and links to the efqs-agents repository.
      *
      * @var array<string, string>
      */
@@ -37,8 +47,8 @@ final class MarkdownEmitter
     ];
 
     /**
-     * Splices a freshly rendered conventions region into the given README,
-     * leaving all hand-written content outside the markers untouched.
+     * Refreshes every conventions table in the given README, leaving all
+     * hand-written content — headings included — untouched.
      *
      * @param ReadmeConfig $configuration
      */
@@ -53,32 +63,25 @@ final class MarkdownEmitter
             throw new RuntimeException('Unable to read README: ' . $readmePath);
         }
 
-        if (
-            str_contains($readme, self::START_MARKER) === false
-            || str_contains($readme, self::END_MARKER) === false
-        ) {
-            throw new RuntimeException('Conventions markers not found in: ' . $readmePath);
+        $tables = $this->partition($configuration['efqs'], $linkBase, $repositoryRoot);
+        foreach (self::MARKERS as $key => $marker) {
+            $readme = $this->splice($readme, $readmePath, $marker, $tables[$key]);
         }
 
-        $region = $this->renderRegion($configuration['efqs'], $linkBase, $repositoryRoot);
-        $pattern = '/' . preg_quote(self::START_MARKER, '/') . '.*' . preg_quote(self::END_MARKER, '/') . '/s';
-
-        $updated = preg_replace_callback($pattern, fn (array $matches): string => $region, $readme);
-        if ($updated === null) {
-            throw new RuntimeException('Unable to render the conventions region into: ' . $readmePath);
-        }
-
-        return $updated;
+        return $readme;
     }
 
     /**
      * @param array<string, bool> $efqs
+     * @return array<string, list<string>> table key => rendered row lines
      */
-    private function renderRegion(array $efqs, string $linkBase, string $repositoryRoot): string
+    private function partition(array $efqs, string $linkBase, string $repositoryRoot): array
     {
-        $eightfold = [];
-        $available = [];
-        $consideration = [];
+        $tables = [
+            'eightfold' => [],
+            'available' => [],
+            'consideration' => [],
+        ];
 
         foreach ($efqs as $conventionId => $active) {
             $ruleExists = class_exists(ConventionArtifacts::phpstanRuleClass($conventionId));
@@ -98,24 +101,81 @@ final class MarkdownEmitter
             );
 
             if ($active && $published) {
-                $eightfold[] = $row;
+                $tables['eightfold'][] = $row;
                 continue;
             }
 
             if ($active === false && ($published || $ruleExists || $sniffExists)) {
-                $available[] = $row;
+                $tables['available'][] = $row;
                 continue;
             }
 
-            $consideration[] = $row;
+            $tables['consideration'][] = $row;
         }
 
-        return self::START_MARKER . "\n"
-            . '<!-- Generated from analysis.php; do not edit between these markers. -->' . "\n\n"
-            . $this->renderTable('Eightfold conventions', $eightfold) . "\n\n"
-            . $this->renderTable('Available conventions', $available) . "\n\n"
-            . $this->renderTable('Conventions under consideration', $consideration) . "\n\n"
-            . self::END_MARKER;
+        return $tables;
+    }
+
+    /**
+     * Replaces the generated block after a marker: the notice line, one
+     * blank line, the table rows, and the trailing blank line. Hand-written
+     * copy anywhere else — including directly around the table — survives.
+     *
+     * @param list<string> $rows
+     */
+    private function splice(string $readme, string $readmePath, string $marker, array $rows): string
+    {
+        $lines = explode("\n", $readme);
+        $at = array_search($marker, $lines, true);
+        if ($at === false) {
+            throw new RuntimeException('Conventions marker ' . $marker . ' not found in: ' . $readmePath);
+        }
+
+        $end = $at + 1;
+        if (($lines[$end] ?? null) === self::NOTICE) {
+            $end++;
+        }
+        if (($lines[$end] ?? null) === '') {
+            $end++;
+        }
+        while (isset($lines[$end]) && ($lines[$end] === '_None yet._' || str_starts_with($lines[$end], '|'))) {
+            $end++;
+        }
+        if (($lines[$end] ?? null) === '') {
+            $end++;
+        }
+
+        array_splice($lines, $at + 1, $end - $at - 1, $this->block($rows));
+
+        return implode("\n", $lines);
+    }
+
+    /**
+     * @param list<string> $rows
+     * @return list<string>
+     */
+    private function block(array $rows): array
+    {
+        $lines = [
+            self::NOTICE,
+            '',
+        ];
+
+        if ($rows === []) {
+            $lines[] = '_None yet._';
+            $lines[] = '';
+
+            return $lines;
+        }
+
+        $lines[] = '| Convention | Agent | Style | Static analysis |';
+        $lines[] = '| :--- | :--- | :--- | :--- |';
+        foreach ($rows as $row) {
+            $lines[] = $row;
+        }
+        $lines[] = '';
+
+        return $lines;
     }
 
     private function renderRow(
@@ -158,30 +218,5 @@ final class MarkdownEmitter
         }
 
         return 'available';
-    }
-
-    /**
-     * @param list<string> $rows
-     */
-    private function renderTable(string $heading, array $rows): string
-    {
-        $lines = [
-            '## ' . $heading,
-            '',
-        ];
-
-        if ($rows === []) {
-            $lines[] = '_None yet._';
-
-            return implode("\n", $lines);
-        }
-
-        $lines[] = '| Convention | Agent | Style | Static analysis |';
-        $lines[] = '| :--- | :--- | :--- | :--- |';
-        foreach ($rows as $row) {
-            $lines[] = $row;
-        }
-
-        return implode("\n", $lines);
     }
 }

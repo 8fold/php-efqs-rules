@@ -84,10 +84,10 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 <arg name="ignore-annotations"/>
 ```
 
-<!-- @conventions:start -->
-<!-- Generated from analysis.php; do not edit between these markers. -->
-
 ## Eightfold conventions
+
+<!-- @conventions:eightfold -->
+<!-- This table is generated from analysis.php; do not edit. -->
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
@@ -99,6 +99,9 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 
 ## Available conventions
 
+<!-- @conventions:available -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | unavailable | unavailable |
@@ -108,12 +111,13 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 
 ## Conventions under consideration
 
+<!-- @conventions:consideration -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | Files Must Import Class Names | internal | true | true |
 | Files Must Not Group Imported Class Names | internal | true | true |
 | Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |
-
-<!-- @conventions:end -->
 
 ---

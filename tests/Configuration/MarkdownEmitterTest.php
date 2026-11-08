@@ -93,8 +93,11 @@ final class MarkdownEmitterTest extends TestCase
 
         self::assertStringContainsString('Hand-written intro.', $output);
         self::assertStringContainsString('Hand-written outro.', $output);
-        self::assertStringContainsString('<!-- @conventions:start -->', $output);
-        self::assertStringContainsString('<!-- @conventions:end -->', $output);
+        self::assertStringContainsString('## Eightfold conventions', $output);
+        self::assertStringContainsString('Our note about availability.', $output);
+        self::assertStringContainsString('<!-- @conventions:eightfold -->', $output);
+        self::assertStringContainsString('<!-- @conventions:available -->', $output);
+        self::assertStringContainsString('<!-- @conventions:consideration -->', $output);
     }
 
     #[Test]
@@ -125,7 +128,7 @@ final class MarkdownEmitterTest extends TestCase
             $this->render($path);
             self::fail('Expected missing markers to be rejected.');
         } catch (RuntimeException $exception) {
-            self::assertStringContainsString('markers', $exception->getMessage());
+            self::assertStringContainsString('@conventions:eightfold', $exception->getMessage());
         } finally {
             unlink($path);
         }
@@ -164,7 +167,10 @@ final class MarkdownEmitterTest extends TestCase
         file_put_contents(
             $path,
             "# Package\n\nHand-written intro.\n\n"
-                . "<!-- @conventions:start -->\n<!-- @conventions:end -->\n\n"
+                . "## Eightfold conventions\n\n<!-- @conventions:eightfold -->\n\n"
+                . "## Available conventions\n\n<!-- @conventions:available -->\n\n"
+                . "Our note about availability.\n\n"
+                . "## Conventions under consideration\n\n<!-- @conventions:consideration -->\n\n"
                 . "Hand-written outro.\n",
         );
 
