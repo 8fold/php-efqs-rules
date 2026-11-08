@@ -62,36 +62,49 @@ final class PHPCSSniff implements Sniff
         }
 
         foreach ($questions as $question) {
-            foreach (self::containingParentheses($tokens, $question) as [$open, $close]) {
-                $outer = self::nextQuestionAfter($tokens, $close + 1);
-                if ($outer === null || self::hasConditionBoundary($tokens, $close + 1, $outer)) {
+            $depth = 1;
+            for ($position = $question + 1; isset($tokens[$position]); ++$position) {
+                $code = $tokens[$position]['code'];
+                if ($code === T_INLINE_THEN) {
+                    $nested[$question] = true;
+                    $nested[$position] = true;
+                    ++$depth;
                     continue;
                 }
 
-                $nested[$question] = true;
-                $nested[$outer] = true;
-                break;
+                if ($code === T_INLINE_ELSE) {
+                    --$depth;
+                    if ($depth === 0) {
+                        foreach (self::questionsInBranch($tokens, $position + 1) as $inner) {
+                            $nested[$question] = true;
+                            $nested[$inner] = true;
+                        }
+                        break;
+                    }
+                }
             }
 
-            foreach ($questions as $priorQuestion) {
-                if ($priorQuestion >= $question) {
-                    continue;
-                }
-
-                foreach (self::containingParentheses($tokens, $question) as [$open]) {
-                    if (
-                        $open > $priorQuestion
-                        && self::hasConditionBoundary(
-                            $tokens,
-                            $priorQuestion + 1,
-                            $open,
-                            true,
-                        ) === false
-                    ) {
-                        $nested[$priorQuestion] = true;
+            $previous = $question - 1;
+            while ($previous >= 0 && isset(Tokens::$emptyTokens[$tokens[$previous]['code']])) {
+                --$previous;
+            }
+            if (
+                ($tokens[$previous]['code'] ?? null) === T_CLOSE_PARENTHESIS
+                && isset($tokens[$previous]['parenthesis_opener'])
+            ) {
+                $open = $tokens[$previous]['parenthesis_opener'];
+                for ($position = $open + 1; $position < $previous; ++$position) {
+                    if ($tokens[$position]['code'] === T_INLINE_THEN) {
                         $nested[$question] = true;
-                        break 2;
+                        $nested[$position] = true;
                     }
+                }
+            }
+
+            if (self::isShorthand($tokens, $question)) {
+                foreach (self::questionsInShorthandValue($tokens, $question) as $inner) {
+                    $nested[$question] = true;
+                    $nested[$inner] = true;
                 }
             }
         }
@@ -101,78 +114,110 @@ final class PHPCSSniff implements Sniff
 
     /**
      * @param array<int, TokenArray> $tokens
-     * @return list<array{0: int, 1: int}>
      */
-    private static function containingParentheses(array $tokens, int $question): array
+    private static function isShorthand(array $tokens, int $question): bool
     {
-        $result = [];
-        foreach ($tokens as $position => $token) {
-            if (
-                $position >= $question
-                || $token['code'] !== T_OPEN_PARENTHESIS
-                || !isset($token['parenthesis_closer'])
-                || $token['parenthesis_closer'] <= $question
-            ) {
-                continue;
-            }
-
-            $result[] = [$position, $token['parenthesis_closer']];
-        }
-
-        usort($result, static fn (array $left, array $right): int => $left[1] <=> $right[1]);
-
-        return $result;
-    }
-
-    /**
-     * @param array<int, TokenArray> $tokens
-     */
-    private static function nextQuestionAfter(array $tokens, int $position): ?int
-    {
-        while (isset($tokens[$position])) {
-            if ($tokens[$position]['code'] === T_INLINE_THEN) {
-                return $position;
-            }
+        $position = $question + 1;
+        while (isset($tokens[$position]) && isset(Tokens::$emptyTokens[$tokens[$position]['code']])) {
             ++$position;
         }
 
-        return null;
+        return ($tokens[$position]['code'] ?? null) === T_INLINE_ELSE;
     }
 
     /**
      * @param array<int, TokenArray> $tokens
+     * @return list<int>
      */
-    private static function hasConditionBoundary(
-        array $tokens,
-        int $start,
-        int $end,
-        bool $allowElse = false,
-    ): bool {
-        for ($position = $start; $position < $end; ++$position) {
-            $code = $tokens[$position]['code'];
-            if (isset(Tokens::$emptyTokens[$code])) {
-                continue;
-            }
+    private static function questionsInShorthandValue(array $tokens, int $question): array
+    {
+        $position = $question + 1;
+        while (isset($tokens[$position]) && $tokens[$position]['code'] !== T_INLINE_ELSE) {
+            ++$position;
+        }
+        ++$position;
 
+        $depth = 0;
+        $questions = [];
+        while (isset($tokens[$position])) {
+            $code = $tokens[$position]['code'];
             if (
                 in_array($code, [
-                T_SEMICOLON,
-                T_COMMA,
-                T_DOUBLE_ARROW,
-                T_OPEN_TAG,
-                T_OPEN_TAG_WITH_ECHO,
-                T_CLOSE_TAG,
+                T_OPEN_PARENTHESIS,
+                T_OPEN_SQUARE_BRACKET,
+                T_OPEN_CURLY_BRACKET,
                 ], true)
             ) {
-                return true;
+                ++$depth;
+            } elseif (
+                in_array($code, [
+                T_CLOSE_PARENTHESIS,
+                T_CLOSE_SQUARE_BRACKET,
+                T_CLOSE_CURLY_BRACKET,
+                ], true)
+            ) {
+                if ($depth === 0) {
+                    break;
+                }
+                --$depth;
+            } elseif (
+                $depth === 0
+                && in_array($code, [T_SEMICOLON, T_COMMA], true)
+            ) {
+                break;
+            } elseif ($code === T_INLINE_THEN) {
+                $questions[] = $position;
             }
 
-            if ($allowElse === false && $code === T_INLINE_ELSE) {
-                return true;
-            }
+            ++$position;
         }
 
-        return false;
+        return $questions;
+    }
+
+    /**
+     * @param array<int, TokenArray> $tokens
+     * @return list<int>
+     */
+    private static function questionsInBranch(array $tokens, int $position): array
+    {
+        $depth = 0;
+        $questions = [];
+
+        while (isset($tokens[$position])) {
+            $code = $tokens[$position]['code'];
+            if (
+                in_array($code, [
+                T_OPEN_PARENTHESIS,
+                T_OPEN_SQUARE_BRACKET,
+                T_OPEN_CURLY_BRACKET,
+                ], true)
+            ) {
+                ++$depth;
+            } elseif (
+                in_array($code, [
+                T_CLOSE_PARENTHESIS,
+                T_CLOSE_SQUARE_BRACKET,
+                T_CLOSE_CURLY_BRACKET,
+                ], true)
+            ) {
+                if ($depth === 0) {
+                    break;
+                }
+                --$depth;
+            } elseif (
+                $depth === 0
+                && in_array($code, [T_SEMICOLON, T_COMMA], true)
+            ) {
+                break;
+            } elseif ($code === T_INLINE_THEN) {
+                $questions[] = $position;
+            }
+
+            ++$position;
+        }
+
+        return $questions;
     }
 
     /**
