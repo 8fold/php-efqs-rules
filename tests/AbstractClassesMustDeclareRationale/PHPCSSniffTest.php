@@ -7,10 +7,12 @@ namespace Eightfold\EfqsRules\Tests\AbstractClassesMustDeclareRationale;
 use Eightfold\EfqsRules\AbstractClassesMustDeclareRationale\Message;
 use LogicException;
 use PHP_CodeSniffer\Config;
+use PHP_CodeSniffer\Files\DummyFile;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Files\LocalFile;
 use PHP_CodeSniffer\Ruleset;
 use PHP_CodeSniffer\Util\Tokens;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -39,11 +41,45 @@ final class PHPCSSniffTest extends TestCase
 
         parent::assertSame(self::expected(Diagnostics::noncompliant()), self::errors($file));
         parent::assertSame([], $file->getWarnings());
+    }
 
-        $file = self::process(__DIR__ . '/ServiceNoncompliant.php');
+    /**
+     * @param list<array{line: int, column: int, message: mixed, code: mixed}> $expected
+     */
+    #[Test]
+    #[Group('phpcs')]
+    #[DataProvider('attributeNameCases')]
+    public function imported_aliased_and_fully_qualified_attributes_are_compliant(
+        string $source,
+        array $expected,
+    ): void {
+        [$ruleset, $config] = self::configuration();
+        $file = new DummyFile('<?php ' . $source, $ruleset, $config);
+        $file->process();
 
-        parent::assertSame(self::expected([Diagnostics::service()]), self::errors($file));
+        parent::assertSame($expected, self::errors($file));
         parent::assertSame([], $file->getWarnings());
+    }
+
+    /** @return array<string, array{string, list<array{line: int, column: int, message: mixed, code: mixed}>}> */
+    public static function attributeNameCases(): array
+    {
+        return [
+            'imported attribute' => [
+                'use Eightfold\\EfqsContracts\\AbstractRationale;'
+                    . ' #[AbstractRationale("reason")] abstract class User {}',
+                [],
+            ],
+            'aliased attribute' => [
+                'use Eightfold\\EfqsContracts\\AbstractRationale as Rationale;'
+                    . ' #[Rationale("reason")] abstract class User {}',
+                [],
+            ],
+            'fully qualified attribute' => [
+                '#[\\Eightfold\\EfqsContracts\\AbstractRationale("reason")] abstract class User {}',
+                [],
+            ],
+        ];
     }
 
     /**

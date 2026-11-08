@@ -60,7 +60,7 @@ final class MarkdownEmitterTest extends TestCase
         self::assertStringContainsString(
             '| [Abstract Classes Must Declare Rationale]'
                 . '(conventions/AbstractClassesMustDeclareRationale/instructions.md)'
-                . ' | available | unavailable | unavailable |',
+                . ' | available | available | available |',
             $output,
         );
         self::assertStringContainsString(

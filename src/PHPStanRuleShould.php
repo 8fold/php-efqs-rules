@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules;
 
+use Eightfold\EfqsContracts\AbstractRationale;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\DependencyInjection\Container;
@@ -22,6 +23,7 @@ use stdClass;
  * @template TNode of Node
  * @implements Rule<TNode>
  */
+#[AbstractRationale('SHOULD-level conventions are extension points for analyzer-specific rules.')]
 abstract class PHPStanRuleShould implements Rule
 {
     protected static ?Container $container = null;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules;
 
+use Eightfold\EfqsContracts\AbstractRationale;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
@@ -25,6 +26,7 @@ use stdClass;
  * @template TNode of Node
  * @implements Rule<TNode>
  */
+#[AbstractRationale('MUST-level conventions are extension points for analyzer-specific rules.')]
 abstract class PHPStanRuleMust implements Rule
 {
     /**

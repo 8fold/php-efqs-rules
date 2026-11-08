@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
+use Eightfold\EfqsContracts\AbstractRationale;
 use DateTime;
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule;
 use Eightfold\EfqsRules\PHPStanRuleMust;
@@ -14,6 +15,7 @@ use PHPStan\Node\FileNode;
 /**
  * @extends PHPStanRuleMust<FileNode>
  */
+#[AbstractRationale('This fixture extends a generic analyzer base for import checks.')]
 abstract class CompliantExtension extends PHPStanRuleMust
 {
 }

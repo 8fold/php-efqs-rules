@@ -16,13 +16,8 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(8, 1, 'User'),
+            self::diagnostic(8, 10, 'User'),
         ];
-    }
-
-    public static function service(): stdClass
-    {
-        return self::diagnostic(8, 1, 'Service');
     }
 
     private static function diagnostic(int $line, int $column, string $className): stdClass

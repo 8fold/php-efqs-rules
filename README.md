@@ -56,6 +56,25 @@ parameters:
 <exclude-pattern>*/tests/*/Noncompliant.php</exclude-pattern>
 ```
 
+## Abstract classes must declare rationale
+
+`AbstractClassesMustDeclareRationale` reports abstract classes that do not carry the `Eightfold\EfqsContracts\AbstractRationale` attribute. The attribute accepts one string rationale:
+
+```php
+use Eightfold\EfqsContracts\AbstractRationale;
+
+#[AbstractRationale('Required by the framework.')]
+abstract class User {}
+```
+
+This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
+
+```xml
+<arg name="ignore-annotations"/>
+```
+
+The analyzers resolve direct imports, aliases, and fully-qualified attribute names. The attribute is intentionally string-only; a consumer may define a string-backed enum or other structure without changing the convention.
+
 ## Classes must be final
 
 `ClassesMustBeFinal` reports named, concrete, non-final class declarations. Abstract classes and anonymous classes are exempt because abstract final is contradictory and anonymous classes cannot be declared final. Interfaces, traits, and enums are outside the convention by construction.
@@ -114,6 +133,7 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 | [Ternary Operators Must Not Be In Conditionals](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Switch Or Match](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInSwitchOrMatch/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeNested/instructions.md) | available | true | true |
+| [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
 
 ## Available conventions
 
@@ -122,7 +142,6 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | unavailable | unavailable |
 | [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |

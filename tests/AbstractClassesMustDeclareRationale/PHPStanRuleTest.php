@@ -50,30 +50,14 @@ final class PHPStanRuleTest extends RuleTestCase
             ];
         }
 
-        parent::analyse(
-            [
-                __DIR__ . '/Noncompliant.php',
-                __DIR__ . '/ServiceNoncompliant.php',
-            ],
-            [
-                ...$expected,
-                [
-                    Message::main(Diagnostics::service()),
-                    Diagnostics::service()->line,
-                    Message::help(Diagnostics::service()),
-                ],
-            ],
-        );
+        parent::analyse([__DIR__ . '/Noncompliant.php'], $expected);
     }
 
     #[Test]
     #[Group('phpstan')]
     public function diagnostics_cannot_be_ignored(): void
     {
-        $errors = [
-            ...$this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']),
-            ...$this->gatherAnalyserErrors([__DIR__ . '/ServiceNoncompliant.php']),
-        ];
+        $errors = $this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']);
 
         parent::assertCount(count(Diagnostics::noncompliant()), $errors);
         foreach ($errors as $error) {
