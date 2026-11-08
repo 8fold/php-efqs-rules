@@ -5,7 +5,7 @@ declare(strict_types=1);
 /** @return list<mixed> */
 function compliantTernarySwitchMatch(
     bool $flag,
-    string $status,
+    ?string $status,
 ): array {
     // Extracting the ternary before selection keeps the subject flat.
     $state = ($flag) ? 'ready' : 'waiting';
@@ -17,7 +17,7 @@ function compliantTernarySwitchMatch(
             $switch = false;
     }
 
-    $subject = ($status) ?: 'unknown';
+    $subject = ($status) ? $status : 'unknown';
     $match = match ($subject) {
         'ready' => true,
         default => false,
