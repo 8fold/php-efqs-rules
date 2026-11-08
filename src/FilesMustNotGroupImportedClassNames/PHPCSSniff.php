@@ -9,8 +9,15 @@ use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 use stdClass;
 
+use Eightfold\EfqsRules\PHPCSSniffCategory;
+
 final class PHPCSSniff implements Sniff
 {
+    public static function categoryName(): string
+    {
+        return PHPCSSniffCategory::Files->value;
+    }
+
     private const string CODE = 'Diagnostic';
 
     /** @return list<int|string> */

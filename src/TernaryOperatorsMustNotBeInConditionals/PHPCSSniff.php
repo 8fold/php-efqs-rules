@@ -9,6 +9,8 @@ use PHP_CodeSniffer\Sniffs\Sniff;
 use PHP_CodeSniffer\Util\Tokens;
 use stdClass;
 
+use Eightfold\EfqsRules\PHPCSSniffCategory;
+
 /**
  * PHPCS applies suppression annotations before a sniff can intervene, so this MUST
  * convention is only non-ignorable when the run disables annotations (see README).
@@ -26,6 +28,11 @@ use stdClass;
  */
 final class PHPCSSniff implements Sniff
 {
+    public static function categoryName(): string
+    {
+        return PHPCSSniffCategory::Operators->value;
+    }
+
     private const string CODE = 'Diagnostic';
 
     /** @return list<int|string> */

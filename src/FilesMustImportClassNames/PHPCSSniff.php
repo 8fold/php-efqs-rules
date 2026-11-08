@@ -8,6 +8,8 @@ use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 use stdClass;
 
+use Eightfold\EfqsRules\PHPCSSniffCategory;
+
 /**
  * PHPCS applies suppression annotations before a sniff can intervene, so this MUST
  * convention is only non-ignorable when the run disables annotations (see README).
@@ -20,6 +22,11 @@ use stdClass;
  */
 final class PHPCSSniff implements Sniff
 {
+    public static function categoryName(): string
+    {
+        return PHPCSSniffCategory::Files->value;
+    }
+
     private const string CODE = 'Diagnostic';
 
     /**
