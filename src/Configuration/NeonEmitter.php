@@ -23,7 +23,8 @@ use RuntimeException;
  *     disallowedCalls: array{
  *         presets: list<string>,
  *         allow: array<string, list<string>>
- *     }
+ *     },
+ *     phpcs?: array{files: list<string>}
  * }
  */
 final class NeonEmitter
