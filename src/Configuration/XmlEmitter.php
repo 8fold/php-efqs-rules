@@ -13,9 +13,6 @@ use RuntimeException;
  * emitter fills two regions: the file list, and one rule block per active
  * token-level convention.
  *
- * Spike for #104: demonstrates the projection mechanism; not yet wired into
- * config:generate or config:check.
- *
  * @phpstan-type PhpcsConfig array{
  *     efqs: array<string, bool>,
  *     phpcs: array{files: list<string>},
