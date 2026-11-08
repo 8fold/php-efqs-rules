@@ -39,6 +39,13 @@ final class NeonEmitterTest extends TestCase
         $emitter = new NeonEmitter();
 
         self::assertSame($emitter->render($configuration), $emitter->render($configuration));
+        self::assertStringContainsString(
+            "includes:\n\t- vendor/example.neon\n\nparameters:",
+            (new NeonEmitter())->render([
+                ...$configuration,
+                'extensions' => ['vendor/example.neon'],
+            ]),
+        );
     }
 
     #[Test]
