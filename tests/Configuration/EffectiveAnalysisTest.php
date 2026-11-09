@@ -35,7 +35,6 @@ final class EffectiveAnalysisTest extends TestCase
         'div.rightNonNumeric',
         'doWhile.condNotBoolean',
         'elseif.condNotBoolean',
-        'empty.notAllowed',
         'if.condNotBoolean',
         'logicalAnd.leftNotBoolean',
         'logicalAnd.rightNotBoolean',
@@ -89,6 +88,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('arrayFilter.strict', $identifiers);
         self::assertContains('constructor.call', $identifiers);
         self::assertContains('foreach.valueOverwrite', $identifiers);
+        self::assertContains('empty.notAllowed', $identifiers);
     }
 
     #[Test]
@@ -123,6 +123,7 @@ final class EffectiveAnalysisTest extends TestCase
 
         $one = 1;
         $two = 2;
+        $str = 'x';
         $equal = $one == $two;
         $different = $one != $two;
         $whole = (int) $one;
@@ -132,6 +133,7 @@ final class EffectiveAnalysisTest extends TestCase
         $list = [$one, $two];
         $found = in_array($one, $list);
         $filtered = array_filter($list);
+        $empty = empty($str);
 
         $scratch = new \STDCLASS();
 
@@ -188,8 +190,6 @@ final class EffectiveAnalysisTest extends TestCase
         while ($int) {
             break;
         }
-
-        $empty = empty($str);
 
         $arith = '5' + $int;
         $minus = -$str;
