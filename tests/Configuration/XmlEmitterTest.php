@@ -92,10 +92,27 @@ final class XmlEmitterTest extends TestCase
         );
     }
 
+    #[Test]
+    public function exclusion_patterns_are_projected_from_configuration(): void
+    {
+        $output = $this->render([
+            'efqs' => [
+                'logicalOperandsMustBeInParentheses' => true,
+            ],
+            'phpcs' => [
+                'files' => [],
+                'excludePatterns' => ['*/fixtures/*Skip.php'],
+            ],
+        ]);
+
+        self::assertStringContainsString('<exclude-pattern>*/fixtures/*Skip.php</exclude-pattern>', $output);
+        self::assertStringNotContainsString('Noncompliant', $output);
+    }
+
     /**
      * @param array{
      *     efqs?: array<string, bool>,
-     *     phpcs?: array{files: list<string>}
+     *     phpcs?: array{files: list<string>, excludePatterns?: list<string>}
      * } $overrides
      */
     private function render(array $overrides): string
@@ -104,10 +121,12 @@ final class XmlEmitterTest extends TestCase
 
         $configuration = [
             'efqs' => [],
+            ...$overrides,
             'phpcs' => [
                 'files' => [],
+                'excludePatterns' => ['*/tests/*/*Noncompliant.php'],
+                ...($overrides['phpcs'] ?? []),
             ],
-            ...$overrides,
         ];
 
         return (new XmlEmitter())->render($configuration, dirname(__DIR__, 4) . '/bin/phpcs.template.xml');

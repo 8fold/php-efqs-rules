@@ -29,7 +29,7 @@ use RuntimeException;
  *         presets: list<string>,
  *         allow: array<string, list<string>>
  *     },
- *     phpcs: array{files: list<string>}
+ *     phpcs: array{files: list<string>, excludePatterns: list<string>}
  * }
  */
 final class ConfigurationLoader

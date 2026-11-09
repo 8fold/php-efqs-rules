@@ -97,6 +97,7 @@ final class ConfigurationLoaderTest extends TestCase
             ],
             'phpcs' => [
                 'files' => [],
+                'excludePatterns' => [],
             ],
         ], true);
         file_put_contents($path, "<?php\nreturn {$configuration};\n");
