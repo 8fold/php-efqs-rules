@@ -49,12 +49,12 @@ A convention's intentionally noncompliant fixtures are excluded from that conven
 # phpstan.neon
 parameters:
     excludePaths:
-        - */tests/*/Noncompliant.php
+        - */tests/*/*Noncompliant.php
 ```
 
 ```xml
 <!-- phpcs.xml, inside the rule element -->
-<exclude-pattern>*/tests/*/Noncompliant.php</exclude-pattern>
+<exclude-pattern>*/tests/*/*Noncompliant.php</exclude-pattern>
 ```
 
 ## Abstract classes must declare rationale
