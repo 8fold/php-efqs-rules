@@ -29,7 +29,6 @@ final class EffectiveAnalysisTest extends TestCase
         'property.dynamicName',
         'staticMethod.dynamicName',
         'staticProperty.dynamicName',
-        'switch.type',
         'variable.dynamicName',
     ];
 
@@ -61,6 +60,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('staticMethod.dynamicCall', $identifiers);
         self::assertContains('if.condNotBoolean', $identifiers);
         self::assertContains('booleanAnd.leftNotBoolean', $identifiers);
+        self::assertContains('switch.type', $identifiers);
     }
 
     #[Test]
@@ -115,6 +115,11 @@ final class EffectiveAnalysisTest extends TestCase
         }
 
         if ($str) {
+        }
+
+        switch ($int) {
+            case 'one':
+                break;
         }
 
         while ($int) {
@@ -187,11 +192,6 @@ final class EffectiveAnalysisTest extends TestCase
 
         $int = 1;
         $str = 'x';
-
-        switch ($int) {
-            case 'one':
-                break;
-        }
 
         $name = 'int';
         $$name = 2;
