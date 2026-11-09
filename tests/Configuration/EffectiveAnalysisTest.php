@@ -61,6 +61,8 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('if.condNotBoolean', $identifiers);
         self::assertContains('booleanAnd.leftNotBoolean', $identifiers);
         self::assertContains('switch.type', $identifiers);
+        self::assertContains('property.missingOverride', $identifiers);
+        self::assertContains('offsetAccess.invalidOffset', $identifiers);
     }
 
     #[Test]
@@ -174,6 +176,19 @@ final class EffectiveAnalysisTest extends TestCase
 
         $probeStatic = new ProbeEnabledStatic();
         $probeStatic->go();
+
+        class ProbePropertyOverrideParent
+        {
+            public int $x = 0;
+        }
+
+        class ProbePropertyOverrideChild extends ProbePropertyOverrideParent
+        {
+            public int $x = 1;
+        }
+
+        $arrayKeyProbe = [];
+        $arrayKeyProbe[true] = 1;
         PHP;
     }
 
