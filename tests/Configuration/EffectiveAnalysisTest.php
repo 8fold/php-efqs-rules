@@ -30,7 +30,6 @@ final class EffectiveAnalysisTest extends TestCase
         'booleanNot.exprNotBoolean',
         'booleanOr.leftNotBoolean',
         'booleanOr.rightNotBoolean',
-        'constructor.missingParentCall',
         'div.leftNonNumeric',
         'div.rightNonNumeric',
         'elseif.condNotBoolean',
@@ -88,6 +87,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('foreach.valueOverwrite', $identifiers);
         self::assertContains('empty.notAllowed', $identifiers);
         self::assertContains('while.condNotBoolean', $identifiers);
+        self::assertContains('constructor.missingParentCall', $identifiers);
     }
 
     #[Test]
@@ -169,6 +169,13 @@ final class EffectiveAnalysisTest extends TestCase
 
         $override = new ProbeCaseOverride();
         $override->__construct();
+
+        class ProbeNoParentCall extends ArrayObject
+        {
+            public function __construct()
+            {
+            }
+        }
         PHP;
     }
 
@@ -202,13 +209,6 @@ final class EffectiveAnalysisTest extends TestCase
 
         $name = 'int';
         $$name = 2;
-
-        class ProbeParent extends ArrayObject
-        {
-            public function __construct()
-            {
-            }
-        }
 
         class ProbeStatic
         {
