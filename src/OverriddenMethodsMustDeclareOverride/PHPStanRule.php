@@ -9,6 +9,7 @@ use PhpParser\Node;
 use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\ClassReflection;
+use PHPStan\TrinaryLogic;
 use stdClass;
 
 /**
@@ -90,7 +91,10 @@ final class PHPStanRule extends PHPStanRuleMust
             }
 
             $ancestorMethod = $ancestor->getMethod($methodName, $scope);
-            if ($ancestorMethod->isPrivate() || $ancestorMethod->isAbstract()) {
+            if (
+                self::affirmative($ancestorMethod->isPrivate())
+                || self::affirmative($ancestorMethod->isAbstract())
+            ) {
                 continue;
             }
 
@@ -98,5 +102,18 @@ final class PHPStanRule extends PHPStanRuleMust
         }
 
         return false;
+    }
+
+    /**
+     * ExtendedMethodReflection::isPrivate() and ::isAbstract() return TrinaryLogic|bool;
+     * a TrinaryLogic object in a boolean context is always truthy, so normalize explicitly.
+     */
+    private static function affirmative(TrinaryLogic|bool $value): bool
+    {
+        if ($value instanceof TrinaryLogic) {
+            return $value->yes();
+        }
+
+        return $value;
     }
 }
