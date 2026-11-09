@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ClassesShouldBeFinal;
 
+use Attribute;
+use Eightfold\EfqsPHPCS\AttributeResolver;
 use LogicException;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
@@ -35,10 +37,14 @@ final class PHPCSSniff implements Sniff
 
     public function process(File $phpcsFile, int $stackPtr): int
     {
-        /** @var list<array{code: int|string, content: string}> $tokens */
+        /** @var list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens */
         $tokens = $phpcsFile->getTokens();
 
-        if (self::hasModifier($tokens, $stackPtr, T_FINAL) || self::hasModifier($tokens, $stackPtr, T_ABSTRACT)) {
+        if (
+            self::hasModifier($tokens, $stackPtr, T_FINAL)
+            || self::hasModifier($tokens, $stackPtr, T_ABSTRACT)
+            || AttributeResolver::hasAttribute($tokens, $stackPtr, Attribute::class)
+        ) {
             return $stackPtr;
         }
 

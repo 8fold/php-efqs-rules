@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\AbstractClassesMustDeclareRationale;
 
 use Eightfold\EfqsContracts\AbstractRationale;
+use Eightfold\EfqsRules\AttributeClass;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\Class_;
@@ -35,6 +36,7 @@ final class PHPStanRule extends PHPStanRuleMust
         if (
             $node->isAbstract() === false
             || $node->name === null
+            || AttributeClass::isDecorated($node, $scope)
             || self::hasRationale($node, $scope) === true
         ) {
             return [];

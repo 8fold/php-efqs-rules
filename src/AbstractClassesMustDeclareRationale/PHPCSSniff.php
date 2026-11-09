@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\AbstractClassesMustDeclareRationale;
 
+use Attribute;
 use Eightfold\EfqsContracts\AbstractRationale;
+use Eightfold\EfqsPHPCS\AttributeResolver;
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
@@ -35,7 +37,11 @@ final class PHPCSSniff implements Sniff
         /** @var list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens */
         $tokens = $phpcsFile->getTokens();
 
-        if (self::isAbstract($tokens, $stackPtr) === false || self::hasRationale($tokens, $stackPtr)) {
+        if (
+            self::isAbstract($tokens, $stackPtr) === false
+            || AttributeResolver::hasAttribute($tokens, $stackPtr, AbstractRationale::class)
+            || AttributeResolver::hasAttribute($tokens, $stackPtr, Attribute::class)
+        ) {
             return $stackPtr;
         }
 
@@ -62,35 +68,6 @@ final class PHPCSSniff implements Sniff
     private static function isAbstract(array $tokens, int $class): bool
     {
         return self::abstractPosition($tokens, $class) !== null;
-    }
-
-    /**
-     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
-     */
-    private static function hasRationale(array $tokens, int $class): bool
-    {
-        $abstract = self::abstractPosition($tokens, $class);
-        if ($abstract === null) {
-            return false;
-        }
-
-        $imports = self::imports($tokens);
-        $position = self::previousMeaningful($tokens, $abstract - 1);
-        while ($position !== null && $tokens[$position]['code'] === T_ATTRIBUTE_END) {
-            $attributeStart = self::attributeStart($tokens, $position);
-            if ($attributeStart === null) {
-                return false;
-            }
-
-            $name = self::attributeName($tokens, $attributeStart, $position);
-            if (self::resolvesToRationale($name, $imports)) {
-                return true;
-            }
-
-            $position = self::previousMeaningful($tokens, $attributeStart - 1);
-        }
-
-        return false;
     }
 
     /**
@@ -121,116 +98,6 @@ final class PHPCSSniff implements Sniff
         }
 
         return null;
-    }
-
-    /**
-     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
-     */
-    private static function attributeStart(array $tokens, int $end): ?int
-    {
-        for ($position = $end - 1; $position >= 0; --$position) {
-            if ($tokens[$position]['code'] === T_ATTRIBUTE) {
-                return $position;
-            }
-        }
-
-        return null;
-    }
-
-    /**
-     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
-     */
-    private static function attributeName(array $tokens, int $start, int $end): string
-    {
-        $name = '';
-        for ($position = $start + 1; $position < $end; ++$position) {
-            $code = $tokens[$position]['code'];
-            if ($code === T_OPEN_PARENTHESIS || $code === T_ATTRIBUTE_END) {
-                break;
-            }
-
-            if (in_array($code, Tokens::$emptyTokens, true)) {
-                continue;
-            }
-
-            $name .= $tokens[$position]['content'];
-        }
-
-        return $name;
-    }
-
-    /**
-     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
-     * @return array<string, string>
-     */
-    private static function imports(array $tokens): array
-    {
-        $imports = [];
-        $count = count($tokens);
-        for ($position = 0; $position < $count; ++$position) {
-            if (
-                $tokens[$position]['code'] !== T_USE
-                || array_intersect([T_CLASS, T_TRAIT, T_ANON_CLASS, T_ENUM], $tokens[$position]['conditions']) !== []
-            ) {
-                continue;
-            }
-
-            $name = '';
-            $alias = null;
-            for (++$position; $position < $count; ++$position) {
-                $code = $tokens[$position]['code'];
-                if ($code === T_SEMICOLON) {
-                    break;
-                }
-                if ($code === T_AS) {
-                    $alias = '';
-                    continue;
-                }
-                if (in_array($code, Tokens::$emptyTokens, true)) {
-                    continue;
-                }
-                if ($alias !== null) {
-                    $alias .= $tokens[$position]['content'];
-                    continue;
-                }
-                $name .= $tokens[$position]['content'];
-            }
-
-            $name = trim($name);
-            $alias = ($alias === null) ? basename(str_replace('\\', '/', $name)) : trim($alias);
-            if ($name !== '' && $alias !== '') {
-                $imports[$alias] = ltrim($name, '\\');
-            }
-        }
-
-        return $imports;
-    }
-
-    /**
-     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
-     */
-    private static function previousMeaningful(array $tokens, int $position): ?int
-    {
-        for (; $position >= 0; --$position) {
-            if (in_array($tokens[$position]['code'], Tokens::$emptyTokens, true)) {
-                continue;
-            }
-
-            return $position;
-        }
-
-        return null;
-    }
-
-    /** @param array<string, string> $imports */
-    private static function resolvesToRationale(string $name, array $imports): bool
-    {
-        $name = ltrim($name, '\\');
-        if ($name === AbstractRationale::class) {
-            return true;
-        }
-
-        return isset($imports[$name]) && ($imports[$name] === AbstractRationale::class);
     }
 
     /**
