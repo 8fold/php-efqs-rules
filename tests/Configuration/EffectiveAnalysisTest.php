@@ -25,23 +25,11 @@ final class EffectiveAnalysisTest extends TestCase
 {
     /** @var list<string> every identifier emitted by phpstan-strict-rules */
     private const array DISABLED_IDENTIFIERS = [
-        'booleanAnd.leftNotBoolean',
-        'booleanAnd.rightNotBoolean',
-        'booleanNot.exprNotBoolean',
-        'booleanOr.leftNotBoolean',
-        'booleanOr.rightNotBoolean',
-        'elseif.condNotBoolean',
-        'if.condNotBoolean',
-        'logicalAnd.leftNotBoolean',
-        'logicalAnd.rightNotBoolean',
-        'logicalOr.leftNotBoolean',
-        'logicalOr.rightNotBoolean',
         'method.dynamicName',
         'property.dynamicName',
         'staticMethod.dynamicName',
         'staticProperty.dynamicName',
         'switch.type',
-        'ternary.condNotBoolean',
         'variable.dynamicName',
     ];
 
@@ -71,6 +59,8 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('constructor.missingParentCall', $identifiers);
         self::assertContains('plus.leftNonNumeric', $identifiers);
         self::assertContains('staticMethod.dynamicCall', $identifiers);
+        self::assertContains('if.condNotBoolean', $identifiers);
+        self::assertContains('booleanAnd.leftNotBoolean', $identifiers);
     }
 
     #[Test]
@@ -105,6 +95,7 @@ final class EffectiveAnalysisTest extends TestCase
 
         $one = 1;
         $two = 2;
+        $int = 1;
         $str = 'x';
         $equal = $one == $two;
         $different = $one != $two;
@@ -119,6 +110,12 @@ final class EffectiveAnalysisTest extends TestCase
 
         $flag = true;
         $sum = $flag + 1;
+
+        if ($int && $str) {
+        }
+
+        if ($str) {
+        }
 
         while ($int) {
             break;
@@ -190,9 +187,6 @@ final class EffectiveAnalysisTest extends TestCase
 
         $int = 1;
         $str = 'x';
-
-        if ($int && $str) {
-        }
 
         switch ($int) {
             case 'one':

@@ -17,7 +17,7 @@ function compliantTernarySwitchMatch(
             $switch = false;
     }
 
-    $subject = ($status) ? $status : 'unknown';
+    $subject = ($status !== null) ? $status : 'unknown';
     $match = match ($subject) {
         'ready' => true,
         default => false,
