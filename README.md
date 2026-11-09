@@ -157,5 +157,6 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |
+| Overridden Methods Must Declare Override | unavailable | unavailable | unavailable |
 
 ---
