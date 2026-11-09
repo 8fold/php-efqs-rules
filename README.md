@@ -6,7 +6,7 @@ Static analysis and linting rules for PHPStan and PHP Code_Sniffer.
 
 ## Purpose
 
-This package provides static analysis rules for PHPStan and sniffs for PHP Code_Sniffer to enforce 8fold structural standards across PHP codebases. Examples include `ClassesMustBeFinal` and `ClassesShouldBeFinal`. PHP Code_Sniffer integration is included when a convention can be checked via linting.
+This package provides static analysis rules for PHPStan and sniffs for PHP Code_Sniffer to enforce 8fold structural standards across PHP codebases. Examples include `ClassesMustBeFinal` and `ClassesShouldBeFinal`. PHP Code_Sniffer integration is included when a convention can be checked via linting. Canonical terms live in the [glossary](docs/glossary.md).
 
 ## Requirements
 
