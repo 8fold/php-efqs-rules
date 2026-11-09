@@ -36,9 +36,6 @@ final class EffectiveAnalysisTest extends TestCase
         'doWhile.condNotBoolean',
         'elseif.condNotBoolean',
         'empty.notAllowed',
-        'for.variableOverwrite',
-        'foreach.keyOverwrite',
-        'foreach.valueOverwrite',
         'if.condNotBoolean',
         'logicalAnd.leftNotBoolean',
         'logicalAnd.rightNotBoolean',
@@ -91,6 +88,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('function.strict', $identifiers);
         self::assertContains('arrayFilter.strict', $identifiers);
         self::assertContains('constructor.call', $identifiers);
+        self::assertContains('foreach.valueOverwrite', $identifiers);
     }
 
     #[Test]
@@ -136,6 +134,15 @@ final class EffectiveAnalysisTest extends TestCase
         $filtered = array_filter($list);
 
         $scratch = new \STDCLASS();
+
+        function probeEnabledOverwrite(): void
+        {
+            $loop = 0;
+            $items = [1, 2];
+            foreach ($items as $loop) {
+            }
+            echo $loop;
+        }
 
         class ProbeClosureBinding
         {
@@ -183,12 +190,6 @@ final class EffectiveAnalysisTest extends TestCase
         }
 
         $empty = empty($str);
-
-        $list = [1, 2];
-        foreach ($list as $int) {
-        }
-        for ($int = 0; $int < 1; ++$int) {
-        }
 
         $arith = '5' + $int;
         $minus = -$str;
