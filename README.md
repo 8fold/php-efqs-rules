@@ -57,6 +57,45 @@ parameters:
 <exclude-pattern>*/tests/*/*Noncompliant.php</exclude-pattern>
 ```
 
+### Adopted third-party analyzer behavior
+
+The generated configuration (phpstan.neon, phpcs.xml) ships with these phpstan-strict-rules toggles and pinned PHPStan core parameters:
+
+<!-- @conventions:phpstan-strict -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
+| Toggle | State |
+| :--- | :--- |
+| `disallowedLooseComparison` | adopted |
+| `booleansInConditions` | adopted |
+| `booleansInLoopConditions` | adopted |
+| `uselessCast` | adopted |
+| `requireParentConstructorCall` | adopted |
+| `disallowedBacktick` | adopted |
+| `disallowedEmpty` | adopted |
+| `disallowedImplicitArrayCreation` | adopted |
+| `disallowedShortTernary` | adopted |
+| `overwriteVariablesWithLoop` | adopted |
+| `closureUsesThis` | adopted |
+| `matchingInheritedMethodNames` | adopted |
+| `numericOperandsInArithmeticOperators` | adopted |
+| `strictFunctionCalls` | adopted |
+| `dynamicCallOnStaticMethod` | adopted |
+| `switchConditionsMatchingType` | adopted |
+| `noVariableVariables` | pending |
+| `strictArrayFilter` | adopted |
+| `illegalConstructorMethodCall` | adopted |
+
+<!-- @conventions:phpstan-core -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
+| Parameter | State |
+| :--- | :--- |
+| `checkClassCaseSensitivity` | adopted |
+| `checkInternalClassCaseSensitivity` | adopted |
+| `checkMissingOverridePropertyAttribute` | adopted |
+| `reportNonIntStringArrayKey` | adopted |
+
 ## Abstract classes must declare rationale
 
 `AbstractClassesMustDeclareRationale` reports abstract classes that do not carry the `Eightfold\EfqsContracts\AbstractRationale` attribute. The attribute accepts one string rationale:
