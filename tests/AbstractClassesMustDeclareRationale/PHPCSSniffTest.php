@@ -34,6 +34,11 @@ final class PHPCSSniffTest extends TestCase
         parent::assertSame([], $file->getWarnings());
         parent::assertSame([], $readonly->getErrors());
         parent::assertSame([], $readonly->getWarnings());
+
+        $attribute = self::process(__DIR__ . '/AttributeCompliant.php');
+
+        parent::assertSame([], $attribute->getErrors());
+        parent::assertSame([], $attribute->getWarnings());
     }
 
     #[Test]
@@ -88,8 +93,25 @@ final class PHPCSSniffTest extends TestCase
                     . ' #[Rationale("reason")] abstract class User {}',
                 [],
             ],
+            'grouped attribute' => [
+                'use Eightfold\\EfqsContracts\\{AbstractRationale as Rationale};'
+                    . ' #[Rationale("reason")] abstract class User {}',
+                [],
+            ],
             'fully qualified attribute' => [
                 '#[\\Eightfold\\EfqsContracts\\AbstractRationale("reason")] abstract class User {}',
+                [],
+            ],
+            'imported Attribute marker' => [
+                'use Attribute; #[Attribute] abstract class User {}',
+                [],
+            ],
+            'aliased Attribute marker' => [
+                'use Attribute as Marker; #[Marker] abstract class User {}',
+                [],
+            ],
+            'fully qualified Attribute marker' => [
+                '#[\\Attribute] abstract class User {}',
                 [],
             ],
         ];

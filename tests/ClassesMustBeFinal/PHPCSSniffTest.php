@@ -12,6 +12,7 @@ use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Files\LocalFile;
 use PHP_CodeSniffer\Ruleset;
 use PHP_CodeSniffer\Util\Tokens;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -31,10 +32,38 @@ final class PHPCSSniffTest extends TestCase
         parent::assertSame([], $file->getErrors());
         parent::assertSame([], $file->getWarnings());
 
+        $file = self::process(__DIR__ . '/AttributeCompliant.php');
+
+        parent::assertSame([], $file->getErrors());
+        parent::assertSame([], $file->getWarnings());
+
         $file = self::process(__DIR__ . '/AbstractCompliant.php');
 
         parent::assertSame([], $file->getErrors());
         parent::assertSame([], $file->getWarnings());
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    #[DataProvider('attributeNameCases')]
+    public function imported_aliased_and_fully_qualified_attribute_classes_are_compliant(string $source): void
+    {
+        [$ruleset, $config] = self::configuration();
+        $file = new DummyFile('<?php ' . $source, $ruleset, $config);
+        $file->process();
+
+        parent::assertSame([], $file->getErrors());
+        parent::assertSame([], $file->getWarnings());
+    }
+
+    /** @return array<string, array{string}> */
+    public static function attributeNameCases(): array
+    {
+        return [
+            'imported attribute' => ['use Attribute; #[Attribute] class User {}'],
+            'aliased attribute' => ['use Attribute as Marker; #[Marker] class User {}'],
+            'fully qualified attribute' => ['#[\\Attribute] class User {}'],
+        ];
     }
 
     #[Test]

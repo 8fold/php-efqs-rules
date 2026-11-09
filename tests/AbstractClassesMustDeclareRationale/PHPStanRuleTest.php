@@ -28,7 +28,32 @@ final class PHPStanRuleTest extends RuleTestCase
     public function compliant_abstract_classes_have_no_diagnostics(): void
     {
         parent::analyse([__DIR__ . '/Compliant.php'], []);
+        parent::analyse([__DIR__ . '/AttributeCompliant.php'], []);
         parent::analyse([__DIR__ . '/ReadonlyCompliant.php'], []);
+    }
+
+    #[Test]
+    #[Group('phpstan')]
+    public function imported_aliased_and_fully_qualified_attribute_classes_are_compliant(): void
+    {
+        foreach (
+            [
+            'use Attribute; #[Attribute] abstract class User {}',
+            'use Attribute as Marker; #[Marker] abstract class User {}',
+            '#[\\Attribute] abstract class User {}',
+            ] as $source
+        ) {
+            $path = tempnam(sys_get_temp_dir(), 'efqs-attribute-');
+            if ($path === false || file_put_contents($path, "<?php\n{$source}\n") === false) {
+                throw new LogicException('Could not create an attribute fixture.');
+            }
+
+            try {
+                parent::analyse([$path], []);
+            } finally {
+                unlink($path);
+            }
+        }
     }
 
     #[Test]
