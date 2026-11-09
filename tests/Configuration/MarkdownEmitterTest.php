@@ -202,9 +202,10 @@ final class MarkdownEmitterTest extends TestCase
                     'phpstan' => [
                         'core' => ['checkClassCaseSensitivity' => true],
                         'strict' => [
+                            // Deliberately unordered: the table sorts by toggle name.
+                            'noVariableVariables' => false,
                             'allRules' => false,
                             'disallowedEmpty' => true,
-                            'noVariableVariables' => false,
                         ],
                     ],
                 ],
@@ -217,6 +218,10 @@ final class MarkdownEmitterTest extends TestCase
             self::assertStringContainsString('| `disallowedEmpty` | adopted |', $output);
             self::assertStringContainsString('| `noVariableVariables` | pending |', $output);
             self::assertStringNotContainsString('allRules', $output);
+            self::assertLessThan(
+                strpos($output, '| `noVariableVariables` | pending |'),
+                strpos($output, '| `disallowedEmpty` | adopted |'),
+            );
             self::assertStringContainsString('| Parameter | State |', $output);
             self::assertStringContainsString('| `checkClassCaseSensitivity` | adopted |', $output);
 
@@ -227,9 +232,10 @@ final class MarkdownEmitterTest extends TestCase
                     'phpstan' => [
                         'core' => ['checkClassCaseSensitivity' => true],
                         'strict' => [
+                            // Deliberately unordered: the table sorts by toggle name.
+                            'noVariableVariables' => false,
                             'allRules' => false,
                             'disallowedEmpty' => true,
-                            'noVariableVariables' => false,
                         ],
                     ],
                 ],

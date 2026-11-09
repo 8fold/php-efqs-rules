@@ -66,25 +66,25 @@ The generated configuration (phpstan.neon, phpcs.xml) ships with these phpstan-s
 
 | Toggle | State |
 | :--- | :--- |
-| `disallowedLooseComparison` | adopted |
 | `booleansInConditions` | adopted |
 | `booleansInLoopConditions` | adopted |
-| `uselessCast` | adopted |
-| `requireParentConstructorCall` | adopted |
+| `closureUsesThis` | adopted |
 | `disallowedBacktick` | adopted |
 | `disallowedEmpty` | adopted |
 | `disallowedImplicitArrayCreation` | adopted |
+| `disallowedLooseComparison` | adopted |
 | `disallowedShortTernary` | adopted |
-| `overwriteVariablesWithLoop` | adopted |
-| `closureUsesThis` | adopted |
-| `matchingInheritedMethodNames` | adopted |
-| `numericOperandsInArithmeticOperators` | adopted |
-| `strictFunctionCalls` | adopted |
 | `dynamicCallOnStaticMethod` | adopted |
-| `switchConditionsMatchingType` | adopted |
-| `noVariableVariables` | pending |
-| `strictArrayFilter` | adopted |
 | `illegalConstructorMethodCall` | adopted |
+| `matchingInheritedMethodNames` | adopted |
+| `noVariableVariables` | pending |
+| `numericOperandsInArithmeticOperators` | adopted |
+| `overwriteVariablesWithLoop` | adopted |
+| `requireParentConstructorCall` | adopted |
+| `strictArrayFilter` | adopted |
+| `strictFunctionCalls` | adopted |
+| `switchConditionsMatchingType` | adopted |
+| `uselessCast` | adopted |
 
 <!-- @conventions:phpstan-core -->
 <!-- This table is generated from analysis.php; do not edit. -->
@@ -95,6 +95,8 @@ The generated configuration (phpstan.neon, phpcs.xml) ships with these phpstan-s
 | `checkInternalClassCaseSensitivity` | adopted |
 | `checkMissingOverridePropertyAttribute` | adopted |
 | `reportNonIntStringArrayKey` | adopted |
+
+We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaze/phpstan-disallowed-calls) (the loose, insecure, non-timing-safe, dangerous, and execution call presets); the allow-list lives in `analysis.php`.
 
 ## Abstract classes must declare rationale
 
@@ -168,14 +170,14 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
+| [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
+| [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) | available | true | true |
+| [Files Must Not Group Imported Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Logical Operands Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/LogicalOperandsMustBeInParentheses/instructions.md) | available | true | true |
 | [Ternary Conditions Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryConditionsMustBeInParentheses/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Conditionals](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Switch Or Match](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInSwitchOrMatch/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeNested/instructions.md) | available | true | true |
-| [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) | available | true | true |
-| [Files Must Not Group Imported Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
-| [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
 
 ## Available conventions
 

@@ -119,6 +119,7 @@ final class MarkdownEmitter
     private function adoptionRows(array $parameters): array
     {
         $rows = [];
+        ksort($parameters);
         foreach ($parameters as $name => $adopted) {
             if ($name === 'allRules') {
                 continue;
@@ -141,6 +142,10 @@ final class MarkdownEmitter
             'available' => [],
             'consideration' => [],
         ];
+
+        // Tables group by state; within a table, rows sort by convention ID —
+        // deterministic, and immune to declaration-order churn in analysis.php.
+        ksort($efqs);
 
         foreach ($efqs as $conventionId => $active) {
             $ruleExists = class_exists(ConventionArtifacts::phpstanRuleClass($conventionId));
