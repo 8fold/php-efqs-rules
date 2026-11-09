@@ -24,7 +24,6 @@ final class MarkdownEmitterTest extends TestCase
         'abstractClassesMustDeclareRationale' => false,
         'magicMethodsMustNotBeCalledDirectly' => false,
     ];
-
     #[Test]
     public function conventions_partition_into_the_three_tables(): void
     {
@@ -42,8 +41,10 @@ final class MarkdownEmitterTest extends TestCase
         self::assertLessThan($available, $logical);
         self::assertGreaterThan($available, $abstract);
         self::assertLessThan($consideration, $abstract);
-        self::assertGreaterThan($consideration, $files);
-        self::assertLessThan($magic, $files);
+        // The Files* pair published: both now sit in Eightfold conventions.
+        self::assertGreaterThan($eightfold, $files);
+        self::assertLessThan($available, $files);
+        self::assertGreaterThan($consideration, $magic);
     }
 
     #[Test]
@@ -64,7 +65,9 @@ final class MarkdownEmitterTest extends TestCase
             $output,
         );
         self::assertStringContainsString(
-            '| Files Must Import Class Names | internal | true | true |',
+            '| [Files Must Import Class Names]'
+                . '(conventions/FilesMustImportClassNames/instructions.md)'
+                . ' | available | true | true |',
             $output,
         );
         self::assertStringContainsString(
@@ -82,8 +85,48 @@ final class MarkdownEmitterTest extends TestCase
             '](conventions/LogicalOperandsMustBeInParentheses/instructions.md)',
             $output,
         );
-        self::assertStringNotContainsString('[Files Must Import Class Names](', $output);
+        self::assertStringContainsString(
+            '](conventions/FilesMustImportClassNames/instructions.md)',
+            $output,
+        );
         self::assertStringNotContainsString('[Magic Methods Must Not Be Called Directly](', $output);
+    }
+
+    #[Test]
+    public function internal_conventions_render_unlinked_with_internal_agent(): void
+    {
+        // No live convention is currently internal (proving-ground file but no
+        // published manifest), so synthesize one in a temporary repository
+        // root: a proving-ground instruction, no packages manifest.
+        $root = tempnam(sys_get_temp_dir(), 'efqs-internal-root-');
+        if ($root === false || unlink($root) === false) {
+            self::fail('Unable to create the temporary repository root.');
+        }
+        $provingGround = $root . '/.github/instructions';
+        if (mkdir($provingGround, 0777, true) === false) {
+            self::fail('Unable to create the temporary repository root.');
+        }
+        file_put_contents($provingGround . '/SyntheticInternal.instructions.md', "---\napplyTo: \"**/*.php\"\n---\n");
+
+        try {
+            $output = (new MarkdownEmitter())->render(
+                ['efqs' => ['syntheticInternal' => true]],
+                $this->writeReadme(),
+                'conventions',
+                $root,
+            );
+
+            self::assertStringContainsString(
+                '| Synthetic Internal | internal | unavailable | unavailable |',
+                $output,
+            );
+            self::assertStringNotContainsString('[Synthetic Internal](', $output);
+        } finally {
+            unlink($provingGround . '/SyntheticInternal.instructions.md');
+            rmdir($provingGround);
+            rmdir($root . '/.github');
+            rmdir($root);
+        }
     }
 
     #[Test]

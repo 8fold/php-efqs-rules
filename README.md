@@ -134,6 +134,8 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 | [Ternary Operators Must Not Be In Conditionals](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Switch Or Match](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInSwitchOrMatch/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeNested/instructions.md) | available | true | true |
+| [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) | available | true | true |
+| [Files Must Not Group Imported Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
 
 ## Available conventions
@@ -154,8 +156,6 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| Files Must Import Class Names | internal | true | true |
-| Files Must Not Group Imported Class Names | internal | true | true |
 | Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |
 
 ---
