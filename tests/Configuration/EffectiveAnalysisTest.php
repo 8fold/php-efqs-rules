@@ -30,8 +30,6 @@ final class EffectiveAnalysisTest extends TestCase
         'booleanNot.exprNotBoolean',
         'booleanOr.leftNotBoolean',
         'booleanOr.rightNotBoolean',
-        'div.leftNonNumeric',
-        'div.rightNonNumeric',
         'elseif.condNotBoolean',
         'if.condNotBoolean',
         'logicalAnd.leftNotBoolean',
@@ -39,28 +37,12 @@ final class EffectiveAnalysisTest extends TestCase
         'logicalOr.leftNotBoolean',
         'logicalOr.rightNotBoolean',
         'method.dynamicName',
-        'minus.leftNonNumeric',
-        'minus.rightNonNumeric',
-        'mod.leftNonNumeric',
-        'mod.rightNonNumeric',
-        'mul.leftNonNumeric',
-        'mul.rightNonNumeric',
-        'plus.leftNonNumeric',
-        'plus.rightNonNumeric',
-        'postDec.nonNumeric',
-        'postInc.nonNumeric',
-        'pow.leftNonNumeric',
-        'pow.rightNonNumeric',
-        'preDec.nonNumeric',
-        'preInc.nonNumeric',
         'property.dynamicName',
         'staticMethod.dynamicCall',
         'staticMethod.dynamicName',
         'staticProperty.dynamicName',
         'switch.type',
         'ternary.condNotBoolean',
-        'unaryMinus.nonNumeric',
-        'unaryPlus.nonNumeric',
         'variable.dynamicName',
     ];
 
@@ -88,6 +70,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('empty.notAllowed', $identifiers);
         self::assertContains('while.condNotBoolean', $identifiers);
         self::assertContains('constructor.missingParentCall', $identifiers);
+        self::assertContains('plus.leftNonNumeric', $identifiers);
     }
 
     #[Test]
@@ -133,6 +116,9 @@ final class EffectiveAnalysisTest extends TestCase
         $found = in_array($one, $list);
         $filtered = array_filter($list);
         $empty = empty($str);
+
+        $flag = true;
+        $sum = $flag + 1;
 
         while ($int) {
             break;
@@ -197,10 +183,6 @@ final class EffectiveAnalysisTest extends TestCase
 
         if ($int && $str) {
         }
-
-        $arith = '5' + $int;
-        $minus = -$str;
-        $inc = $str++;
 
         switch ($int) {
             case 'one':
