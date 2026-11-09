@@ -8,62 +8,43 @@ use Eightfold\EfqsContracts\AbstractRationale;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\Class_;
-use PhpParser\NodeTraverser;
-use PhpParser\NodeVisitor\NameResolver;
-use PhpParser\NodeFinder;
-use PhpParser\ParserFactory;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\FileNode;
-use RuntimeException;
 use stdClass;
 
 /**
- * @extends PHPStanRuleMust<FileNode>
+ * @extends PHPStanRuleMust<Class_>
  */
 final class PHPStanRule extends PHPStanRuleMust
 {
-    /** @return class-string<FileNode> */
+    /** @return class-string<Class_> */
     protected static function nodeType(): string
     {
-        return FileNode::class;
+        return Class_::class;
     }
 
     /**
-     * NameResolver gives imported, aliased, and fully-qualified attributes the
-     * same comparison target before the detector checks the class declarations.
+     * Scope::resolveName gives imported, aliased, and fully-qualified attribute
+     * names a single comparison target — no re-parse of the file PHPStan has
+     * already analyzed.
      *
-     * @param FileNode $node
+     * @param Class_ $node
      * @return list<stdClass>
      */
     protected static function detect(Node $node, Scope $scope): array
     {
-        $source = file_get_contents($scope->getFile());
-        if ($source === false) {
-            throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
+        if (
+            $node->isAbstract() === false
+            || $node->name === null
+            || self::hasRationale($node, $scope) === true
+        ) {
+            return [];
         }
 
-        $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse($source) ?? [];
-        $traverser = new NodeTraverser();
-        $traverser->addVisitor(new NameResolver());
-        $resolvedNodes = $traverser->traverse($nodes);
+        $diagnostic = new stdClass();
+        $diagnostic->line = $node->getStartLine();
+        $diagnostic->className = $node->name->toString();
 
-        $diagnostics = [];
-        foreach ((new NodeFinder())->findInstanceOf($resolvedNodes, Class_::class) as $class) {
-            if (
-                $class->isAbstract() === false
-                || $class->name === null
-                || self::hasRationale($class) === true
-            ) {
-                continue;
-            }
-
-            $diagnostic = new stdClass();
-            $diagnostic->line = $class->getStartLine();
-            $diagnostic->className = $class->name->toString();
-            $diagnostics[] = $diagnostic;
-        }
-
-        return $diagnostics;
+        return [$diagnostic];
     }
 
     protected static function main(stdClass $diagnostic): string
@@ -76,12 +57,11 @@ final class PHPStanRule extends PHPStanRuleMust
         return Message::help($diagnostic);
     }
 
-    private static function hasRationale(Class_ $class): bool
+    private static function hasRationale(Class_ $class, Scope $scope): bool
     {
         foreach ($class->attrGroups as $group) {
             foreach ($group->attrs as $attribute) {
-                $name = $attribute->name;
-                if (ltrim($name->toString(), '\\') === AbstractRationale::class) {
+                if ($scope->resolveName($attribute->name) === AbstractRationale::class) {
                     return true;
                 }
             }

@@ -28,9 +28,12 @@ final class PHPCSSniffTest extends TestCase
     public function compliant_abstract_classes_have_no_diagnostics(): void
     {
         $file = self::process(__DIR__ . '/Compliant.php');
+        $readonly = self::process(__DIR__ . '/ReadonlyCompliant.php');
 
         parent::assertSame([], $file->getErrors());
         parent::assertSame([], $file->getWarnings());
+        parent::assertSame([], $readonly->getErrors());
+        parent::assertSame([], $readonly->getWarnings());
     }
 
     #[Test]
@@ -40,6 +43,16 @@ final class PHPCSSniffTest extends TestCase
         $file = self::process(__DIR__ . '/Noncompliant.php');
 
         parent::assertSame(self::expected(Diagnostics::noncompliant()), self::errors($file));
+        parent::assertSame([], $file->getWarnings());
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    public function readonly_abstract_classes_without_rationale_are_reported(): void
+    {
+        $file = self::process(__DIR__ . '/ReadonlyNoncompliant.php');
+
+        parent::assertSame(self::expected(Diagnostics::readonlyNoncompliant()), self::errors($file));
         parent::assertSame([], $file->getWarnings());
     }
 

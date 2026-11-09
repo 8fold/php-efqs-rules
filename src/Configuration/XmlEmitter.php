@@ -21,7 +21,7 @@ use RuntimeException;
  */
 final class XmlEmitter
 {
-    private const string NONCOMPLIANT_EXCLUSION = '*/tests/*/Noncompliant.php';
+    private const string NONCOMPLIANT_EXCLUSION = '*/tests/*/*Noncompliant.php';
 
     /**
      * @param PhpcsConfig $configuration

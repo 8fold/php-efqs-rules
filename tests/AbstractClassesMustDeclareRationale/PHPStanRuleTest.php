@@ -28,6 +28,7 @@ final class PHPStanRuleTest extends RuleTestCase
     public function compliant_abstract_classes_have_no_diagnostics(): void
     {
         parent::analyse([__DIR__ . '/Compliant.php'], []);
+        parent::analyse([__DIR__ . '/ReadonlyCompliant.php'], []);
     }
 
     #[Test]
@@ -51,6 +52,29 @@ final class PHPStanRuleTest extends RuleTestCase
         }
 
         parent::analyse([__DIR__ . '/Noncompliant.php'], $expected);
+    }
+
+    #[Test]
+    #[Group('phpstan')]
+    public function readonly_abstract_classes_without_rationale_are_reported(): void
+    {
+        $expected = [];
+        foreach (Diagnostics::readonlyNoncompliant() as $diagnostic) {
+            if (
+                property_exists($diagnostic, 'line') === false
+                || is_int($diagnostic->line) === false
+            ) {
+                throw new LogicException('Diagnostics entries must carry an integer line.');
+            }
+
+            $expected[] = [
+                Message::main($diagnostic),
+                $diagnostic->line,
+                Message::help($diagnostic),
+            ];
+        }
+
+        parent::analyse([__DIR__ . '/ReadonlyNoncompliant.php'], $expected);
     }
 
     #[Test]

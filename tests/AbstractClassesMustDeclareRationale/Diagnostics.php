@@ -20,6 +20,14 @@ final class Diagnostics
         ];
     }
 
+    /** @return list<stdClass> */
+    public static function readonlyNoncompliant(): array
+    {
+        return [
+            self::diagnostic(9, 19, 'ReadonlyUser'),
+        ];
+    }
+
     private static function diagnostic(int $line, int $column, string $className): stdClass
     {
         $diagnostic = new stdClass();

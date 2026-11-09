@@ -61,20 +61,7 @@ final class PHPCSSniff implements Sniff
      */
     private static function isAbstract(array $tokens, int $class): bool
     {
-        for ($position = $class - 1; $position >= 0; --$position) {
-            $code = $tokens[$position]['code'];
-            if (in_array($code, Tokens::$emptyTokens, true)) {
-                continue;
-            }
-
-            if ($code === T_ABSTRACT) {
-                return true;
-            }
-
-            return false;
-        }
-
-        return false;
+        return self::abstractPosition($tokens, $class) !== null;
     }
 
     /**
@@ -107,6 +94,11 @@ final class PHPCSSniff implements Sniff
     }
 
     /**
+     * The `abstract` modifier may be separated from `class` by other modifiers
+     * (`abstract readonly class`), so walk back past them rather than bailing
+     * at the first non-abstract token. Attributes sit before `abstract` and are
+     * not part of this walk.
+     *
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
     private static function abstractPosition(array $tokens, int $class): ?int
@@ -119,6 +111,10 @@ final class PHPCSSniff implements Sniff
 
             if ($code === T_ABSTRACT) {
                 return $position;
+            }
+
+            if ($code === T_READONLY) {
+                continue;
             }
 
             return null;

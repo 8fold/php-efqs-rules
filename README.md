@@ -12,6 +12,7 @@ This package provides static analysis rules for PHPStan and sniffs for PHP Code_
 
 * PHP 8.5 or higher
 * PSR-4 compliant autoloading
+* [`8fold/php-efqs-contracts`](https://packagist.org/packages/8fold/php-efqs-contracts) — required (`composer.json`), not optional: conventions whose compliance marker is a PHP attribute (for example `AbstractClassesMustDeclareRationale`) need the attribute class to exist in the analyzed project, and the analyzer base classes are themselves decorated with it.
 
 ## Installation
 
