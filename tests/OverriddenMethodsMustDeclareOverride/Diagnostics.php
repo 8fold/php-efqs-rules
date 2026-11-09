@@ -15,9 +15,9 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(37, 'save', 'Child'),
-            self::diagnostic(42, 'protectedSave', 'Child'),
-            self::diagnostic(60, 'save', 'AnonymousClass'),
+            self::diagnostic(12, 'save', 'Child'),
+            self::diagnostic(14, 'save', 'AnonymousClass'),
+            self::diagnostic(17, 'protectedSave', 'Child'),
         ];
     }
 

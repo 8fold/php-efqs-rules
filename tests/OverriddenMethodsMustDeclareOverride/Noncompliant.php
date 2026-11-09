@@ -2,34 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride;
+namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride\Noncompliant;
 
 use Override;
-
-interface Contract
-{
-    public function contract(): void;
-}
-
-abstract class AbstractParent
-{
-    abstract public function abstractMethod(): void;
-}
-
-class ConcreteParent
-{
-    public function save(): void
-    {
-    }
-
-    protected function protectedSave(): void
-    {
-    }
-
-    public function __construct()
-    {
-    }
-}
 
 class Child extends ConcreteParent implements Contract
 {
@@ -53,11 +28,3 @@ class Child extends ConcreteParent implements Contract
     {
     }
 }
-
-// Anonymous classes are still classes and their concrete overrides are checked.
-$anonymous = new class extends ConcreteParent
-{
-    public function save(): void
-    {
-    }
-};
