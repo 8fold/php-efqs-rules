@@ -8,13 +8,19 @@ use RuntimeException;
 
 /**
  * Projects the efqs registry crossed with artifact availability into the
- * package READMEs' conventions tables. The READMEs stay hand-written —
+ * package READMEs' conventions tables, and the adopted third-party analyzer
+ * state (strict-rules toggles, pinned core parameters) into the optional
+ * adoption tables. The READMEs stay hand-written —
  * headings and surrounding copy included; this emitter owns only each marker
  * line's following block: the generated notice and the table (or "_None
  * yet._" line) up to the next blank line.
  *
  * @phpstan-type ReadmeConfig array{
  *     efqs: array<string, bool>,
+ *     phpstan?: array{
+ *         core: array<string, bool>,
+ *         strict: array<string, bool>
+ *     },
  *     ...
  * }
  */
@@ -32,6 +38,26 @@ final class MarkdownEmitter
         'eightfold' => '<!-- @conventions:eightfold -->',
         'available' => '<!-- @conventions:available -->',
         'consideration' => '<!-- @conventions:consideration -->',
+    ];
+
+    /**
+     * Optional adoption tables, filled only where the marker exists. Each maps
+     * to a phpstan config section; allRules is plumbing (the master switch),
+     * not a toggle, and never renders.
+     *
+     * @var array<string, array{marker: string, section: 'core'|'strict', label: string}>
+     */
+    private const array ADOPTION_TABLES = [
+        'phpstan-strict' => [
+            'marker' => '<!-- @conventions:phpstan-strict -->',
+            'section' => 'strict',
+            'label' => 'Toggle',
+        ],
+        'phpstan-core' => [
+            'marker' => '<!-- @conventions:phpstan-core -->',
+            'section' => 'core',
+            'label' => 'Parameter',
+        ],
     ];
 
     /**
@@ -68,7 +94,40 @@ final class MarkdownEmitter
             $readme = $this->splice($readme, $readmePath, $marker, $tables[$key]);
         }
 
+        foreach (self::ADOPTION_TABLES as $table) {
+            if (str_contains($readme, $table['marker']) === false) {
+                continue;
+            }
+
+            $rows = $this->adoptionRows($configuration['phpstan'][$table['section']] ?? []);
+            $readme = $this->splice(
+                $readme,
+                $readmePath,
+                $table['marker'],
+                $rows,
+                '| ' . $table['label'] . ' | State |',
+            );
+        }
+
         return $readme;
+    }
+
+    /**
+     * @param array<string, bool> $parameters
+     * @return list<string>
+     */
+    private function adoptionRows(array $parameters): array
+    {
+        $rows = [];
+        foreach ($parameters as $name => $adopted) {
+            if ($name === 'allRules') {
+                continue;
+            }
+
+            $rows[] = '| `' . $name . '` | ' . (($adopted) ? 'adopted' : 'pending') . ' |';
+        }
+
+        return $rows;
     }
 
     /**
@@ -123,8 +182,13 @@ final class MarkdownEmitter
      *
      * @param list<string> $rows
      */
-    private function splice(string $readme, string $readmePath, string $marker, array $rows): string
-    {
+    private function splice(
+        string $readme,
+        string $readmePath,
+        string $marker,
+        array $rows,
+        string $header = '| Convention | Agent | Style | Static analysis |'
+    ): string {
         $lines = explode("\n", $readme);
         $at = array_search($marker, $lines, true);
         if ($at === false) {
@@ -145,7 +209,7 @@ final class MarkdownEmitter
             $end++;
         }
 
-        array_splice($lines, $at + 1, $end - $at - 1, $this->block($rows));
+        array_splice($lines, $at + 1, $end - $at - 1, $this->block($rows, $header));
 
         return implode("\n", $lines);
     }
@@ -154,7 +218,7 @@ final class MarkdownEmitter
      * @param list<string> $rows
      * @return list<string>
      */
-    private function block(array $rows): array
+    private function block(array $rows, string $header): array
     {
         $lines = [
             self::NOTICE,
@@ -168,8 +232,9 @@ final class MarkdownEmitter
             return $lines;
         }
 
-        $lines[] = '| Convention | Agent | Style | Static analysis |';
-        $lines[] = '| :--- | :--- | :--- | :--- |';
+        $columnCount = substr_count($header, '|') - 1;
+        $lines[] = $header;
+        $lines[] = implode(' ', array_fill(0, $columnCount, '| :---')) . ' |';
         foreach ($rows as $row) {
             $lines[] = $row;
         }

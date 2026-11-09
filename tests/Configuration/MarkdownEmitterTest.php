@@ -177,6 +177,71 @@ final class MarkdownEmitterTest extends TestCase
         }
     }
 
+    #[Test]
+    public function adoption_tables_render_state_and_skip_the_master_switch(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'efqs-readme-');
+        if ($path === false) {
+            self::fail('Unable to create a temporary README file.');
+        }
+
+        file_put_contents(
+            $path,
+            "# Package\n\n"
+                . "## Eightfold conventions\n\n<!-- @conventions:eightfold -->\n\n"
+                . "## Available conventions\n\n<!-- @conventions:available -->\n\n"
+                . "## Conventions under consideration\n\n<!-- @conventions:consideration -->\n\n"
+                . "### PHPStan\n\n<!-- @conventions:phpstan-strict -->\n\n"
+                . "<!-- @conventions:phpstan-core -->\n\n### Spaze\n",
+        );
+
+        try {
+            $output = (new MarkdownEmitter())->render(
+                [
+                    'efqs' => [],
+                    'phpstan' => [
+                        'core' => ['checkClassCaseSensitivity' => true],
+                        'strict' => [
+                            'allRules' => false,
+                            'disallowedEmpty' => true,
+                            'noVariableVariables' => false,
+                        ],
+                    ],
+                ],
+                $path,
+                'conventions',
+                dirname(__DIR__, 4),
+            );
+
+            self::assertStringContainsString('| Toggle | State |', $output);
+            self::assertStringContainsString('| `disallowedEmpty` | adopted |', $output);
+            self::assertStringContainsString('| `noVariableVariables` | pending |', $output);
+            self::assertStringNotContainsString('allRules', $output);
+            self::assertStringContainsString('| Parameter | State |', $output);
+            self::assertStringContainsString('| `checkClassCaseSensitivity` | adopted |', $output);
+
+            file_put_contents($path, $output);
+            self::assertSame($output, (new MarkdownEmitter())->render(
+                [
+                    'efqs' => [],
+                    'phpstan' => [
+                        'core' => ['checkClassCaseSensitivity' => true],
+                        'strict' => [
+                            'allRules' => false,
+                            'disallowedEmpty' => true,
+                            'noVariableVariables' => false,
+                        ],
+                    ],
+                ],
+                $path,
+                'conventions',
+                dirname(__DIR__, 4),
+            ));
+        } finally {
+            unlink($path);
+        }
+    }
+
     private function renderNewReadme(): string
     {
         $path = $this->writeReadme();
