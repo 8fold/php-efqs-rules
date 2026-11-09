@@ -38,7 +38,6 @@ final class EffectiveAnalysisTest extends TestCase
         'logicalOr.rightNotBoolean',
         'method.dynamicName',
         'property.dynamicName',
-        'staticMethod.dynamicCall',
         'staticMethod.dynamicName',
         'staticProperty.dynamicName',
         'switch.type',
@@ -71,6 +70,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('while.condNotBoolean', $identifiers);
         self::assertContains('constructor.missingParentCall', $identifiers);
         self::assertContains('plus.leftNonNumeric', $identifiers);
+        self::assertContains('staticMethod.dynamicCall', $identifiers);
     }
 
     #[Test]
@@ -162,6 +162,16 @@ final class EffectiveAnalysisTest extends TestCase
             {
             }
         }
+
+        class ProbeEnabledStatic
+        {
+            public static function go(): void
+            {
+            }
+        }
+
+        $probeStatic = new ProbeEnabledStatic();
+        $probeStatic->go();
         PHP;
     }
 
@@ -191,16 +201,6 @@ final class EffectiveAnalysisTest extends TestCase
 
         $name = 'int';
         $$name = 2;
-
-        class ProbeStatic
-        {
-            public static function go(): void
-            {
-            }
-        }
-
-        $probe = new ProbeStatic();
-        $probe->go();
         PHP;
     }
 

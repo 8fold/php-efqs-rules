@@ -18,7 +18,7 @@ final class PHPStanMustOverlapTest extends RuleTestCase
 {
     protected function getRule(): PHPStanRule
     {
-        $container = $this->createStub(Container::class);
+        $container = self::createStub(Container::class);
         $container->method('getServicesByTag')->willReturn([new ShouldRule()]);
 
         return new PHPStanRule($container);
