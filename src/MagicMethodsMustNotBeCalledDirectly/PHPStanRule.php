@@ -76,7 +76,7 @@ final class PHPStanRule extends PHPStanRuleMust
             /** @var Identifier $name */
             $name = $call->name;
             $method = $name->toString();
-            if (MagicMethods::fromMethodName($method) === null) {
+            if (MagicMethods::fromMethodName($method) === MagicMethods::UnknownMagicMethod) {
                 continue;
             }
 

@@ -6,6 +6,7 @@ namespace Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly;
 
 enum MagicMethods: string
 {
+    case UnknownMagicMethod = '';
     case Construct = '__construct';
     case Destruct = '__destruct';
     case Call = '__call';
@@ -29,7 +30,7 @@ enum MagicMethods: string
         return strtolower($this->value);
     }
 
-    public static function fromMethodName(string $method): ?self
+    public static function fromMethodName(string $method): self
     {
         $normalized = strtolower($method);
         foreach (self::cases() as $magicMethod) {
@@ -38,6 +39,6 @@ enum MagicMethods: string
             }
         }
 
-        return null;
+        return self::UnknownMagicMethod;
     }
 }

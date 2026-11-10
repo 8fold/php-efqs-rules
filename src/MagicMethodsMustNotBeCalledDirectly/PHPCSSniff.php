@@ -41,7 +41,7 @@ final class PHPCSSniff implements Sniff
         }
 
         $method = $tokens[$methodPtr]['content'];
-        if (MagicMethods::fromMethodName($method) === null) {
+        if (MagicMethods::fromMethodName($method) === MagicMethods::UnknownMagicMethod) {
             return;
         }
 
