@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\MagicMethodsMustNotBeCalledDirectly;
 
-final class CompliantMagicMethodsTarget
+class CompliantMagicMethodsTarget
 {
+    public mixed $property = null;
+
     public function __construct()
     {
     }
@@ -24,16 +26,28 @@ final class CompliantMagicMethodsTarget
     {
         return $value;
     }
+
+    public function __get(string $name): mixed
+    {
+        return null;
+    }
+
+    public function __isset(string $name): bool
+    {
+        return false;
+    }
+
+    public function __unset(string $name): void
+    {
+    }
 }
 
+/**
+ * @return list<mixed>
+ */
 function compliantMagicMethodConstructs(): array
 {
-    $object = new class extends CompliantMagicMethodsTarget {
-        public function __construct()
-        {
-            parent::__construct();
-        }
-    };
+    $object = new CompliantMagicMethodsTarget();
     $string = (string) $object;
     $invoked = $object('value');
     $rendered = $object->__render();
@@ -43,7 +57,6 @@ function compliantMagicMethodConstructs(): array
     $isSet = isset($object->property);
     unset($object->property);
     $exported = var_export($object, true);
-    $dumped = var_dump($object);
     $variableMethod = '__toString';
     $variableCall = $object->$variableMethod();
     $arrayCallable = [$object, '__toString'];
@@ -57,7 +70,6 @@ function compliantMagicMethodConstructs(): array
         $unserialized,
         $isSet,
         $exported,
-        $dumped,
         $variableCall,
         $arrayCallable,
         $stringCallable,

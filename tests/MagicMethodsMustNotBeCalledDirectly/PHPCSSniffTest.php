@@ -39,7 +39,7 @@ final class PHPCSSniffTest extends TestCase
         foreach (Diagnostics::noncompliant() as $diagnostic) {
             $expected[] = [
                 'line' => $diagnostic->line,
-                'column' => $diagnostic->column ?? null,
+                'column' => $diagnostic->column,
                 'message' => Message::combined($diagnostic),
                 'code' => self::CODE,
             ];
@@ -47,12 +47,7 @@ final class PHPCSSniffTest extends TestCase
 
         $file = self::process(__DIR__ . '/Noncompliant.php');
 
-        $actual = self::errors($file);
-        foreach ($actual as $index => $error) {
-            $expected[$index]['column'] = $error['column'];
-        }
-
-        parent::assertSame($expected, $actual);
+        parent::assertSame($expected, self::errors($file));
         parent::assertSame([], $file->getWarnings());
     }
 

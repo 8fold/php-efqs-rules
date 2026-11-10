@@ -44,7 +44,8 @@ final class MarkdownEmitterTest extends TestCase
         // The Files* pair published: both now sit in Eightfold conventions.
         self::assertGreaterThan($eightfold, $files);
         self::assertLessThan($available, $files);
-        self::assertGreaterThan($consideration, $magic);
+        self::assertGreaterThan($available, $magic);
+        self::assertLessThan($consideration, $magic);
     }
 
     #[Test]
@@ -71,7 +72,9 @@ final class MarkdownEmitterTest extends TestCase
             $output,
         );
         self::assertStringContainsString(
-            '| Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |',
+            '| [Magic Methods Must Not Be Called Directly]'
+                . '(conventions/MagicMethodsMustNotBeCalledDirectly/instructions.md)'
+                . ' | available | available | available |',
             $output,
         );
     }
@@ -89,7 +92,10 @@ final class MarkdownEmitterTest extends TestCase
             '](conventions/FilesMustImportClassNames/instructions.md)',
             $output,
         );
-        self::assertStringNotContainsString('[Magic Methods Must Not Be Called Directly](', $output);
+        self::assertStringContainsString(
+            '](conventions/MagicMethodsMustNotBeCalledDirectly/instructions.md)',
+            $output,
+        );
     }
 
     #[Test]
