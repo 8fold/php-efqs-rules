@@ -18,27 +18,6 @@ use stdClass;
  */
 final class PHPCSSniff implements Sniff
 {
-    /** @var array<string, true> */
-    private const array MAGIC_METHODS = [
-        '__construct' => true,
-        '__destruct' => true,
-        '__call' => true,
-        '__callstatic' => true,
-        '__get' => true,
-        '__set' => true,
-        '__isset' => true,
-        '__unset' => true,
-        '__sleep' => true,
-        '__wakeup' => true,
-        '__serialize' => true,
-        '__unserialize' => true,
-        '__tostring' => true,
-        '__invoke' => true,
-        '__set_state' => true,
-        '__clone' => true,
-        '__debuginfo' => true,
-    ];
-
     private const string CODE = 'Diagnostic';
 
     public static function categoryName(): string
@@ -62,7 +41,7 @@ final class PHPCSSniff implements Sniff
         }
 
         $method = $tokens[$methodPtr]['content'];
-        if (isset(self::MAGIC_METHODS[strtolower($method)]) === false) {
+        if (MagicMethods::fromMethodName($method) === null) {
             return;
         }
 

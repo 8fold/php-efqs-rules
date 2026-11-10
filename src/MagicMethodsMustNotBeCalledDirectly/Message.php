@@ -16,22 +16,23 @@ final class Message
 
     public static function help(stdClass $diagnostic): string
     {
-        return match (self::method($diagnostic)) {
-            '__construct' => 'Construct with new ClassName(); a child constructor calls parent::__construct().',
-            '__destruct' => 'Let the engine destroy the object; unset() releases a reference.',
-            '__call', '__callStatic' => 'Call the intended method directly; the magic fallback is the engine\'s'
-                . ' dispatch.',
-            '__get' => 'Use property access: $object->property.',
-            '__set' => 'Use property assignment: $object->property = $value.',
-            '__isset' => 'Use isset($object->property).',
-            '__unset' => 'Use unset($object->property).',
-            '__sleep', '__serialize' => 'Serialize with serialize($object).',
-            '__wakeup', '__unserialize' => 'Deserialize with unserialize($payload).',
-            '__toString' => 'Cast with (string) $object.',
-            '__invoke' => 'Invoke as $object(...$arguments).',
-            '__set_state' => 'Export with var_export($object, true).',
-            '__clone' => 'Clone with clone $object.',
-            '__debugInfo' => 'Dump with var_dump($object).',
+        return match (MagicMethods::fromMethodName(self::method($diagnostic))) {
+            MagicMethods::Construct => 'Construct with new ClassName(); a child constructor calls '
+                . 'parent::__construct().',
+            MagicMethods::Destruct => 'Let the engine destroy the object; unset() releases a reference.',
+            MagicMethods::Call, MagicMethods::CallStatic => 'Call the intended method directly; the magic fallback '
+                . 'is the engine\'s dispatch.',
+            MagicMethods::Get => 'Use property access: $object->property.',
+            MagicMethods::Set => 'Use property assignment: $object->property = $value.',
+            MagicMethods::Isset => 'Use isset($object->property).',
+            MagicMethods::Unset => 'Use unset($object->property).',
+            MagicMethods::Sleep, MagicMethods::Serialize => 'Serialize with serialize($object).',
+            MagicMethods::Wakeup, MagicMethods::Unserialize => 'Deserialize with unserialize($payload).',
+            MagicMethods::ToString => 'Cast with (string) $object.',
+            MagicMethods::Invoke => 'Invoke as $object(...$arguments).',
+            MagicMethods::SetState => 'Export with var_export($object, true).',
+            MagicMethods::Clone => 'Clone with clone $object.',
+            MagicMethods::DebugInfo => 'Dump with var_dump($object).',
             default => 'Use the language construct implemented by the magic method.',
         };
     }

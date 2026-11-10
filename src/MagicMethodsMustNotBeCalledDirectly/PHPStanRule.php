@@ -24,27 +24,6 @@ use stdClass;
  */
 final class PHPStanRule extends PHPStanRuleMust
 {
-    /** @var array<string, true> */
-    private const array MAGIC_METHODS = [
-        '__construct' => true,
-        '__destruct' => true,
-        '__call' => true,
-        '__callstatic' => true,
-        '__get' => true,
-        '__set' => true,
-        '__isset' => true,
-        '__unset' => true,
-        '__sleep' => true,
-        '__wakeup' => true,
-        '__serialize' => true,
-        '__unserialize' => true,
-        '__tostring' => true,
-        '__invoke' => true,
-        '__set_state' => true,
-        '__clone' => true,
-        '__debuginfo' => true,
-    ];
-
     /** @return class-string<FileNode> */
     protected static function nodeType(): string
     {
@@ -97,7 +76,7 @@ final class PHPStanRule extends PHPStanRuleMust
             /** @var Identifier $name */
             $name = $call->name;
             $method = $name->toString();
-            if (isset(self::MAGIC_METHODS[strtolower($method)]) === false) {
+            if (MagicMethods::fromMethodName($method) === null) {
                 continue;
             }
 

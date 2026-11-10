@@ -52,6 +52,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('function.strict', $identifiers);
         self::assertContains('arrayFilter.strict', $identifiers);
         self::assertContains('constructor.call', $identifiers);
+        self::assertContains('efqs.magicMethodsMustNotBeCalledDirectly', $identifiers);
         self::assertContains('foreach.valueOverwrite', $identifiers);
         self::assertContains('empty.notAllowed', $identifiers);
         self::assertContains('while.condNotBoolean', $identifiers);

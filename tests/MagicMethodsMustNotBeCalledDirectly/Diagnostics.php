@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\MagicMethodsMustNotBeCalledDirectly;
 
+use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\MagicMethods;
 use stdClass;
 
 /**
@@ -18,24 +19,24 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(91, 14, '__toString'),
-            self::diagnostic(92, 14, '__invoke'),
-            self::diagnostic(93, 14, '__get'),
-            self::diagnostic(94, 14, '__set'),
-            self::diagnostic(95, 14, '__isset'),
-            self::diagnostic(96, 14, '__unset'),
-            self::diagnostic(97, 14, '__clone'),
-            self::diagnostic(98, 14, '__construct'),
-            self::diagnostic(99, 14, '__destruct'),
-            self::diagnostic(100, 14, '__sleep'),
-            self::diagnostic(101, 14, '__wakeup'),
-            self::diagnostic(102, 14, '__serialize'),
-            self::diagnostic(103, 14, '__unserialize'),
-            self::diagnostic(104, 14, '__call'),
-            self::diagnostic(105, 37, '__callStatic'),
-            self::diagnostic(106, 37, '__set_state'),
-            self::diagnostic(107, 15, '__toString'),
-            self::diagnostic(108, 26, '__toString'),
+            self::diagnostic(91, 14, MagicMethods::ToString->value),
+            self::diagnostic(92, 14, MagicMethods::Invoke->value),
+            self::diagnostic(93, 14, MagicMethods::Get->value),
+            self::diagnostic(94, 14, MagicMethods::Set->value),
+            self::diagnostic(95, 14, MagicMethods::Isset->value),
+            self::diagnostic(96, 14, MagicMethods::Unset->value),
+            self::diagnostic(97, 14, MagicMethods::Clone->value),
+            self::diagnostic(98, 14, MagicMethods::Construct->value),
+            self::diagnostic(99, 14, MagicMethods::Destruct->value),
+            self::diagnostic(100, 14, MagicMethods::Sleep->value),
+            self::diagnostic(101, 14, MagicMethods::Wakeup->value),
+            self::diagnostic(102, 14, MagicMethods::Serialize->value),
+            self::diagnostic(103, 14, MagicMethods::Unserialize->value),
+            self::diagnostic(104, 14, MagicMethods::Call->value),
+            self::diagnostic(105, 37, MagicMethods::CallStatic->value),
+            self::diagnostic(106, 37, MagicMethods::SetState->value),
+            self::diagnostic(107, 15, MagicMethods::ToString->value),
+            self::diagnostic(108, 26, MagicMethods::ToString->value),
         ];
     }
 
