@@ -189,6 +189,7 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 | [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
+| [Magic Methods Must Not Be Called Directly](https://github.com/8fold/efqs-agents/blob/main/conventions/MagicMethodsMustNotBeCalledDirectly/instructions.md) | available | unavailable | unavailable |
 | [Overridden Methods Must Declare Override](https://github.com/8fold/efqs-agents/blob/main/conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
 
 ## Conventions under consideration
@@ -196,8 +197,6 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 <!-- @conventions:consideration -->
 <!-- This table is generated from analysis.php; do not edit. -->
 
-| Convention | Agent | Style | Static analysis |
-| :--- | :--- | :--- | :--- |
-| Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |
+_None yet._
 
 ---
