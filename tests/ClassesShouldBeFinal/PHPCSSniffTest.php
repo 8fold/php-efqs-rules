@@ -143,10 +143,12 @@ final class PHPCSSniffTest extends TestCase
             if (is_array($columns) === false) {
                 continue;
             }
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating line→column error matrix. @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating line→column error matrix.)
             foreach ($columns as $column => $entries) {
                 if (is_array($entries) === false) {
                     continue;
                 }
+                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating reports per column. @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating reports per column.)
                 foreach ($entries as $report) {
                     if (is_array($report) === false) {
                         continue;

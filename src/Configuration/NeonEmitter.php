@@ -153,6 +153,7 @@ final class NeonEmitter
             $lines[] = $this->indent($indent + 1) . '-';
             $lines[] = $this->indent($indent + 2) . "function: '" . $function . "'";
             $lines[] = $this->indent($indent + 2) . 'allowIn:';
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Config: outer iterates conventions, inner builds rule @phpstan-ignore efqs.loopsShouldNotBeNested (Config: outer iterates conventions, inner builds rule)
             foreach ($paths as $path) {
                 $lines[] = $this->indent($indent + 3) . '- ' . $path;
             }

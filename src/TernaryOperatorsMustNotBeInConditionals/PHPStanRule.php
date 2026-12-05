@@ -58,11 +58,13 @@ final class PHPStanRule extends PHPStanRuleMust
         $found = [];
         $finder = new NodeFinder();
         foreach ($finder->find($nodes, self::isConditional(...)) as $conditional) {
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer finds conditionals, inner walks conditions @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer finds conditionals, inner walks conditions)
             foreach (self::conditions($conditional) as $condition) {
                 if ($condition === null) {
                     continue;
                 }
 
+                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: inner loop over ternary nodes per condition. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: inner loop over ternary nodes per condition.)
                 foreach ($finder->findInstanceOf($condition, Ternary::class) as $ternary) {
                     $question = self::question($ternary, $tokens);
                     $diagnostic = new stdClass();

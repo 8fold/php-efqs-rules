@@ -59,6 +59,7 @@ final class PHPStanRule extends PHPStanRuleMust
             $finder->findInstanceOf($nodes, GroupUse::class),
         );
         foreach ($imports as $declaration) {
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer finds names, inner checks exclusions. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer finds names, inner checks exclusions.)
             foreach ($finder->findInstanceOf([$declaration], Name::class) as $name) {
                 $excluded[spl_object_id($name)] = true;
             }

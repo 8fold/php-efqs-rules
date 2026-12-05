@@ -52,6 +52,7 @@ final class PHPStanRule extends PHPStanRuleMust
         $ternaries = (new NodeFinder())->findInstanceOf($nodes, Ternary::class);
         $participating = [];
         foreach ($ternaries as $outer) {
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer finds ternaries, inner checks branches. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer finds ternaries, inner checks branches.)
             foreach ($ternaries as $inner) {
                 if ($outer === $inner) {
                     continue;

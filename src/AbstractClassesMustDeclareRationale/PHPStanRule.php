@@ -62,6 +62,7 @@ final class PHPStanRule extends PHPStanRuleMust
     private static function hasRationale(Class_ $class, Scope $scope): bool
     {
         foreach ($class->attrGroups as $group) {
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer finds abstract classes, inner checks @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer finds abstract classes, inner checks)
             foreach ($group->attrs as $attribute) {
                 if ($scope->resolveName($attribute->name) === AbstractRationale::class) {
                     return true;

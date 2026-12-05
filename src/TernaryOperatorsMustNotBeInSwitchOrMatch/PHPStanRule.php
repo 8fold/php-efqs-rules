@@ -55,6 +55,7 @@ final class PHPStanRule extends PHPStanRuleMust
         $found = [];
         $finder = new NodeFinder();
         foreach ($finder->find($nodes, self::isSelection(...)) as $selection) {
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer finds switch/match, inner checks arms. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer finds switch/match, inner checks arms.)
             foreach ($finder->findInstanceOf(self::subject($selection), Ternary::class) as $ternary) {
                 $question = self::question($ternary, $tokens);
                 $diagnostic = new stdClass();

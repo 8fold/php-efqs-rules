@@ -61,6 +61,7 @@ final class AttributeResolver
             }
 
             $statement = [];
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Token walk: outer collects use statements, inner @phpstan-ignore efqs.loopsShouldNotBeNested (Token walk: outer collects use statements, inner)
             for (++$position; $position < $count; ++$position) {
                 if ($tokens[$position]['code'] === T_SEMICOLON) {
                     break;
@@ -73,6 +74,7 @@ final class AttributeResolver
                 $statement[] = $tokens[$position];
             }
 
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Import expansion inside the token walk. @phpstan-ignore efqs.loopsShouldNotBeNested (Import expansion inside the token walk.)
             foreach (self::entries($statement) as $entry) {
                 [$name, $alias] = $entry;
                 $imports[$alias] = ltrim($name, '\\');

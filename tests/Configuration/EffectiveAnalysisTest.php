@@ -266,6 +266,7 @@ final class EffectiveAnalysisTest extends TestCase
             if (is_array($messages) === false) {
                 continue;
             }
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating line→column error matrix. @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating line→column error matrix.)
             foreach ($messages as $message) {
                 if (is_array($message) === false) {
                     continue;

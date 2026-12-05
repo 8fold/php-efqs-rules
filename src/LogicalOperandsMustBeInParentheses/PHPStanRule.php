@@ -60,6 +60,7 @@ final class PHPStanRule extends PHPStanRuleMust
                 continue;
             }
 
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer finds conditions, inner walks operands. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer finds conditions, inner walks operands.)
             foreach ([$binaryOp->left, $binaryOp->right] as $operand) {
                 $operator = self::operator($operand);
                 if (

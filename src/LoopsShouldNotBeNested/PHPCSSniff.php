@@ -96,6 +96,7 @@ final class PHPCSSniff implements Sniff
         $diagnostics = [];
         foreach ($loops as $position => $loop) {
             $depth = 1;
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Tokens: inner loop tracks brace depth per loop span. @phpstan-ignore efqs.loopsShouldNotBeNested (Tokens: inner loop tracks brace depth per loop span.)
             foreach ($loops as $outerPosition => $outer) {
                 if (
                     $outerPosition >= $position

@@ -66,6 +66,7 @@ final class PHPStanRule extends PHPStanRuleMust
     private static function hasOverrideAttribute(ClassMethod $method, Scope $scope): bool
     {
         foreach ($method->attrGroups as $group) {
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer finds methods, inner checks ancestors. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer finds methods, inner checks ancestors.)
             foreach ($group->attrs as $attribute) {
                 if ($scope->resolveName($attribute->name) === 'Override') {
                     return true;

@@ -70,6 +70,7 @@ final class PHPCSSniff implements Sniff
 
         foreach ($questions as $question) {
             $depth = 1;
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Tokens: inner for walks forward from ternary to else. @phpstan-ignore efqs.loopsShouldNotBeNested (Tokens: inner for walks forward from ternary to else.)
             for ($position = $question + 1; isset($tokens[$position]); ++$position) {
                 $code = $tokens[$position]['code'];
                 if ($code === T_INLINE_THEN) {
@@ -82,6 +83,7 @@ final class PHPCSSniff implements Sniff
                 if ($code === T_INLINE_ELSE) {
                     --$depth;
                     if ($depth === 0) {
+                        // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Tokens: inner foreach expands branch @phpstan-ignore efqs.loopsShouldNotBeNested (Tokens: inner foreach expands branch)
                         foreach (self::questionsInBranch($tokens, $position + 1) as $inner) {
                             $nested[$question] = true;
                             $nested[$inner] = true;
@@ -92,6 +94,7 @@ final class PHPCSSniff implements Sniff
             }
 
             $previous = $question - 1;
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Tokens: inner for walks backward to paren opener. @phpstan-ignore efqs.loopsShouldNotBeNested (Tokens: inner for walks backward to paren opener.)
             while ($previous >= 0 && isset(Tokens::$emptyTokens[$tokens[$previous]['code']])) {
                 --$previous;
             }
@@ -100,6 +103,7 @@ final class PHPCSSniff implements Sniff
                 && isset($tokens[$previous]['parenthesis_opener'])
             ) {
                 $open = $tokens[$previous]['parenthesis_opener'];
+                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Tokens: inner for scans prefix for nested ternaries. @phpstan-ignore efqs.loopsShouldNotBeNested (Tokens: inner for scans prefix for nested ternaries.)
                 for ($position = $open + 1; $position < $previous; ++$position) {
                     if ($tokens[$position]['code'] === T_INLINE_THEN) {
                         $nested[$question] = true;
@@ -109,6 +113,7 @@ final class PHPCSSniff implements Sniff
             }
 
             if (self::isShorthand($tokens, $question)) {
+                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Tokens: inner foreach expands shorthand questions. @phpstan-ignore efqs.loopsShouldNotBeNested (Tokens: inner foreach expands shorthand questions.)
                 foreach (self::questionsInShorthandValue($tokens, $question) as $inner) {
                     $nested[$question] = true;
                     $nested[$inner] = true;
