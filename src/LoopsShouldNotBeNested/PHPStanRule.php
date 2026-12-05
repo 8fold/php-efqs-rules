@@ -1,0 +1,147 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eightfold\EfqsRules\LoopsShouldNotBeNested;
+
+use Eightfold\EfqsRules\PHPStanRuleShould;
+use PhpParser\Node;
+use PhpParser\Node\Expr\ArrowFunction;
+use PhpParser\Node\Expr\Closure;
+use PhpParser\Node\Stmt\ClassMethod;
+use PhpParser\Node\Stmt\Do_;
+use PhpParser\Node\Stmt\For_;
+use PhpParser\Node\Stmt\Foreach_;
+use PhpParser\Node\Stmt\Function_;
+use PhpParser\Node\Stmt\While_;
+use PhpParser\ParserFactory;
+use PHPStan\Analyser\Scope;
+use PHPStan\Node\FileNode;
+use RuntimeException;
+use stdClass;
+
+/**
+ * Detection is AST-based: each loop is reported once when it is entered under
+ * another loop, while callable bodies reset the nesting depth.
+ *
+ * @extends PHPStanRuleShould<FileNode>
+ */
+final class PHPStanRule extends PHPStanRuleShould
+{
+    /** @return class-string<FileNode> */
+    protected static function nodeType(): string
+    {
+        return FileNode::class;
+    }
+
+    /**
+     * @param FileNode $node
+     * @return list<stdClass>
+     */
+    protected static function detect(Node $node, Scope $scope): array
+    {
+        $source = file_get_contents($scope->getFile());
+        if ($source === false) {
+            throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
+        }
+
+        $parser = (new ParserFactory())->createForNewestSupportedVersion();
+        $nodes = $parser->parse($source) ?? [];
+        $diagnostics = [];
+
+        foreach ($nodes as $topLevelNode) {
+            self::visit($topLevelNode, 0, $source, $diagnostics);
+        }
+
+        usort(
+            $diagnostics,
+            static fn (stdClass $left, stdClass $right): int => $left->offset <=> $right->offset,
+        );
+
+        return $diagnostics;
+    }
+
+    protected static function main(stdClass $diagnostic): string
+    {
+        return Message::main($diagnostic);
+    }
+
+    protected static function help(stdClass $diagnostic): string
+    {
+        return Message::help($diagnostic);
+    }
+
+    /**
+     * @param array<int, stdClass> $diagnostics
+     */
+    private static function visit(Node $node, int $depth, string $source, array &$diagnostics): void
+    {
+        if (self::isCallable($node)) {
+            $depth = 0;
+        }
+
+        $loop = self::loopName($node);
+        if ($loop !== null) {
+            ++$depth;
+            if ($depth >= 2) {
+                $diagnostics[] = self::diagnostic($node, $depth, $loop, $source);
+            }
+        }
+
+        foreach ($node->getSubNodeNames() as $name) {
+            self::visitValue($node->{$name}, $depth, $source, $diagnostics);
+        }
+    }
+
+    /**
+     * @param mixed $value
+     * @param array<int, stdClass> $diagnostics
+     */
+    private static function visitValue(mixed $value, int $depth, string $source, array &$diagnostics): void
+    {
+        if ($value instanceof Node) {
+            self::visit($value, $depth, $source, $diagnostics);
+            return;
+        }
+
+        if (is_array($value)) {
+            foreach ($value as $child) {
+                self::visitValue($child, $depth, $source, $diagnostics);
+            }
+        }
+    }
+
+    private static function isCallable(Node $node): bool
+    {
+        return ($node instanceof ArrowFunction)
+            || ($node instanceof ClassMethod)
+            || ($node instanceof Closure)
+            || ($node instanceof Function_);
+    }
+
+    private static function loopName(Node $node): ?string
+    {
+        return match (true) {
+            $node instanceof Do_ => 'do',
+            $node instanceof For_ => 'for',
+            $node instanceof Foreach_ => 'foreach',
+            $node instanceof While_ => 'while',
+            default => null,
+        };
+    }
+
+    private static function diagnostic(Node $node, int $depth, string $loop, string $source): stdClass
+    {
+        $offset = $node->getStartFilePos();
+        $newline = strrpos(substr($source, 0, max(0, $offset)), "\n");
+
+        $diagnostic = new stdClass();
+        $diagnostic->offset = $offset;
+        $diagnostic->line = $node->getStartLine();
+        $diagnostic->column = ($newline === false) ? $offset + 1 : $offset - $newline;
+        $diagnostic->depth = $depth;
+        $diagnostic->loop = $loop;
+
+        return $diagnostic;
+    }
+}

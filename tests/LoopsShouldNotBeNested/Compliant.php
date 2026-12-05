@@ -41,7 +41,7 @@ function valuesFor(int $value, array $values): iterable
 /**
  * @param list<int> $values
  */
-function compliantCallableBoundary(array $values): void
+function compliantCallableBoundary(array $values): int
 {
     foreach ($values as $value) {
         $callback = static function () use ($values): void {
@@ -51,6 +51,7 @@ function compliantCallableBoundary(array $values): void
                 }
             }
         };
-        $callback();
     }
+
+    return count($values);
 }
