@@ -1,0 +1,56 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @param list<int> $values
+ * @return iterable<int>
+ */
+function compliantFlatLoops(array $values): iterable
+{
+    foreach ($values as $value) {
+        yield $value;
+    }
+    for ($index = 0; $index < count($values); ++$index) {
+        yield $values[$index];
+    }
+}
+
+/**
+ * @param list<int> $values
+ * @return iterable<int>
+ */
+function compliantDelegatedLoops(array $values): iterable
+{
+    foreach ($values as $value) {
+        yield from valuesFor($value, $values);
+    }
+}
+
+/**
+ * @param list<int> $values
+ * @return iterable<int>
+ */
+function valuesFor(int $value, array $values): iterable
+{
+    foreach ($values as $other) {
+        yield $value + $other;
+    }
+}
+
+/**
+ * @param list<int> $values
+ */
+function compliantCallableBoundary(array $values): void
+{
+    foreach ($values as $value) {
+        $callback = static function () use ($values): void {
+            foreach ($values as $other) {
+                if ($other === 0) {
+                    continue;
+                }
+            }
+        };
+        $callback();
+    }
+}
