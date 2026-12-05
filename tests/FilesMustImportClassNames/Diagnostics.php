@@ -13,7 +13,7 @@ use stdClass;
 final class Diagnostics
 {
     /**
-     * Each entry locates where the fully qualified name begins and quotes it.
+     * Each entry locates where the qualified name begins and quotes it.
      *
      * @return list<stdClass>
      */
@@ -26,7 +26,11 @@ final class Diagnostics
             self::diagnostic(20, 36, '\Eightfold\EfqsRules\PHPStanRuleMust'),
             self::diagnostic(24, 13, '\Eightfold\EfqsRules\PHPStanRuleMust'),
             self::diagnostic(27, 16, '\DateTime'),
-            self::diagnostic(33, 32, '\PHPStan\Analyser\Scope'),
+            self::diagnostic(30, 21, 'Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
+            self::diagnostic(33, 33, 'Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
+            self::diagnostic(39, 32, '\PHPStan\Analyser\Scope'),
+            self::diagnostic(48, 42, 'Eightfold\EfqsRules\PHPStanRuleMust'),
+            self::diagnostic(50, 25, 'Eightfold\EfqsRules\PHPStanRuleMust'),
         ];
     }
 

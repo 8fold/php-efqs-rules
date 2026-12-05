@@ -26,11 +26,23 @@ function noncompliantReferences(): array
     // SPL classes are not exempt: a fully qualified DateTime hides the dependency.
     $now = new \DateTime();
 
-    return [$rule, $identifier, $isRule, $extension, $name, $now];
+    // A qualified name hides the dependency just like a fully qualified name.
+    $qualified = new Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule();
+
+    // Qualified static references also belong in the import list.
+    $qualifiedIdentifier = Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule::identifier();
+
+    return [$rule, $identifier, $isRule, $extension, $name, $now, $qualified, $qualifiedIdentifier];
 }
 
 // A fully qualified parameter type is a dependency the import list does not declare.
 function noncompliantParameter(\PHPStan\Analyser\Scope $scope): bool
 {
     return $scope->getFile() !== '';
+}
+
+// A qualified parameter type is also a dependency the import list does not declare.
+function noncompliantQualifiedParameter(Eightfold\EfqsRules\PHPStanRuleMust $rule): bool
+{
+    return $rule instanceof Eightfold\EfqsRules\PHPStanRuleMust;
 }
