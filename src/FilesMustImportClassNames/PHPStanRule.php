@@ -6,9 +6,13 @@ namespace Eightfold\EfqsRules\FilesMustImportClassNames;
 
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
+use PhpParser\Node\Name;
 use PhpParser\Node\Name\FullyQualified;
 use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
+use PhpParser\Node\Stmt\GroupUse;
+use PhpParser\Node\Stmt\Namespace_;
+use PhpParser\Node\Stmt\Use_;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use RuntimeException;
@@ -26,9 +30,9 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /**
-     * Docblocks are not nodes and import use declarations are not
-     * FullyQualified nodes, so both stay compliant without filtering; trait
-     * use is FullyQualified and stays flagged.
+     * Docblocks are not nodes. Namespace and import names are plain Name
+     * nodes but are structural declarations, so they are excluded; trait use
+     * remains a code-body name and stays flagged.
      *
      * @param FileNode $node
      * @return list<stdClass>
@@ -43,7 +47,34 @@ final class PHPStanRule extends PHPStanRuleMust
         $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse($source) ?? [];
 
         $diagnostics = [];
-        foreach ((new NodeFinder())->findInstanceOf($nodes, FullyQualified::class) as $name) {
+        $finder = new NodeFinder();
+        $excluded = [];
+        foreach ($finder->findInstanceOf($nodes, Namespace_::class) as $declaration) {
+            if ($declaration->name instanceof Name) {
+                $excluded[spl_object_id($declaration->name)] = true;
+            }
+        }
+        $imports = array_merge(
+            $finder->findInstanceOf($nodes, Use_::class),
+            $finder->findInstanceOf($nodes, GroupUse::class),
+        );
+        foreach ($imports as $declaration) {
+            foreach ($finder->findInstanceOf([$declaration], Name::class) as $name) {
+                $excluded[spl_object_id($name)] = true;
+            }
+        }
+
+        $names = [];
+        foreach ($finder->findInstanceOf($nodes, Name::class) as $name) {
+            if (
+                str_contains($name->toCodeString(), '\\')
+                && isset($excluded[spl_object_id($name)]) === false
+            ) {
+                $names[] = $name;
+            }
+        }
+
+        foreach ($names as $name) {
             $diagnostic = new stdClass();
             $diagnostic->line = $name->getStartLine();
             $diagnostic->operand = $name->toCodeString();

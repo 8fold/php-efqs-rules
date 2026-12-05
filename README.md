@@ -149,6 +149,16 @@ This is a MUST convention, so its diagnostics cannot be suppressed. PHPStan repo
 
 PHPCS rulesets can also exclude the sniff; that configuration remains the consumer's responsibility.
 
+## Files must import class names
+
+Qualified and fully qualified class names belong only in `use` declarations. Code bodies reference imported, unqualified names; docblocks and string literals are exempt. PHPStan checks the parser's qualified-name nodes, while PHPCS checks its qualified-name tokens, so the two analyzers independently preserve the same placement rule.
+
+This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS suppression comments remain effective unless the consumer disables annotations for the run:
+
+```xml
+<arg name="ignore-annotations"/>
+```
+
 ## Ternary operators in conditionals
 
 `TernaryOperatorsMustNotBeInConditionals` keeps full and shorthand ternaries out of `if`, `elseif`, `while`, `do…while`, and `for` conditions. Ternaries nested inside ternary conditions are included; `switch` and `match` subjects are excluded. Extract the ternary result into a named variable before testing it.

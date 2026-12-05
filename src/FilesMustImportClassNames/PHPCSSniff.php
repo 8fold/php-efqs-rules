@@ -14,11 +14,11 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
  * PHPCS applies suppression annotations before a sniff can intervene, so this MUST
  * convention is only non-ignorable when the run disables annotations (see README).
  *
- * Detection is token-native: PHPCS carries a fully qualified name as a single
- * T_NAME_FULLY_QUALIFIED token, so positions are correct by construction.
- * Import use declarations are exempt — PHP-Parser normalizes their names away
- * from FullyQualified nodes — while trait use stays flagged, matching the AST
- * detection. Docblocks and string literals are exempt by token type.
+ * Detection is token-native: PHPCS carries qualified names as single
+ * T_NAME_QUALIFIED or T_NAME_FULLY_QUALIFIED tokens, so positions are correct
+ * by construction. Import use declarations are exempt, while trait use stays
+ * flagged, matching the AST detection. Docblocks and string literals are
+ * exempt by token type.
  */
 final class PHPCSSniff implements Sniff
 {
@@ -50,7 +50,7 @@ final class PHPCSSniff implements Sniff
     /** @return list<int|string> */
     public function register(): array
     {
-        return [T_NAME_FULLY_QUALIFIED];
+        return [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED];
     }
 
     public function process(File $phpcsFile, int $stackPtr): int
@@ -92,6 +92,10 @@ final class PHPCSSniff implements Sniff
 
             if ($code === T_USE) {
                 return array_intersect(self::CLASS_LIKE, $tokens[$position]['conditions']) === [];
+            }
+
+            if ($code === T_NAMESPACE) {
+                return true;
             }
         }
 

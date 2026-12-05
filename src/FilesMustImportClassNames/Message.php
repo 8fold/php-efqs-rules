@@ -26,7 +26,7 @@ final class Message
 
     public static function help(stdClass $diagnostic): string
     {
-        return 'An inline fully qualified name hides the dependency; the use declaration declares it once.';
+        return 'Qualified and fully qualified names belong only in use declarations; inline names hide the dependency.';
     }
 
     /**

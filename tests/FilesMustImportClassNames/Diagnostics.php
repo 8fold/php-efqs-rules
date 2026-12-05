@@ -26,11 +26,11 @@ final class Diagnostics
             self::diagnostic(20, 36, '\Eightfold\EfqsRules\PHPStanRuleMust'),
             self::diagnostic(24, 13, '\Eightfold\EfqsRules\PHPStanRuleMust'),
             self::diagnostic(27, 16, '\DateTime'),
-            self::diagnostic(30, 21, 'Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
-            self::diagnostic(33, 33, 'Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
+            self::diagnostic(30, 22, 'Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
+            self::diagnostic(33, 28, 'Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
             self::diagnostic(39, 32, '\PHPStan\Analyser\Scope'),
-            self::diagnostic(48, 42, 'Eightfold\EfqsRules\PHPStanRuleMust'),
-            self::diagnostic(50, 25, 'Eightfold\EfqsRules\PHPStanRuleMust'),
+            self::diagnostic(45, 41, 'Eightfold\EfqsRules\PHPStanRuleMust'),
+            self::diagnostic(47, 29, 'Eightfold\EfqsRules\PHPStanRuleMust'),
         ];
     }
 
