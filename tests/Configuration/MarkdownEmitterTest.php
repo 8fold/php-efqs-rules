@@ -150,6 +150,40 @@ final class MarkdownEmitterTest extends TestCase
     }
 
     #[Test]
+    public function rows_link_to_details_sections_only_when_the_heading_exists(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'efqs-readme-');
+        if ($path === false) {
+            self::fail('Unable to create a temporary README file.');
+        }
+        file_put_contents(
+            $path,
+            "# Package\n\n"
+                . "## Eightfold conventions\n\n<!-- @conventions:eightfold -->\n\n"
+                . "## Available conventions\n\n<!-- @conventions:available -->\n\n"
+                . "## Conventions under consideration\n\n<!-- @conventions:consideration -->\n\n"
+                . "## Implementation details\n\n"
+                . "### Logical operands MUST be in parentheses\n\nHand-written details.\n",
+        );
+
+        try {
+            $output = $this->render($path);
+
+            self::assertStringContainsString(
+                '](conventions/LogicalOperandsMustBeInParentheses/instructions.md)'
+                    . ' ([details](#logical-operands-must-be-in-parentheses))',
+                $output,
+            );
+            self::assertStringNotContainsString(
+                '([details](#magic-methods-must-not-be-called-directly))',
+                $output,
+            );
+        } finally {
+            unlink($path);
+        }
+    }
+
+    #[Test]
     public function rendering_is_idempotent(): void
     {
         $path = $this->writeReadme();

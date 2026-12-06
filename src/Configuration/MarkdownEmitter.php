@@ -28,6 +28,9 @@ final class MarkdownEmitter
 {
     private const string NOTICE = '<!-- This table is generated from analysis.php; do not edit. -->';
 
+    /** RFC-2119 modals stay uppercase when a nice name becomes a heading. */
+    private const array MODALS = ['must', 'should', 'shall', 'may'];
+
     /**
      * One marker comment per table; headings and copy around each marker are
      * hand-written in the READMEs.
@@ -89,7 +92,8 @@ final class MarkdownEmitter
             throw new RuntimeException('Unable to read README: ' . $readmePath);
         }
 
-        $tables = $this->partition($configuration['efqs'], $linkBase, $repositoryRoot);
+        $detailsAnchors = $this->detailsAnchors($readme, array_keys($configuration['efqs']));
+        $tables = $this->partition($configuration['efqs'], $linkBase, $repositoryRoot, $detailsAnchors);
         foreach (self::MARKERS as $key => $marker) {
             $readme = $this->splice($readme, $readmePath, $marker, $tables[$key]);
         }
@@ -132,11 +136,63 @@ final class MarkdownEmitter
     }
 
     /**
+     * Maps each convention ID to the in-page anchor of its implementation
+     * details section when the README carries the matching heading; a
+     * convention without a details section renders no parenthetical.
+     *
+     * @param list<string> $conventionIds
+     * @return array<string, string>
+     */
+    private function detailsAnchors(string $readme, array $conventionIds): array
+    {
+        $anchors = [];
+        foreach ($conventionIds as $conventionId) {
+            $heading = self::detailsHeading($conventionId);
+            if (preg_match('/^#{2,3} ' . preg_quote($heading, '/') . '$/m', $readme) === 1) {
+                $anchors[$conventionId] = str_replace(' ', '-', strtolower($heading));
+            }
+        }
+
+        return $anchors;
+    }
+
+    /**
+     * The heading a convention's implementation details section carries:
+     * the nice name sentence-cased, with RFC-2119 modals uppercased —
+     * "LogicalOperandsMustBeInParentheses" becomes
+     * "Logical operands MUST be in parentheses".
+     */
+    private static function detailsHeading(string $conventionId): string
+    {
+        $cased = [];
+        $afterModal = false;
+        foreach (explode(' ', ConventionArtifacts::niceName($conventionId)) as $index => $word) {
+            $lower = strtolower($word);
+            $modal = in_array($lower, self::MODALS, true);
+            if ($index === 0) {
+                $cased[] = ucfirst($lower);
+            } elseif ($modal || ($lower === 'not' && $afterModal)) {
+                $cased[] = strtoupper($lower);
+            } else {
+                $cased[] = $lower;
+            }
+            $afterModal = $modal;
+        }
+
+        return implode(' ', $cased);
+    }
+
+    /**
      * @param array<string, bool> $efqs
+     * @param array<string, string> $detailsAnchors
      * @return array<string, list<string>> table key => rendered row lines
      */
-    private function partition(array $efqs, string $linkBase, string $repositoryRoot): array
-    {
+    private function partition(
+        array $efqs,
+        string $linkBase,
+        string $repositoryRoot,
+        array $detailsAnchors = []
+    ): array {
         $tables = [
             'eightfold' => [],
             'available' => [],
@@ -162,6 +218,7 @@ final class MarkdownEmitter
                 $published,
                 $internal,
                 $linkBase,
+                $detailsAnchors[$conventionId] ?? null,
             );
 
             if ($active && $published) {
@@ -255,12 +312,17 @@ final class MarkdownEmitter
         bool $sniffExists,
         bool $published,
         bool $internal,
-        string $linkBase
+        string $linkBase,
+        ?string $detailsAnchor = null
     ): string {
         $name = ConventionArtifacts::niceName($conventionId);
         if ($published) {
             $name = '[' . $name . ']('
                 . $linkBase . '/' . ucfirst($conventionId) . '/instructions.md)';
+        }
+
+        if ($detailsAnchor !== null) {
+            $name .= ' ([details](#' . $detailsAnchor . '))';
         }
 
         $agent = 'unavailable';

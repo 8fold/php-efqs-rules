@@ -210,7 +210,7 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 | [Ternary Conditions Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryConditionsMustBeInParentheses/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Conditionals](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Switch Or Match](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInSwitchOrMatch/instructions.md) | available | true | true |
-| [Ternary Operators Must Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeNested/instructions.md) | available | true | true |
+| [Ternary Operators Must Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeNested/instructions.md) ([details](#ternary-operators-must-not-be-nested)) | available | true | true |
 
 ## Available conventions
 
