@@ -17,7 +17,9 @@ use RuntimeException;
  *     efqs: array<string, bool>,
  *     phpstan: array{
  *         core: array<string, bool>,
- *         strict: array<string, bool>
+ *         strict: array<string, bool>,
+ *         bleedingEdge?: bool,
+ *         featureToggles?: array<string, bool>
  *     },
  *     extensions: list<string>,
  *     disallowedCalls: array{
@@ -29,6 +31,9 @@ use RuntimeException;
  */
 final class NeonEmitter
 {
+    /** PHPStan's forward-looking ruleset; not an extension entry point. */
+    private const string BLEEDING_EDGE = 'vendor/phpstan/phpstan/conf/bleedingEdge.neon';
+
     /**
      * @param AnalysisConfig $configuration
      */
@@ -42,6 +47,9 @@ final class NeonEmitter
             ...$configuration['extensions'],
             ...$configuration['disallowedCalls']['presets'],
         ];
+        if (($configuration['phpstan']['bleedingEdge'] ?? false) === true) {
+            $includes[] = self::BLEEDING_EDGE;
+        }
         if ($includes !== []) {
             $lines[] = '';
             $lines[] = 'includes:';
@@ -59,6 +67,12 @@ final class NeonEmitter
 
         $lines = array_merge($lines, $this->renderMapEntries($configuration['phpstan']['core'], 1));
         $lines = array_merge($lines, $this->renderMap('strictRules', $configuration['phpstan']['strict'], 1));
+        if (array_key_exists('featureToggles', $configuration['phpstan'])) {
+            $lines = array_merge(
+                $lines,
+                $this->renderMap('featureToggles', $configuration['phpstan']['featureToggles'], 1),
+            );
+        }
         $lines = array_merge(
             $lines,
             $this->renderDisallowedFunctionCalls($configuration['disallowedCalls']['allow'], 1),

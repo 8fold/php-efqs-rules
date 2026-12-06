@@ -90,6 +90,35 @@ final class NeonEmitterTest extends TestCase
     }
 
     #[Test]
+    public function bleeding_edge_and_feature_toggles_are_opt_in(): void
+    {
+        $baseline = (new NeonEmitter())->render($this->configuration());
+        self::assertStringNotContainsString('bleedingEdge', $baseline);
+        self::assertStringNotContainsString('featureToggles', $baseline);
+
+        $withBoth = (new NeonEmitter())->render([
+            ...$this->configuration(),
+            'phpstan' => [
+                ...$this->configuration()['phpstan'],
+                'bleedingEdge' => true,
+                'featureToggles' => [
+                    'unusedVariable' => true,
+                    'internalTag' => false,
+                ],
+            ],
+        ]);
+
+        self::assertStringContainsString(
+            "    - vendor/phpstan/phpstan/conf/bleedingEdge.neon\n\nparameters:",
+            $withBoth,
+        );
+        self::assertStringContainsString(
+            "    featureToggles:\n        unusedVariable: true\n        internalTag: false",
+            $withBoth,
+        );
+    }
+
+    #[Test]
     public function disallowed_call_presets_and_path_allows_are_emitted(): void
     {
         $output = $this->renderWith([], [
