@@ -43,6 +43,30 @@ final class PHPStanRuleTest extends RuleTestCase
 
     #[Test]
     #[Group('phpstan')]
+    public function imported_aliased_and_fully_qualified_rationale_attributes_are_compliant(): void
+    {
+        foreach (
+            [
+                'use Eightfold\\EfqsContracts\\AbstractRationale; #[AbstractRationale("reason")] class User {}',
+                'use Eightfold\\EfqsContracts\\SubclassRationale as Reason; #[Reason("reason")] class User {}',
+                '#[\\Eightfold\\EfqsContracts\\SubclassRationale("reason")] class User {}',
+            ] as $source
+        ) {
+            $path = tempnam(sys_get_temp_dir(), 'efqs-standalone-');
+            if ($path === false || file_put_contents($path, "<?php\n{$source}\n") === false) {
+                throw new LogicException('Could not create a rationale fixture.');
+            }
+
+            try {
+                parent::analyse([$path], []);
+            } finally {
+                unlink($path);
+            }
+        }
+    }
+
+    #[Test]
+    #[Group('phpstan')]
     public function each_named_non_final_class_without_rationale_is_reported_as_ignorable(): void
     {
         $expected = [];
