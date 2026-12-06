@@ -7,6 +7,7 @@ namespace Eightfold\EfqsRules\Tests\AbstractClassesMustDeclareRationale;
 use Eightfold\EfqsContracts\AbstractRationale;
 
 // AbstractRationale is reserved for abstract extension points.
-#[AbstractRationale('This concrete class is not an extension point.')] class FrameworkExtensionPoint
+#[AbstractRationale('This concrete class is not an extension point.')]
+class FrameworkExtensionPoint
 {
 }

@@ -8,7 +8,8 @@ use stdClass;
 
 /**
  * The agreed diagnostics for the noncompliant fixtures, shared by every
- * analyzer test so the analyzers cannot drift apart.
+ * analyzer test so the analyzers cannot drift apart. PHPStan reports the
+ * attribute node's start line; PHPCS reports the class token's native line.
  */
 final class Diagnostics
 {
@@ -32,7 +33,7 @@ final class Diagnostics
     public static function misuseNoncompliant(): array
     {
         return [
-            self::diagnostic(10, 66, 'StandaloneUser', 'misuse'),
+            self::diagnostic(10, 1, 'StandaloneUser', 'misuse', 11),
         ];
     }
 
@@ -41,12 +42,16 @@ final class Diagnostics
         int $column,
         string $className,
         string $kind = 'missing',
+        ?int $phpcsLine = null,
     ): stdClass {
         $diagnostic = new stdClass();
         $diagnostic->line = $line;
         $diagnostic->column = $column;
         $diagnostic->className = $className;
         $diagnostic->kind = $kind;
+        if ($phpcsLine !== null) {
+            $diagnostic->phpcsLine = $phpcsLine;
+        }
 
         return $diagnostic;
     }

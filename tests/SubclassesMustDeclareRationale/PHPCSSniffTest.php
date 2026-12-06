@@ -82,8 +82,16 @@ final class PHPCSSniffTest extends TestCase
                 throw new LogicException('Diagnostics entries must carry integer line and column values.');
             }
 
+            $line = $diagnostic->line;
+            if (
+                property_exists($diagnostic, 'phpcsLine')
+                && is_int($diagnostic->phpcsLine)
+            ) {
+                $line = $diagnostic->phpcsLine;
+            }
+
             $expected[] = [
-                'line' => $diagnostic->line,
+                'line' => $line,
                 'column' => $diagnostic->column,
                 'message' => Message::combined($diagnostic),
                 'code' => self::CODE,
