@@ -14,6 +14,7 @@ use PHP_CodeSniffer\Util\Tokens;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 final class PHPCSSniffTest extends TestCase
 {
@@ -50,12 +51,12 @@ final class PHPCSSniffTest extends TestCase
             if (is_array($columns) === false) {
                 continue;
             }
-            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating PHPCS's line-to-column error matrix.
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating PHPCS's line-to-column error matrix. @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating line-to-column error matrix.)
             foreach ($columns as $column => $reports) {
                 if (is_array($reports) === false) {
                     continue;
                 }
-                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating reports per column.
+                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating reports per column. @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating reports per column.)
                 foreach ($reports as $report) {
                     if (is_array($report) === false) {
                         continue;

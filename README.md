@@ -129,6 +129,12 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS h
 
 PHPCS rulesets can also exclude the sniff; that configuration remains the consumer's responsibility.
 
+## Classes must be standalone
+
+`ClassesMustBeStandalone` reports concrete classes that are not final and concrete classes that extend another class. A class violating both requirements receives both diagnostics. Abstract classes are exempt when they comply with `AbstractClassesMustDeclareRationale`; interfaces, traits, enums, anonymous classes, and `#[\Attribute]` classes are outside the convention.
+
+This is a MUST convention and remains inactive until explicitly adopted in repository analysis. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: suppression annotations remain under the consumer's control unless the run disables annotations.
+
 ## Classes should be final
 
 `ClassesShouldBeFinal` reports the same named, concrete, non-final class declarations as `ClassesMustBeFinal`.
@@ -199,6 +205,7 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
+| [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
 | [Overridden Methods Must Declare Override](https://github.com/8fold/efqs-agents/blob/main/conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |

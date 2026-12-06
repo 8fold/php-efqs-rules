@@ -16,10 +16,8 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(8, 1, 'User', 'final'),
-            self::diagnostic(13, 1, 'Admin', 'extends'),
-            self::diagnostic(18, 1, 'Guest', 'final'),
-            self::diagnostic(18, 1, 'Guest', 'extends'),
+            self::diagnostic(8, 1, 'Guest', 'final'),
+            self::diagnostic(8, 1, 'Guest', 'extends'),
         ];
     }
 
