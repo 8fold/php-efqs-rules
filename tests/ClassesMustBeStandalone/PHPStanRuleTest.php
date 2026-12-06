@@ -32,6 +32,20 @@ final class PHPStanRuleTest extends RuleTestCase
 
     #[Test]
     #[Group('phpstan')]
+    public function out_of_scope_classes_have_no_diagnostics(): void
+    {
+        parent::analyse(
+            [
+                __DIR__ . '/AbstractOutsideScope.php',
+                __DIR__ . '/AbstractExtendsOutsideScope.php',
+                __DIR__ . '/AttributeDefinitionOutsideScope.php',
+            ],
+            [],
+        );
+    }
+
+    #[Test]
+    #[Group('phpstan')]
     public function each_violation_is_reported(): void
     {
         $expected = [];

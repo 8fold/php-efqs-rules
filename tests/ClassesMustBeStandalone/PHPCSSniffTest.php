@@ -33,6 +33,24 @@ final class PHPCSSniffTest extends TestCase
 
     #[Test]
     #[Group('phpcs')]
+    public function out_of_scope_classes_have_no_diagnostics(): void
+    {
+        foreach (
+            [
+                __DIR__ . '/AbstractOutsideScope.php',
+                __DIR__ . '/AbstractExtendsOutsideScope.php',
+                __DIR__ . '/AttributeDefinitionOutsideScope.php',
+            ] as $fixture
+        ) {
+            $file = self::process($fixture);
+
+            parent::assertSame([], $file->getErrors());
+            parent::assertSame([], $file->getWarnings());
+        }
+    }
+
+    #[Test]
+    #[Group('phpcs')]
     public function each_violation_is_reported_at_the_class_keyword(): void
     {
         $file = self::process(__DIR__ . '/Noncompliant.php');
