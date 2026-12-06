@@ -146,7 +146,7 @@ PHPCS rulesets can also exclude the sniff; that configuration remains the consum
 
 ## Classes must be standalone
 
-`ClassesMustBeStandalone` reports concrete classes that are not final and concrete classes that extend another class. A class violating both requirements receives both diagnostics. Abstract classes are exempt when they comply with `AbstractClassesMustDeclareRationale`; interfaces, traits, enums, anonymous classes, and `#[\Attribute]` classes are outside the convention.
+`ClassesMustBeStandalone` reports concrete classes that are not final and concrete classes that extend another class. A class violating both requirements receives both diagnostics. Abstract classes, interfaces, traits, enums, anonymous classes, and attribute definitions (classes carrying PHP's built-in `#[\Attribute]` marker) are outside the convention.
 
 This is a MUST convention and remains inactive until explicitly adopted in repository analysis. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: suppression annotations remain under the consumer's control unless the run disables annotations.
 
