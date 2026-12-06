@@ -55,6 +55,16 @@ final class PHPCSSniffTest extends TestCase
         parent::assertSame([], $guest->getWarnings());
     }
 
+    #[Test]
+    #[Group('phpcs')]
+    public function standalone_classes_with_subclass_rationale_are_reported(): void
+    {
+        $file = self::process(__DIR__ . '/MisuseNoncompliant.php');
+
+        parent::assertSame(self::expected(Diagnostics::misuseNoncompliant()), self::errors($file));
+        parent::assertSame([], $file->getWarnings());
+    }
+
     /**
      * @param list<stdClass> $diagnostics
      * @return list<array{line: int, column: int, message: string, code: string}>

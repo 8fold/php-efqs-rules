@@ -83,6 +83,29 @@ final class PHPStanRuleTest extends RuleTestCase
 
     #[Test]
     #[Group('phpstan')]
+    public function standalone_classes_with_subclass_rationale_are_reported(): void
+    {
+        $expected = [];
+        foreach (Diagnostics::misuseNoncompliant() as $diagnostic) {
+            if (
+                property_exists($diagnostic, 'line') === false
+                || is_int($diagnostic->line) === false
+            ) {
+                throw new LogicException('Diagnostics entries must carry an integer line.');
+            }
+
+            $expected[] = [
+                Message::main($diagnostic),
+                $diagnostic->line,
+                Message::help($diagnostic),
+            ];
+        }
+
+        parent::analyse([__DIR__ . '/MisuseNoncompliant.php'], $expected);
+    }
+
+    #[Test]
+    #[Group('phpstan')]
     public function diagnostics_cannot_be_ignored(): void
     {
         $errors = $this->gatherAnalyserErrors([__DIR__ . '/Parent.php', __DIR__ . '/Noncompliant.php']);

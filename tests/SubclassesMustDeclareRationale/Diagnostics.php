@@ -28,12 +28,25 @@ final class Diagnostics
         ];
     }
 
-    private static function diagnostic(int $line, int $column, string $className): stdClass
+    /** @return list<stdClass> */
+    public static function misuseNoncompliant(): array
     {
+        return [
+            self::diagnostic(11, 1, 'StandaloneUser', 'misuse'),
+        ];
+    }
+
+    private static function diagnostic(
+        int $line,
+        int $column,
+        string $className,
+        string $kind = 'missing',
+    ): stdClass {
         $diagnostic = new stdClass();
         $diagnostic->line = $line;
         $diagnostic->column = $column;
         $diagnostic->className = $className;
+        $diagnostic->kind = $kind;
 
         return $diagnostic;
     }
