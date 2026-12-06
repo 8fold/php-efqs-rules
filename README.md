@@ -133,6 +133,7 @@ We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com
 | [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) ([details](#classes-must-be-standalone)) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) ([details](#classes-should-be-final)) | available | available | available |
+| [Classes Should Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeStandalone/instructions.md) ([details](#classes-should-be-standalone)) | available | available | available |
 | [Overridden Methods Must Declare Override](https://github.com/8fold/efqs-agents/blob/main/conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
 | [Subclasses Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/SubclassesMustDeclareRationale/instructions.md) ([details](#subclasses-must-declare-rationale)) | available | available | available |
 
@@ -187,6 +188,20 @@ This is a MUST convention and remains inactive until explicitly adopted in repos
 `ClassesShouldBeFinal` reports the same named, concrete, non-final class declarations as `ClassesMustBeFinal`.
 
 This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS reports warnings. If both variants are enabled, `ClassesMustBeFinal` is authoritative and `ClassesShouldBeFinal` stays silent.
+
+### Classes SHOULD be standalone
+
+`ClassesShouldBeStandalone` reports named, concrete, non-final classes that do
+not carry either the `Eightfold\EfqsContracts\AbstractRationale` or
+`Eightfold\EfqsContracts\SubclassRationale` attribute. Abstract classes and
+classes carrying PHP's built-in `#[\Attribute]` marker are outside this
+convention. The existing rationale attributes are the compliance path; no
+additional attribute is required.
+
+This is a SHOULD convention and remains inactive until explicitly adopted in
+repository analysis. PHPStan diagnostics are ignorable, and PHPCS reports
+warnings. If `ClassesMustBeStandalone` is enabled, this advisory variant stays
+silent.
 
 ### Files MUST import class names
 

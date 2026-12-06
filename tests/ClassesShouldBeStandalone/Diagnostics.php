@@ -16,8 +16,8 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(7, 1, 'User'),
-            self::diagnostic(11, 1, 'AdminUser'),
+            self::diagnostic(8, 1, 'User'),
+            self::diagnostic(8, 1, 'AnotherUser'),
         ];
     }
 

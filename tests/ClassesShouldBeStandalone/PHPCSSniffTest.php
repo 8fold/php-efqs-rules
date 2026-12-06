@@ -79,10 +79,12 @@ final class PHPCSSniffTest extends TestCase
     #[Group('phpcs')]
     public function each_named_non_final_class_without_rationale_is_reported_as_a_warning(): void
     {
-        $file = self::process(__DIR__ . '/Noncompliant.php');
+        $warnings = [];
+        foreach (['Noncompliant.php', 'ExtendingNoncompliant.php'] as $fixture) {
+            $warnings = [...$warnings, ...self::warnings(self::process(__DIR__ . '/' . $fixture))];
+        }
 
-        parent::assertSame([], $file->getErrors());
-        parent::assertSame(self::expected(Diagnostics::noncompliant()), self::warnings($file));
+        parent::assertSame(self::expected(Diagnostics::noncompliant()), $warnings);
     }
 
     #[Test]

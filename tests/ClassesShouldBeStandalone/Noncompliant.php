@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\ClassesShouldBeStandalone;
 
+// Concrete classes without finality or a rationale are reported.
 class User
-{
-}
-
-// phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleClasses -- The fixture contains two independent noncompliant declarations.
-class AdminUser extends User
 {
 }
