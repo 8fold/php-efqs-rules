@@ -43,6 +43,7 @@ final class PHPStanRuleTest extends RuleTestCase
     #[Group('phpstan')]
     public function each_unrationalized_subclass_is_reported(): void
     {
+        /** @var list<array{0: string, 1: int, 2: string}> $expected */
         $expected = [];
         foreach (Diagnostics::noncompliant() as $diagnostic) {
             if (
@@ -52,16 +53,25 @@ final class PHPStanRuleTest extends RuleTestCase
                 throw new LogicException('Diagnostics entries must carry an integer line.');
             }
 
+            $line = $diagnostic->line;
             $expected[] = [
                 Message::main($diagnostic),
-                $diagnostic->line,
+                $line,
                 Message::help($diagnostic),
             ];
         }
 
         parent::analyse([__DIR__ . '/Parent.php', __DIR__ . '/Noncompliant.php'], $expected);
+        /** @var list<array{0: string, 1: int, 2: string}> $guestExpected */
         $guestExpected = [];
         foreach (Diagnostics::guestNoncompliant() as $diagnostic) {
+            if (
+                property_exists($diagnostic, 'line') === false
+                || is_int($diagnostic->line) === false
+            ) {
+                throw new LogicException('Diagnostics entries must carry an integer line.');
+            }
+
             $guestExpected[] = [
                 Message::main($diagnostic),
                 $diagnostic->line,

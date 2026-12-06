@@ -117,6 +117,21 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS h
 
 The analyzers resolve direct imports, aliases, and fully-qualified attribute names. The attribute is intentionally string-only; a consumer may define a string-backed enum or other structure without changing the convention.
 
+## Subclasses must declare rationale
+
+`SubclassesMustDeclareRationale` reports named classes that extend another class without the class-level `Eightfold\EfqsContracts\InheritanceRationale` attribute. Anonymous classes are exempt because they have no declaration name to which the attribute can attach:
+
+```php
+use Eightfold\EfqsContracts\InheritanceRationale;
+
+#[InheritanceRationale('Adds role-based permissions to User.')]
+class AdminUser extends User {}
+```
+
+This is a MUST convention and remains inactive until explicitly adopted in repository analysis. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: suppression annotations remain effective unless the consumer disables annotations for the run.
+
+The analyzers resolve direct imports, aliases, and fully-qualified attribute names. The attribute is intentionally string-only; a consumer may define a string-backed enum or other structure without changing the convention.
+
 ## Classes must be final
 
 `ClassesMustBeFinal` reports named, concrete, non-final class declarations. Abstract classes and anonymous classes are exempt because abstract final is contradictory and anonymous classes cannot be declared final. Interfaces, traits, and enums are outside the convention by construction.
@@ -209,6 +224,7 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
 | [Overridden Methods Must Declare Override](https://github.com/8fold/efqs-agents/blob/main/conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
+| [Subclasses Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/SubclassesMustDeclareRationale/instructions.md) | available | available | available |
 
 ## Conventions under consideration
 

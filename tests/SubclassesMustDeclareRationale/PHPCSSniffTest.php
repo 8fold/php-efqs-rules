@@ -14,6 +14,7 @@ use PHP_CodeSniffer\Util\Tokens;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 final class PHPCSSniffTest extends TestCase
 {
@@ -55,7 +56,8 @@ final class PHPCSSniffTest extends TestCase
     }
 
     /**
-     * @param list<array{line: int, column: int, message: mixed, code: mixed}> $expected
+     * @param list<stdClass> $diagnostics
+     * @return list<array{line: int, column: int, message: string, code: string}>
      */
     private static function expected(array $diagnostics): array
     {
@@ -91,12 +93,12 @@ final class PHPCSSniffTest extends TestCase
             if (is_array($columns) === false) {
                 continue;
             }
-            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating line to column error matrix.
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating line to column error matrix. @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating line to column error matrix.)
             foreach ($columns as $column => $reports) {
                 if (is_array($reports) === false) {
                     continue;
                 }
-                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating reports per column.
+                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating reports per column. @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating reports per column.)
                 foreach ($reports as $report) {
                     if (is_array($report) === false) {
                         continue;

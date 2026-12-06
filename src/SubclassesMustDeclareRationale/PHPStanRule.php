@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eightfold\EfqsRules\SubclassesMustDeclareRationale;
+
+use Eightfold\EfqsContracts\InheritanceRationale;
+use Eightfold\EfqsRules\PHPStanRuleMust;
+use PhpParser\Node;
+use PhpParser\Node\Stmt\Class_;
+use PHPStan\Analyser\Scope;
+use stdClass;
+
+/**
+ * @extends PHPStanRuleMust<Class_>
+ */
+final class PHPStanRule extends PHPStanRuleMust
+{
+    /** @return class-string<Class_> */
+    protected static function nodeType(): string
+    {
+        return Class_::class;
+    }
+
+    /**
+     * @param Class_ $node
+     * @return list<stdClass>
+     */
+    protected static function detect(Node $node, Scope $scope): array
+    {
+        if (
+            $node->isAnonymous()
+            || $node->name === null
+            || $node->extends === null
+            || self::hasRationale($node, $scope)
+        ) {
+            return [];
+        }
+
+        $diagnostic = new stdClass();
+        $diagnostic->line = $node->getStartLine();
+        $diagnostic->className = $node->name->toString();
+
+        return [$diagnostic];
+    }
+
+    protected static function main(stdClass $diagnostic): string
+    {
+        return Message::main($diagnostic);
+    }
+
+    protected static function help(stdClass $diagnostic): string
+    {
+        return Message::help($diagnostic);
+    }
+
+    private static function hasRationale(Class_ $class, Scope $scope): bool
+    {
+        foreach ($class->attrGroups as $group) {
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer scans class attributes, inner resolves each attribute. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer scans class attributes, inner resolves each attribute.)
+            foreach ($group->attrs as $attribute) {
+                if ($scope->resolveName($attribute->name) === InheritanceRationale::class) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+}
