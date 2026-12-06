@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\SubclassesMustDeclareRationale;
 
-use Eightfold\EfqsContracts\InheritanceRationale;
+use Eightfold\EfqsContracts\SubclassRationale;
 
-#[InheritanceRationale('Adds role-based permissions to User.')]
+#[SubclassRationale('Adds role-based permissions to User.')]
 class AdminUser extends User
 {
 }

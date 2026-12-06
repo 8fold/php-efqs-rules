@@ -22,7 +22,7 @@ final class Message
 
     public static function help(stdClass $diagnostic): string
     {
-        return 'Classes that extend another class MUST declare an InheritanceRationale attribute'
+        return 'Classes that extend another class MUST declare a SubclassRationale attribute'
             . ' explaining why inheritance is required instead of composition.';
     }
 

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\SubclassesMustDeclareRationale;
 
-use Eightfold\EfqsContracts\InheritanceRationale;
+use Eightfold\EfqsContracts\SubclassRationale;
 
-#[InheritanceRationale('Adds tenant scope to User.')]
+#[SubclassRationale('Adds tenant scope to User.')]
 class TenantUser extends User
 {
 }

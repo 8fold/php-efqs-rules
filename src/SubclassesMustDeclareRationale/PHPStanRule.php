@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\SubclassesMustDeclareRationale;
 
-use Eightfold\EfqsContracts\InheritanceRationale;
+use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\Class_;
@@ -59,7 +59,7 @@ final class PHPStanRule extends PHPStanRuleMust
         foreach ($class->attrGroups as $group) {
             // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer scans class attributes, inner resolves each attribute. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer scans class attributes, inner resolves each attribute.)
             foreach ($group->attrs as $attribute) {
-                if ($scope->resolveName($attribute->name) === InheritanceRationale::class) {
+                if ($scope->resolveName($attribute->name) === SubclassRationale::class) {
                     return true;
                 }
             }

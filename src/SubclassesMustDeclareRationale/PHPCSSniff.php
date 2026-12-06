@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\SubclassesMustDeclareRationale;
 
-use Eightfold\EfqsContracts\InheritanceRationale;
+use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsPHPCS\AttributeResolver;
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
@@ -36,7 +36,7 @@ final class PHPCSSniff implements Sniff
         if (
             $name === null
             || self::hasExtends($tokens, $stackPtr) === false
-            || AttributeResolver::hasAttribute($tokens, $stackPtr, InheritanceRationale::class)
+            || AttributeResolver::hasAttribute($tokens, $stackPtr, SubclassRationale::class)
         ) {
             return $stackPtr;
         }

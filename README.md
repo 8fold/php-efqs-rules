@@ -119,12 +119,12 @@ The analyzers resolve direct imports, aliases, and fully-qualified attribute nam
 
 ## Subclasses must declare rationale
 
-`SubclassesMustDeclareRationale` reports named classes that extend another class without the class-level `Eightfold\EfqsContracts\InheritanceRationale` attribute. Anonymous classes are exempt because they have no declaration name to which the attribute can attach:
+`SubclassesMustDeclareRationale` reports named classes that extend another class without the class-level `Eightfold\EfqsContracts\SubclassRationale` attribute. Anonymous classes are exempt because they have no declaration name to which the attribute can attach:
 
 ```php
-use Eightfold\EfqsContracts\InheritanceRationale;
+use Eightfold\EfqsContracts\SubclassRationale;
 
-#[InheritanceRationale('Adds role-based permissions to User.')]
+#[SubclassRationale('Adds role-based permissions to User.')]
 class AdminUser extends User {}
 ```
 
