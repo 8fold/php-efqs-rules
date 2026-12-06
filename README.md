@@ -64,7 +64,6 @@ parameters:
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) ([details](#abstract-classes-must-declare-rationale)) | available | true | true |
 | [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) ([details](#files-must-import-class-names)) | available | true | true |
 | [Files Must Not Group Imported Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Logical Operands Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/LogicalOperandsMustBeInParentheses/instructions.md) ([details](#logical-operands-must-be-in-parentheses)) | available | true | true |
@@ -129,6 +128,7 @@ We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
+| [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) ([details](#abstract-classes-must-declare-rationale)) | available | available | available |
 | [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) ([details](#classes-must-be-final)) | available | available | available |
 | [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) ([details](#classes-must-be-standalone)) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
