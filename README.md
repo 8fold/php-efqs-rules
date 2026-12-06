@@ -114,6 +114,46 @@ The generated configuration (phpstan.neon, phpcs.xml) ships with these phpstan-s
 | `reportNonIntStringArrayKey` | adopted |
 | `treatPhpDocTypesAsCertain` | pending |
 
+The configuration also enables PHPStan's bleedingEdge ruleset — rules that become defaults in the next PHPStan major — with each feature toggle enumerated so it can be triaged individually:
+
+<!-- @conventions:phpstan-toggles -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
+| Toggle | State |
+| :--- | :--- |
+| `assignToByRefForeachExpr` | adopted |
+| `backedEnumFromParameterType` | adopted |
+| `checkDateIntervalConstructor` | adopted |
+| `checkDynamicConstantNameValues` | pending |
+| `checkExtensionsForComparisonOperators` | pending |
+| `checkGenericIterableClasses` | pending |
+| `checkImportedClassNameCase` | adopted |
+| `checkNonStringableDynamicAccess` | adopted |
+| `checkParameterCastableToNumberFunctions` | adopted |
+| `checkPrintfParameterTypes` | adopted |
+| `closureSignaturesFromUsages` | adopted |
+| `curlSetOptArrayTypes` | pending |
+| `finiteTypesInHaystack` | adopted |
+| `internalTag` | pending |
+| `magicDirInInclude` | adopted |
+| `newOnNonObject` | adopted |
+| `newStaticInAbstractClassStaticMethod` | pending |
+| `rawMessageInBaseline` | pending |
+| `reportMethodPurityOverride` | adopted |
+| `reportNestedTooWideType` | pending |
+| `reportPreciseLineForUnusedFunctionParameter` | adopted |
+| `reportTooWideBool` | pending |
+| `reuseCollectedDataRuleErrors` | pending |
+| `sortWithoutEffect` | adopted |
+| `staticVariablesFromUsages` | pending |
+| `stricterFunctionMap` | adopted |
+| `switchConditionAlwaysFalse` | adopted |
+| `unnecessaryNullCoalesce` | adopted |
+| `unresolvedTemplateArguments` | adopted |
+| `unusedLabel` | adopted |
+| `unusedParameters` | adopted |
+| `unusedVariable` | adopted |
+
 ### PHPCS
 
 The `EfqsPHPCS` standard ships one sniff per convention, coded by category and convention (for example `EfqsPHPCS.Classes.SubclassesMustDeclareRationale`). After registering `installed_paths`, adopt the whole standard with `<rule ref="EfqsPHPCS"/>` or individual conventions by code; the whole-standard form also enables conventions 8fold itself leaves inactive, so piecemeal registration is the precise mirror of the active set.

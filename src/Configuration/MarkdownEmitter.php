@@ -50,7 +50,7 @@ final class MarkdownEmitter
      * to a phpstan config section; allRules is plumbing (the master switch),
      * not a toggle, and never renders.
      *
-     * @var array<string, array{marker: string, section: 'core'|'strict', label: string}>
+     * @var array<string, array{marker: string, section: 'core'|'strict'|'featureToggles', label: string}>
      */
     private const array ADOPTION_TABLES = [
         'phpstan-strict' => [
@@ -62,6 +62,11 @@ final class MarkdownEmitter
             'marker' => '<!-- @conventions:phpstan-core -->',
             'section' => 'core',
             'label' => 'Parameter',
+        ],
+        'phpstan-toggles' => [
+            'marker' => '<!-- @conventions:phpstan-toggles -->',
+            'section' => 'featureToggles',
+            'label' => 'Toggle',
         ],
     ];
 
