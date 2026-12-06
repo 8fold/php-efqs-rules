@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eightfold\EfqsRules\Tests\ClassesShouldBeStandalone;
+
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('Adds role-based behavior.')]
+class AdminUser extends ParentClass
+{
+}
