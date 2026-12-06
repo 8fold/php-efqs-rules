@@ -70,7 +70,7 @@ final class PHPCSSniff implements Sniff
     }
 
     /**
-     * @param list<array{code: int|string, content: string}> $tokens
+     * @param list<array{code: int|string, content: string, ...}> $tokens
      */
     private static function hasModifier(array $tokens, int $class, int $modifier): bool
     {
@@ -106,7 +106,7 @@ final class PHPCSSniff implements Sniff
     }
 
     /**
-     * @param list<array{code: int|string, content: string}> $tokens
+     * @param list<array{code: int|string, content: string, ...}> $tokens
      */
     private static function className(array $tokens, int $class): ?string
     {

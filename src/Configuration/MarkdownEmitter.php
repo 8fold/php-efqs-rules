@@ -19,7 +19,9 @@ use RuntimeException;
  *     efqs: array<string, bool>,
  *     phpstan?: array{
  *         core: array<string, bool>,
- *         strict: array<string, bool>
+ *         strict: array<string, bool>,
+ *         bleedingEdge?: bool,
+ *         featureToggles?: array<string, bool>
  *     },
  *     ...
  * }

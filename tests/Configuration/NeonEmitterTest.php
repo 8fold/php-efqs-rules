@@ -171,11 +171,13 @@ final class NeonEmitterTest extends TestCase
      *     paths: list<string>,
      *     excludePaths: list<string>,
      *     bootstrapFiles: list<string>,
-     *     ignoreErrors: list<array<string, string>>,
+     *     ignoreErrors: list<array{identifier: string, path: string}>,
      *     efqs: array<string, bool>,
      *     phpstan: array{
      *         core: array<string, bool>,
-     *         strict: array<string, bool>
+         *         strict: array<string, bool>,
+         *         bleedingEdge?: bool,
+         *         featureToggles?: array<string, bool>
      *     },
      *     extensions: list<string>,
      *     disallowedCalls: array{

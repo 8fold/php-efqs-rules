@@ -80,7 +80,7 @@ final class PHPCSSniff implements Sniff
      * The name belongs to a use statement only when `use` is the statement's
      * keyword; trait use sits inside a class-like scope and is not exempt.
      *
-     * @param list<array{code: int|string, conditions: array<int, int|string>}> $tokens
+     * @param list<array{code: int|string, conditions: array<int, int|string>, ...}> $tokens
      */
     private static function isImportUse(array $tokens, int $position): bool
     {

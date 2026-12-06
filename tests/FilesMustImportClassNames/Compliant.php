@@ -6,6 +6,7 @@ namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
 use Eightfold\EfqsContracts\AbstractRationale;
 use DateTime;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPCSSniff;
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PHPStan\Analyser\Scope;
@@ -23,7 +24,7 @@ abstract class CompliantExtension extends PHPStanRuleMust
 /**
  * A parameter type declaration (see the signature) uses the imported name.
  *
- * @return array{PHPStanRule, string, Scope, DateTime}
+ * @return array{PHPStanRule, string, Scope, DateTime, PHPCSSniff|null}
  */
 function compliantReferences(Scope $scope): array
 {
@@ -41,5 +42,5 @@ function compliantReferences(Scope $scope): array
     /** @var \Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPCSSniff|null */
     $sniff = null;
 
-    return [$rule, $identifier, $scope, $now];
+    return [$rule, $identifier, $scope, $now, $sniff];
 }

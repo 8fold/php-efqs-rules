@@ -112,6 +112,7 @@ The generated configuration (phpstan.neon, phpcs.xml) ships with these phpstan-s
 | `checkInternalClassCaseSensitivity` | adopted |
 | `checkMissingOverridePropertyAttribute` | adopted |
 | `reportNonIntStringArrayKey` | adopted |
+| `treatPhpDocTypesAsCertain` | pending |
 
 ### PHPCS
 

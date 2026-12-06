@@ -13,7 +13,7 @@ use RuntimeException;
  *     paths: list<string>,
  *     excludePaths: list<string>,
  *     bootstrapFiles: list<string>,
- *     ignoreErrors: list<array<string, string>>,
+ *     ignoreErrors: list<array{identifier: string, path: string}>,
  *     efqs: array<string, bool>,
  *     phpstan: array{
  *         core: array<string, bool>,
@@ -26,7 +26,7 @@ use RuntimeException;
  *         presets: list<string>,
  *         allow: array<string, list<string>>
  *     },
- *     phpcs?: array{files: list<string>}
+ *     phpcs?: array{files: list<string>, ...}
  * }
  */
 final class NeonEmitter
