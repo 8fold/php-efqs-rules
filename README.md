@@ -131,6 +131,7 @@ The configuration also enables PHPStan's bleedingEdge ruleset — rules that bec
 | `checkNonStringableDynamicAccess` | adopted |
 | `checkParameterCastableToNumberFunctions` | adopted |
 | `checkPrintfParameterTypes` | adopted |
+| `checkWholePhpVersionRange` | adopted |
 | `closureSignaturesFromUsages` | adopted |
 | `curlSetOptArrayTypes` | pending |
 | `finiteTypesInHaystack` | adopted |
@@ -139,6 +140,7 @@ The configuration also enables PHPStan's bleedingEdge ruleset — rules that bec
 | `newOnNonObject` | adopted |
 | `newStaticInAbstractClassStaticMethod` | pending |
 | `rawMessageInBaseline` | pending |
+| `replaceCountMismatch` | adopted |
 | `reportMethodPurityOverride` | adopted |
 | `reportNestedTooWideType` | pending |
 | `reportPreciseLineForUnusedFunctionParameter` | adopted |
