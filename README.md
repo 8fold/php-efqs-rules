@@ -122,7 +122,7 @@ The `EfqsPHPCS` standard ships one sniff per convention, coded by category and c
 
 We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaze/phpstan-disallowed-calls) (the loose, insecure, non-timing-safe, dangerous, and execution call presets); the allow-list lives in `analysis.php`.
 
-## Available conventions
+## Other available conventions
 
 <!-- @conventions:available -->
 <!-- This table is generated from analysis.php; do not edit. -->
