@@ -57,7 +57,25 @@ parameters:
 <exclude-pattern>*/tests/*/*Noncompliant.php</exclude-pattern>
 ```
 
-### Adopted third-party analyzer behavior
+## 8fold Conventions
+
+<!-- @conventions:eightfold -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
+| Convention | Agent | Style | Static analysis |
+| :--- | :--- | :--- | :--- |
+| [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) ([details](#abstract-classes-must-declare-rationale)) | available | true | true |
+| [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) ([details](#files-must-import-class-names)) | available | true | true |
+| [Files Must Not Group Imported Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
+| [Logical Operands Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/LogicalOperandsMustBeInParentheses/instructions.md) ([details](#logical-operands-must-be-in-parentheses)) | available | true | true |
+| [Loops Should Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/LoopsShouldNotBeNested/instructions.md) | available | true | true |
+| [Magic Methods Must Not Be Called Directly](https://github.com/8fold/efqs-agents/blob/main/conventions/MagicMethodsMustNotBeCalledDirectly/instructions.md) | available | true | true |
+| [Ternary Conditions Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryConditionsMustBeInParentheses/instructions.md) | available | true | true |
+| [Ternary Operators Must Not Be In Conditionals](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) ([details](#ternary-operators-must-not-be-in-conditionals)) | available | true | true |
+| [Ternary Operators Must Not Be In Switch Or Match](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInSwitchOrMatch/instructions.md) | available | true | true |
+| [Ternary Operators Must Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeNested/instructions.md) ([details](#ternary-operators-must-not-be-nested)) | available | true | true |
+
+### PHPStan
 
 The generated configuration (phpstan.neon, phpcs.xml) ships with these phpstan-strict-rules toggles and pinned PHPStan core parameters:
 
@@ -96,9 +114,38 @@ The generated configuration (phpstan.neon, phpcs.xml) ships with these phpstan-s
 | `checkMissingOverridePropertyAttribute` | adopted |
 | `reportNonIntStringArrayKey` | adopted |
 
+### PHPCS
+
+The `EfqsPHPCS` standard ships one sniff per convention, coded by category and convention (for example `EfqsPHPCS.Classes.SubclassesMustDeclareRationale`). After registering `installed_paths`, adopt the whole standard with `<rule ref="EfqsPHPCS"/>` or individual conventions by code; the whole-standard form also enables conventions 8fold itself leaves inactive, so piecemeal registration is the precise mirror of the active set.
+
+### Spaze disallowed function calls
+
 We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaze/phpstan-disallowed-calls) (the loose, insecure, non-timing-safe, dangerous, and execution call presets); the allow-list lives in `analysis.php`.
 
-## Abstract classes must declare rationale
+## Available conventions
+
+<!-- @conventions:available -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
+| Convention | Agent | Style | Static analysis |
+| :--- | :--- | :--- | :--- |
+| [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) ([details](#classes-must-be-final)) | available | available | available |
+| [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) ([details](#classes-must-be-standalone)) | available | available | available |
+| [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
+| [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) ([details](#classes-should-be-final)) | available | available | available |
+| [Overridden Methods Must Declare Override](https://github.com/8fold/efqs-agents/blob/main/conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
+| [Subclasses Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/SubclassesMustDeclareRationale/instructions.md) ([details](#subclasses-must-declare-rationale)) | available | available | available |
+
+## Conventions under consideration
+
+<!-- @conventions:consideration -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
+_None yet._
+
+## Implementation details
+
+### Abstract classes MUST declare rationale
 
 `AbstractClassesMustDeclareRationale` reports abstract classes that do not carry the `Eightfold\EfqsContracts\AbstractRationale` attribute. The attribute accepts one string rationale:
 
@@ -117,7 +164,55 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS h
 
 The analyzers resolve direct imports, aliases, and fully-qualified attribute names. The attribute is intentionally string-only; a consumer may define a string-backed enum or other structure without changing the convention.
 
-## Subclasses must declare rationale
+### Classes MUST be final
+
+`ClassesMustBeFinal` reports named, concrete, non-final class declarations. Abstract classes and anonymous classes are exempt because abstract final is contradictory and anonymous classes cannot be declared final. Interfaces, traits, and enums are outside the convention by construction.
+
+This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
+
+```xml
+<arg name="ignore-annotations"/>
+```
+
+PHPCS rulesets can also exclude the sniff; that configuration remains the consumer's responsibility.
+
+### Classes MUST be standalone
+
+`ClassesMustBeStandalone` reports concrete classes that are not final and concrete classes that extend another class. A class violating both requirements receives both diagnostics. Abstract classes, interfaces, traits, enums, anonymous classes, and attribute definitions (classes carrying PHP's built-in `#[\Attribute]` marker) are outside the convention.
+
+This is a MUST convention and remains inactive until explicitly adopted in repository analysis. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: suppression annotations remain under the consumer's control unless the run disables annotations.
+
+### Classes SHOULD be final
+
+`ClassesShouldBeFinal` reports the same named, concrete, non-final class declarations as `ClassesMustBeFinal`.
+
+This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS reports warnings. If both variants are enabled, `ClassesMustBeFinal` is authoritative and `ClassesShouldBeFinal` stays silent.
+
+### Files MUST import class names
+
+Qualified and fully qualified class names belong only in `use` declarations. Code bodies reference imported, unqualified names; docblocks and string literals are exempt. PHPStan checks the parser's qualified-name nodes, while PHPCS checks its qualified-name tokens, so the two analyzers independently preserve the same placement rule.
+
+This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS suppression comments remain effective unless the consumer disables annotations for the run:
+
+```xml
+<arg name="ignore-annotations"/>
+```
+
+### Logical operands MUST be in parentheses
+
+`LogicalOperandsMustBeInParentheses` has a convention-local detector shared by PHPStan and PHPCS. The detector parses PHP expressions and checks the original tokens for parentheses around mixed logical operands and `instanceof` operands. It returns raw diagnostics; neither analyzer needs the other's run or report.
+
+The [PHPStan adapter](src/LogicalOperandsMustBeInParentheses/PHPStanRule.php) reports a main message, source line, separate help, and diagnostic identifier. The [PHPCS adapter](src/LogicalOperandsMustBeInParentheses/PHPCSSniff.php) reports the combined message and tip, source line and column, and diagnostic code. Each analyzer retains its own configuration.
+
+This is a MUST convention, so its diagnostics cannot be suppressed. PHPStan reports them as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
+
+```xml
+<arg name="ignore-annotations"/>
+```
+
+PHPCS rulesets can also exclude the sniff; that configuration remains the consumer's responsibility.
+
+### Subclasses MUST declare rationale
 
 `SubclassesMustDeclareRationale` reports named classes that extend another class without the class-level `Eightfold\EfqsContracts\SubclassRationale` attribute. Anonymous classes are exempt because they have no declaration name to which the attribute can attach:
 
@@ -132,59 +227,11 @@ This is a MUST convention and remains inactive until explicitly adopted in repos
 
 The analyzers resolve direct imports, aliases, and fully-qualified attribute names. The attribute is intentionally string-only; a consumer may define a string-backed enum or other structure without changing the convention.
 
-## Classes must be final
-
-`ClassesMustBeFinal` reports named, concrete, non-final class declarations. Abstract classes and anonymous classes are exempt because abstract final is contradictory and anonymous classes cannot be declared final. Interfaces, traits, and enums are outside the convention by construction.
-
-This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
-
-```xml
-<arg name="ignore-annotations"/>
-```
-
-PHPCS rulesets can also exclude the sniff; that configuration remains the consumer's responsibility.
-
-## Classes must be standalone
-
-`ClassesMustBeStandalone` reports concrete classes that are not final and concrete classes that extend another class. A class violating both requirements receives both diagnostics. Abstract classes, interfaces, traits, enums, anonymous classes, and attribute definitions (classes carrying PHP's built-in `#[\Attribute]` marker) are outside the convention.
-
-This is a MUST convention and remains inactive until explicitly adopted in repository analysis. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: suppression annotations remain under the consumer's control unless the run disables annotations.
-
-## Classes should be final
-
-`ClassesShouldBeFinal` reports the same named, concrete, non-final class declarations as `ClassesMustBeFinal`.
-
-This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS reports warnings. If both variants are enabled, `ClassesMustBeFinal` is authoritative and `ClassesShouldBeFinal` stays silent.
-
-## Logical operand grouping
-
-`LogicalOperandsMustBeInParentheses` has a convention-local detector shared by PHPStan and PHPCS. The detector parses PHP expressions and checks the original tokens for parentheses around mixed logical operands and `instanceof` operands. It returns raw diagnostics; neither analyzer needs the other's run or report.
-
-The [PHPStan adapter](src/LogicalOperandsMustBeInParentheses/PHPStanRule.php) reports a main message, source line, separate help, and diagnostic identifier. The [PHPCS adapter](src/LogicalOperandsMustBeInParentheses/PHPCSSniff.php) reports the combined message and tip, source line and column, and diagnostic code. Each analyzer retains its own configuration.
-
-This is a MUST convention, so its diagnostics cannot be suppressed. PHPStan reports them as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
-
-```xml
-<arg name="ignore-annotations"/>
-```
-
-PHPCS rulesets can also exclude the sniff; that configuration remains the consumer's responsibility.
-
-## Files must import class names
-
-Qualified and fully qualified class names belong only in `use` declarations. Code bodies reference imported, unqualified names; docblocks and string literals are exempt. PHPStan checks the parser's qualified-name nodes, while PHPCS checks its qualified-name tokens, so the two analyzers independently preserve the same placement rule.
-
-This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS suppression comments remain effective unless the consumer disables annotations for the run:
-
-```xml
-<arg name="ignore-annotations"/>
-```
-
-## Ternary operators in conditionals
+### Ternary operators MUST NOT be in conditionals
 
 `TernaryOperatorsMustNotBeInConditionals` keeps full and shorthand ternaries out of `if`, `elseif`, `while`, `do…while`, and `for` conditions. Ternaries nested inside ternary conditions are included; `switch` and `match` subjects are excluded. Extract the ternary result into a named variable before testing it.
 
-## Ternary operators MUST NOT be nested
+### Ternary operators MUST NOT be nested
 
 `TernaryOperatorsMustNotBeNested` prohibits full and shorthand ternaries nested in another ternary's condition, then branch, or else branch. Formatting does not change the result. Extract the inner result to a named variable, or use `match (true)` for visible multi-way selection.
 
@@ -193,44 +240,5 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS s
 ```xml
 <arg name="ignore-annotations"/>
 ```
-
-## Eightfold conventions
-
-<!-- @conventions:eightfold -->
-<!-- This table is generated from analysis.php; do not edit. -->
-
-| Convention | Agent | Style | Static analysis |
-| :--- | :--- | :--- | :--- |
-| [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
-| [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) | available | true | true |
-| [Files Must Not Group Imported Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
-| [Logical Operands Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/LogicalOperandsMustBeInParentheses/instructions.md) | available | true | true |
-| [Loops Should Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/LoopsShouldNotBeNested/instructions.md) | available | true | true |
-| [Magic Methods Must Not Be Called Directly](https://github.com/8fold/efqs-agents/blob/main/conventions/MagicMethodsMustNotBeCalledDirectly/instructions.md) | available | true | true |
-| [Ternary Conditions Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryConditionsMustBeInParentheses/instructions.md) | available | true | true |
-| [Ternary Operators Must Not Be In Conditionals](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) | available | true | true |
-| [Ternary Operators Must Not Be In Switch Or Match](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInSwitchOrMatch/instructions.md) | available | true | true |
-| [Ternary Operators Must Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeNested/instructions.md) ([details](#ternary-operators-must-not-be-nested)) | available | true | true |
-
-## Available conventions
-
-<!-- @conventions:available -->
-<!-- This table is generated from analysis.php; do not edit. -->
-
-| Convention | Agent | Style | Static analysis |
-| :--- | :--- | :--- | :--- |
-| [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
-| [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) | available | available | available |
-| [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
-| [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
-| [Overridden Methods Must Declare Override](https://github.com/8fold/efqs-agents/blob/main/conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
-| [Subclasses Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/SubclassesMustDeclareRationale/instructions.md) | available | available | available |
-
-## Conventions under consideration
-
-<!-- @conventions:consideration -->
-<!-- This table is generated from analysis.php; do not edit. -->
-
-_None yet._
 
 ---
