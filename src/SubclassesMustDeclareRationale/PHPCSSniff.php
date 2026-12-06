@@ -33,16 +33,27 @@ final class PHPCSSniff implements Sniff
         $tokens = $phpcsFile->getTokens();
 
         $name = self::className($tokens, $stackPtr);
-        if (
-            $name === null
-            || self::hasExtends($tokens, $stackPtr) === false
-            || AttributeResolver::hasAttribute($tokens, $stackPtr, SubclassRationale::class)
-        ) {
+        if ($name === null) {
+            return $stackPtr;
+        }
+
+        $hasExtends = self::hasExtends($tokens, $stackPtr);
+        $hasRationale = AttributeResolver::hasAttribute($tokens, $stackPtr, SubclassRationale::class);
+        if ($hasExtends) {
+            if ($hasRationale) {
+                return $stackPtr;
+            }
+
+            $kind = 'missing';
+        } elseif ($hasRationale) {
+            $kind = 'misuse';
+        } else {
             return $stackPtr;
         }
 
         $diagnostic = new stdClass();
         $diagnostic->className = $name;
+        $diagnostic->kind = $kind;
 
         $phpcsFile->addError(
             Message::combined($diagnostic),

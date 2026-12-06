@@ -37,11 +37,20 @@ final class PHPCSSniff implements Sniff
         /** @var list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens */
         $tokens = $phpcsFile->getTokens();
 
-        if (
-            self::isAbstract($tokens, $stackPtr) === false
-            || AttributeResolver::hasAttribute($tokens, $stackPtr, AbstractRationale::class)
-            || AttributeResolver::hasAttribute($tokens, $stackPtr, Attribute::class)
-        ) {
+        $isAbstract = self::isAbstract($tokens, $stackPtr);
+        $hasRationale = AttributeResolver::hasAttribute($tokens, $stackPtr, AbstractRationale::class);
+        if ($isAbstract) {
+            if (
+                $hasRationale
+                || AttributeResolver::hasAttribute($tokens, $stackPtr, Attribute::class)
+            ) {
+                return $stackPtr;
+            }
+
+            $kind = 'missing';
+        } elseif ($hasRationale) {
+            $kind = 'misuse';
+        } else {
             return $stackPtr;
         }
 
@@ -52,6 +61,7 @@ final class PHPCSSniff implements Sniff
 
         $diagnostic = new stdClass();
         $diagnostic->className = $name;
+        $diagnostic->kind = $kind;
 
         $phpcsFile->addError(
             Message::combined($diagnostic),

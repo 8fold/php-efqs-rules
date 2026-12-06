@@ -32,7 +32,7 @@ final class Diagnostics
     public static function misuseNoncompliant(): array
     {
         return [
-            self::diagnostic(11, 1, 'FrameworkExtensionPoint', 'misuse'),
+            self::diagnostic(10, 72, 'FrameworkExtensionPoint', 'misuse'),
         ];
     }
 

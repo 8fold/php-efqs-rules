@@ -33,18 +33,27 @@ final class PHPStanRule extends PHPStanRuleMust
      */
     protected static function detect(Node $node, Scope $scope): array
     {
-        if (
-            $node->isAbstract() === false
-            || $node->name === null
-            || AttributeClass::isDecorated($node, $scope)
-            || self::hasRationale($node, $scope) === true
-        ) {
+        if ($node->name === null) {
+            return [];
+        }
+
+        $hasRationale = self::hasRationale($node, $scope);
+        if ($node->isAbstract()) {
+            if (AttributeClass::isDecorated($node, $scope) || $hasRationale) {
+                return [];
+            }
+
+            $kind = 'missing';
+        } elseif ($hasRationale) {
+            $kind = 'misuse';
+        } else {
             return [];
         }
 
         $diagnostic = new stdClass();
         $diagnostic->line = $node->getStartLine();
         $diagnostic->className = $node->name->toString();
+        $diagnostic->kind = $kind;
 
         return [$diagnostic];
     }

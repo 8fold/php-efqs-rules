@@ -17,11 +17,26 @@ final class Message
             return '';
         }
 
+        if (
+            property_exists($diagnostic, 'kind')
+            && $diagnostic->kind === 'misuse'
+        ) {
+            return "Remove SubclassRationale from the non-subclass: `{$diagnostic->className}`,"
+                . ' or add an extends clause.';
+        }
+
         return "Declare the rationale for the subclass: `{$diagnostic->className}`.";
     }
 
     public static function help(stdClass $diagnostic): string
     {
+        if (
+            property_exists($diagnostic, 'kind')
+            && $diagnostic->kind === 'misuse'
+        ) {
+            return 'SubclassRationale MUST only decorate classes that extend another class.';
+        }
+
         return 'Classes that extend another class MUST declare a SubclassRationale attribute'
             . ' explaining why inheritance is required instead of composition.';
     }

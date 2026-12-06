@@ -32,7 +32,7 @@ final class Diagnostics
     public static function misuseNoncompliant(): array
     {
         return [
-            self::diagnostic(11, 1, 'StandaloneUser', 'misuse'),
+            self::diagnostic(10, 66, 'StandaloneUser', 'misuse'),
         ];
     }
 
