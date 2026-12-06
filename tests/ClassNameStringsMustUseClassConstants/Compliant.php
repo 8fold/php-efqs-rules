@@ -24,4 +24,10 @@ final class Compliant
     {
         return $className;
     }
+
+    /** @return list<string> */
+    public static function names(): array
+    {
+        return [self::RULE, self::DATE, self::BASE, self::TEXT, self::MISSING];
+    }
 }

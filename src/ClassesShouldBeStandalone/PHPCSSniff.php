@@ -8,6 +8,7 @@ use Attribute;
 use Eightfold\EfqsContracts\AbstractRationale;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsPHPCS\AttributeResolver;
+use Eightfold\EfqsPHPCS\Sniffs\Classes\ClassesMustBeStandaloneSniff;
 use LogicException;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
@@ -22,7 +23,7 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
  */
 final class PHPCSSniff implements Sniff
 {
-    private const string MUST_SNIFF = 'Eightfold\\EfqsPHPCS\\Sniffs\\Classes\\ClassesMustBeStandaloneSniff';
+    private const string MUST_SNIFF = ClassesMustBeStandaloneSniff::class;
 
     private const string CODE = 'Diagnostic';
 

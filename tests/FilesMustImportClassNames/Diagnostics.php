@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
+use DateTime;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule as LogicalRule;
+use Eightfold\EfqsRules\PHPStanRuleMust;
+use PHPStan\Analyser\Scope;
 use stdClass;
 
 /**
@@ -20,17 +24,17 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(11, 17, '\Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
-            self::diagnostic(14, 19, '\Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
-            self::diagnostic(17, 32, '\Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
-            self::diagnostic(20, 36, '\Eightfold\EfqsRules\PHPStanRuleMust'),
-            self::diagnostic(24, 13, '\Eightfold\EfqsRules\PHPStanRuleMust'),
-            self::diagnostic(27, 16, '\DateTime'),
-            self::diagnostic(30, 22, 'Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
-            self::diagnostic(33, 28, 'Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
-            self::diagnostic(39, 32, '\PHPStan\Analyser\Scope'),
-            self::diagnostic(45, 41, 'Eightfold\EfqsRules\PHPStanRuleMust'),
-            self::diagnostic(47, 29, 'Eightfold\EfqsRules\PHPStanRuleMust'),
+            self::diagnostic(11, 17, '\\' . LogicalRule::class),
+            self::diagnostic(14, 19, '\\' . LogicalRule::class),
+            self::diagnostic(17, 32, '\\' . LogicalRule::class),
+            self::diagnostic(20, 36, '\\' . PHPStanRuleMust::class),
+            self::diagnostic(24, 13, '\\' . PHPStanRuleMust::class),
+            self::diagnostic(27, 16, '\\' . DateTime::class),
+            self::diagnostic(30, 22, LogicalRule::class),
+            self::diagnostic(33, 28, LogicalRule::class),
+            self::diagnostic(39, 32, '\\' . Scope::class),
+            self::diagnostic(45, 41, PHPStanRuleMust::class),
+            self::diagnostic(47, 29, PHPStanRuleMust::class),
         ];
     }
 

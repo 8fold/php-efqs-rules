@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\ClassNameStringsMustUseClassConstants;
 
+use DateTime;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule as LogicalRule;
+use Eightfold\EfqsRules\PHPStanRuleMust;
 use stdClass;
 
 /**
@@ -20,10 +23,10 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(14, 42, 'Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule'),
-            self::diagnostic(17, 42, '\DateTime'),
-            self::diagnostic(25, 13, 'Eightfold\EfqsRules\PHPStanRuleMust'),
-            self::diagnostic(26, 13, '\DateTime'),
+            self::diagnostic(14, 33, LogicalRule::class),
+            self::diagnostic(17, 33, '\\' . DateTime::class),
+            self::diagnostic(23, 13, PHPStanRuleMust::class),
+            self::diagnostic(24, 13, '\\' . DateTime::class),
         ];
     }
 

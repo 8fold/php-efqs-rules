@@ -14,6 +14,7 @@ use PHP_CodeSniffer\Util\Tokens;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 final class PHPCSSniffTest extends TestCase
 {

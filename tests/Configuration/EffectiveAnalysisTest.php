@@ -40,6 +40,7 @@ final class EffectiveAnalysisTest extends TestCase
         self::assertContains('class.nameCase', $identifiers);
         self::assertContains('efqs.filesMustImportClassNames', $identifiers);
         self::assertContains('efqs.filesMustNotGroupImportedClassNames', $identifiers);
+        self::assertContains('efqs.classNameStringsMustUseClassConstants', $identifiers);
         self::assertContains('efqs.logicalOperandsMustBeInParentheses', $identifiers);
         self::assertContains('equal.notAllowed', $identifiers);
         self::assertContains('notEqual.notAllowed', $identifiers);
@@ -130,6 +131,8 @@ final class EffectiveAnalysisTest extends TestCase
         }
 
         $scratch = new \STDCLASS();
+
+        $classNameString = 'Eightfold\EfqsRules\PHPStanRuleMust';
 
         function probeEnabledOverwrite(): void
         {
