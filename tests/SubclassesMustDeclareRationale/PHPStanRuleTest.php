@@ -34,6 +34,7 @@ final class PHPStanRuleTest extends RuleTestCase
                 __DIR__ . '/AliasCompliant.php',
                 __DIR__ . '/FullyQualifiedCompliant.php',
                 __DIR__ . '/AnonymousCompliant.php',
+                __DIR__ . '/AbstractOutsideScope.php',
             ],
             [],
         );

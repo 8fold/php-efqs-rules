@@ -28,7 +28,11 @@ final class PHPStanRule extends PHPStanRuleMust
      */
     protected static function detect(Node $node, Scope $scope): array
     {
-        if ($node->isAnonymous() || $node->name === null) {
+        if (
+            $node->isAnonymous()
+            || $node->isAbstract()
+            || $node->name === null
+        ) {
             return [];
         }
 

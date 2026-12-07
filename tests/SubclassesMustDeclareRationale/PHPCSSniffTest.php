@@ -30,6 +30,7 @@ final class PHPCSSniffTest extends TestCase
         $alias = self::process(__DIR__ . '/AliasCompliant.php');
         $fullyQualified = self::process(__DIR__ . '/FullyQualifiedCompliant.php');
         $anonymous = self::process(__DIR__ . '/AnonymousCompliant.php');
+        $abstract = self::process(__DIR__ . '/AbstractOutsideScope.php');
 
         parent::assertSame([], $compliant->getErrors());
         parent::assertSame([], $compliant->getWarnings());
@@ -39,6 +40,8 @@ final class PHPCSSniffTest extends TestCase
         parent::assertSame([], $fullyQualified->getWarnings());
         parent::assertSame([], $anonymous->getErrors());
         parent::assertSame([], $anonymous->getWarnings());
+        parent::assertSame([], $abstract->getErrors());
+        parent::assertSame([], $abstract->getWarnings());
     }
 
     #[Test]

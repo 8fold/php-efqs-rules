@@ -33,7 +33,7 @@ final class PHPCSSniff implements Sniff
         $tokens = $phpcsFile->getTokens();
 
         $name = self::className($tokens, $stackPtr);
-        if ($name === null) {
+        if ($name === null || self::isAbstract($tokens, $stackPtr)) {
             return $stackPtr;
         }
 
@@ -62,6 +62,45 @@ final class PHPCSSniff implements Sniff
         );
 
         return $stackPtr;
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, ...}> $tokens
+     */
+    /**
+     * @param list<array{code: int|string, content: string, ...}> $tokens
+     */
+    private static function isAbstract(array $tokens, int $class): bool
+    {
+        for ($position = $class - 1; $position >= 0; --$position) {
+            $code = $tokens[$position]['code'];
+            if (in_array($code, Tokens::$emptyTokens, true)) {
+                continue;
+            }
+
+            if ($code === T_ABSTRACT) {
+                return true;
+            }
+
+            if (
+                in_array(
+                    $code,
+                    [
+                        T_OPEN_TAG,
+                        T_OPEN_TAG_WITH_ECHO,
+                        T_CLOSE_TAG,
+                        T_SEMICOLON,
+                        T_OPEN_CURLY_BRACKET,
+                        T_CLOSE_CURLY_BRACKET,
+                    ],
+                    true
+                )
+            ) {
+                return false;
+            }
+        }
+
+        return false;
     }
 
     /**

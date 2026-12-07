@@ -273,7 +273,7 @@ PHPCS rulesets can also exclude the sniff; that configuration remains the consum
 
 ### Subclasses MUST declare rationale
 
-`SubclassesMustDeclareRationale` reports named classes that extend another class without the class-level `Eightfold\EfqsContracts\SubclassRationale` attribute. Anonymous classes are exempt because they have no declaration name to which the attribute can attach:
+`SubclassesMustDeclareRationale` reports named, concrete classes that extend another class without the class-level `Eightfold\EfqsContracts\SubclassRationale` attribute. Abstract classes are outside the convention; anonymous classes are exempt because they have no declaration name to which the attribute can attach:
 
 ```php
 use Eightfold\EfqsContracts\SubclassRationale;

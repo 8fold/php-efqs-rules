@@ -37,7 +37,7 @@ final class Message
             return 'SubclassRationale MUST only decorate classes that extend another class.';
         }
 
-        return 'Classes that extend another class MUST declare a SubclassRationale attribute'
+        return 'Concrete classes that extend another class MUST declare a SubclassRationale attribute'
             . ' explaining why inheritance is required instead of composition.';
     }
 
