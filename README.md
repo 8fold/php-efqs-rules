@@ -65,11 +65,13 @@ parameters:
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | [Class Name Strings Must Use Class Constants](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassNameStringsMustUseClassConstants/instructions.md) | available | true | true |
+| [Classes Should Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeStandalone/instructions.md) ([details](#classes-should-be-standalone)) | available | true | true |
 | [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) ([details](#files-must-import-class-names)) | available | true | true |
 | [Files Must Not Group Imported Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Logical Operands Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/LogicalOperandsMustBeInParentheses/instructions.md) ([details](#logical-operands-must-be-in-parentheses)) | available | true | true |
 | [Loops Should Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/LoopsShouldNotBeNested/instructions.md) | available | true | true |
 | [Magic Methods Must Not Be Called Directly](https://github.com/8fold/efqs-agents/blob/main/conventions/MagicMethodsMustNotBeCalledDirectly/instructions.md) | available | true | true |
+| [Subclasses Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/SubclassesMustDeclareRationale/instructions.md) ([details](#subclasses-must-declare-rationale)) | available | true | true |
 | [Ternary Conditions Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryConditionsMustBeInParentheses/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Conditionals](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) ([details](#ternary-operators-must-not-be-in-conditionals)) | available | true | true |
 | [Ternary Operators Must Not Be In Switch Or Match](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInSwitchOrMatch/instructions.md) | available | true | true |
@@ -177,9 +179,7 @@ We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com
 | [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) ([details](#classes-must-be-standalone)) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) ([details](#classes-should-be-final)) | available | available | available |
-| [Classes Should Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeStandalone/instructions.md) ([details](#classes-should-be-standalone)) | available | available | available |
 | [Overridden Methods Must Declare Override](https://github.com/8fold/efqs-agents/blob/main/conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
-| [Subclasses Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/SubclassesMustDeclareRationale/instructions.md) ([details](#subclasses-must-declare-rationale)) | available | available | available |
 
 ## Conventions under consideration
 
