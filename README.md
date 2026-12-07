@@ -235,16 +235,9 @@ This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS report
 
 ### Classes SHOULD be standalone
 
-`ClassesShouldBeStandalone` reports named, concrete, non-final classes that do
-not carry the `Eightfold\EfqsContracts\SubclassRationale` attribute. Abstract
-classes and classes carrying PHP's built-in `#[\Attribute]` marker are outside
-this convention; a concrete class is never an extension point. The rationale
-attribute is the compliance path; no additional attribute is required.
+`ClassesShouldBeStandalone` reports named, concrete, non-final classes that do not carry the `Eightfold\EfqsContracts\SubclassRationale` attribute. Abstract classes and classes carrying PHP's built-in `#[\Attribute]` marker are outside this convention; a concrete class is never an extension point. The rationale attribute is the compliance path; no additional attribute is required.
 
-This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS reports
-warnings. If `ClassesMustBeStandalone` is enabled, this advisory variant stays
-silent; when `SubclassesMustDeclareRationale` is enabled, this advisory also
-stays silent on extending classes — the MUST convention owns that demand.
+This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS reports warnings. If `ClassesMustBeStandalone` is enabled, this advisory variant stays silent; when `SubclassesMustDeclareRationale` is enabled, this advisory also stays silent on extending classes — the MUST convention owns that demand.
 
 ### Files MUST import class names
 
