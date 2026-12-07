@@ -8,7 +8,9 @@ use Eightfold\EfqsRules\Configuration\ConfigurationLoader;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use Eightfold\EfqsContracts\SubclassRationale;
 
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class ConfigurationLoaderTest extends TestCase
 {
     #[Test]

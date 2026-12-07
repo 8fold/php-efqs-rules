@@ -8,6 +8,7 @@ use Eightfold\EfqsRules\Configuration\MarkdownEmitter;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use Eightfold\EfqsContracts\SubclassRationale;
 
 /**
  * Pins the conventions-table projection against the live repository: the
@@ -15,6 +16,7 @@ use RuntimeException;
  * trees, so a convention changing state (for example the Files* pair gaining
  * published manifests) intentionally updates these expectations.
  */
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class MarkdownEmitterTest extends TestCase
 {
     /** @var array<string, bool> deliberately interleaved to prove table grouping */

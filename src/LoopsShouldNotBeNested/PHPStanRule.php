@@ -19,6 +19,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use RuntimeException;
 use stdClass;
+use Eightfold\EfqsContracts\SubclassRationale;
 
 /**
  * Detection is AST-based: each loop is reported once when it is entered under
@@ -26,6 +27,7 @@ use stdClass;
  *
  * @extends PHPStanRuleShould<FileNode>
  */
+#[SubclassRationale('Extends the shared analyzer base that owns diagnostic emission.')]
 final class PHPStanRule extends PHPStanRuleShould
 {
     /** @return class-string<FileNode> */

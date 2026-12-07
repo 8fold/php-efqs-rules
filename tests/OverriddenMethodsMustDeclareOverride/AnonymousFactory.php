@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride\Noncompliant;
 
-class AnonymousFactory
+final class AnonymousFactory
 {
     // Anonymous classes are still classes and their concrete overrides are checked.
     public function create(): object

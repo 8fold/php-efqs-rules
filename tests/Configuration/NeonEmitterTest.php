@@ -7,7 +7,9 @@ namespace Eightfold\EfqsRules\Tests\Configuration;
 use Eightfold\EfqsRules\Configuration\NeonEmitter;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Eightfold\EfqsContracts\SubclassRationale;
 
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class NeonEmitterTest extends TestCase
 {
     #[Test]

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\ClassesShouldBeStandalone;
 
+use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\ClassesShouldBeStandalone\Message;
 use Eightfold\EfqsRules\ClassesShouldBeStandalone\PHPStanRule;
 use LogicException;
@@ -14,6 +15,7 @@ use PHPUnit\Framework\Attributes\Test;
 /**
  * @extends RuleTestCase<PHPStanRule>
  */
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class PHPStanRuleTest extends RuleTestCase
 {
     private const string IDENTIFIER = 'efqs.classesShouldBeStandalone';

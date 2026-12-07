@@ -11,10 +11,12 @@ use PhpParser\Node;
 use PhpParser\Node\Stmt\Class_;
 use PHPStan\Analyser\Scope;
 use stdClass;
+use Eightfold\EfqsContracts\SubclassRationale;
 
 /**
  * @extends PHPStanRuleMust<Class_>
  */
+#[SubclassRationale('Extends the shared analyzer base that owns diagnostic emission.')]
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<Class_> */

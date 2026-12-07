@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\ClassesShouldBeStandalone;
 
+use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\ClassesShouldBeStandalone\Message;
 use LogicException;
 use PHP_CodeSniffer\Config;
@@ -17,6 +18,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class PHPCSSniffTest extends TestCase
 {
     private const string SNIFF = 'EfqsPHPCS.Classes.ClassesShouldBeStandalone';

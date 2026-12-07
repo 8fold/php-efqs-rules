@@ -15,6 +15,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use RuntimeException;
 use stdClass;
+use Eightfold\EfqsContracts\SubclassRationale;
 
 /**
  * Detection is AST-based: each Ternary node's condition is grouped only when a
@@ -24,6 +25,7 @@ use stdClass;
  *
  * @extends PHPStanRuleMust<FileNode>
  */
+#[SubclassRationale('Extends the shared analyzer base that owns diagnostic emission.')]
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<FileNode> */

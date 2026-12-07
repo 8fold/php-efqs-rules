@@ -11,10 +11,12 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use PHPStan\Reflection\ReflectionProvider;
 use stdClass;
+use Eightfold\EfqsContracts\SubclassRationale;
 
 /**
  * @extends PHPStanRuleMust<FileNode>
  */
+#[SubclassRationale('Extends the shared analyzer base that owns diagnostic emission.')]
 final class PHPStanRule extends PHPStanRuleMust
 {
     private static ?ReflectionProvider $reflectionProvider = null;

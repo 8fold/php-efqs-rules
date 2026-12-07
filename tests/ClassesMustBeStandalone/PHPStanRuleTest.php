@@ -10,10 +10,12 @@ use LogicException;
 use PHPStan\Testing\RuleTestCase;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
+use Eightfold\EfqsContracts\SubclassRationale;
 
 /**
  * @extends RuleTestCase<PHPStanRule>
  */
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class PHPStanRuleTest extends RuleTestCase
 {
     private const string IDENTIFIER = 'efqs.classesMustBeStandalone';

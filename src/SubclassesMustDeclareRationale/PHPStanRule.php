@@ -14,6 +14,7 @@ use stdClass;
 /**
  * @extends PHPStanRuleMust<Class_>
  */
+#[SubclassRationale('Extends the shared analyzer base that owns diagnostic emission.')]
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<Class_> */

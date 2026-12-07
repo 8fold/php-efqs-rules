@@ -6,6 +6,7 @@ namespace Eightfold\EfqsRules\Tests\Configuration;
 
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Eightfold\EfqsContracts\SubclassRationale;
 
 /**
  * Behavioral guard for phpstan.neon: the checks we believe are enabled must
@@ -21,6 +22,7 @@ use PHPUnit\Framework\TestCase;
  * move its identifiers from DISABLED_IDENTIFIERS to the enabled probe and
  * its expectation list.
  */
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class EffectiveAnalysisTest extends TestCase
 {
     /** @var list<string> every identifier emitted by phpstan-strict-rules */

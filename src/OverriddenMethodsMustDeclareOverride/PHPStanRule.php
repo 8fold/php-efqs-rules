@@ -11,10 +11,12 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\ClassReflection;
 use PHPStan\TrinaryLogic;
 use stdClass;
+use Eightfold\EfqsContracts\SubclassRationale;
 
 /**
  * @extends PHPStanRuleMust<ClassMethod>
  */
+#[SubclassRationale('Extends the shared analyzer base that owns diagnostic emission.')]
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<ClassMethod> */

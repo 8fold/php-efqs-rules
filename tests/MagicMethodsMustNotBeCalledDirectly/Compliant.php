@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\MagicMethodsMustNotBeCalledDirectly;
 
-class CompliantMagicMethodsTarget
+final class CompliantMagicMethodsTarget
 {
     public mixed $property = null;
 

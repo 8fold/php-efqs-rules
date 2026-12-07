@@ -16,7 +16,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Eightfold\EfqsContracts\SubclassRationale;
 
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class PHPCSSniffTest extends TestCase
 {
     private const string SNIFF = 'EfqsPHPCS.Classes.ClassesShouldBeFinal';
