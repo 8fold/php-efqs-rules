@@ -106,6 +106,41 @@ final class PHPCSSniffTest extends TestCase
         parent::assertCount(1, self::errors($file));
     }
 
+    #[Test]
+    #[Group('phpcs')]
+    public function should_variant_is_silent_on_extends_when_subclass_must_is_active(): void
+    {
+        [$ruleset, $config] = self::configuration(
+            'EfqsPHPCS.Classes.SubclassesMustDeclareRationale,EfqsPHPCS.Classes.ClassesShouldBeStandalone'
+        );
+        $file = new DummyFile('<?php class User {} class Admin extends User {}', $ruleset, $config);
+        $file->process();
+
+        // The extending class belongs to the subclass MUST; the standalone
+        // class without extends remains this convention's subject.
+        $errors = self::errors($file);
+        parent::assertCount(1, $errors);
+        $errorMessage = $errors[0]['message'] ?? null;
+        parent::assertIsString($errorMessage);
+        parent::assertStringContainsString('`Admin`', $errorMessage);
+        $warnings = self::warnings($file);
+        parent::assertCount(1, $warnings);
+        $warningMessage = $warnings[0]['message'] ?? null;
+        parent::assertIsString($warningMessage);
+        parent::assertStringContainsString('`User`', $warningMessage);
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    public function should_variant_reports_extends_when_subclass_must_is_inactive(): void
+    {
+        [$ruleset, $config] = self::configuration(self::SNIFF);
+        $file = new DummyFile('<?php class User {} class Admin extends User {}', $ruleset, $config);
+        $file->process();
+
+        parent::assertCount(2, self::warnings($file));
+    }
+
     /**
      * @return list<array{line: int, column: int, message: mixed, code: mixed}>
      */

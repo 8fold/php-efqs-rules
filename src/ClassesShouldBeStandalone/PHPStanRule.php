@@ -7,6 +7,7 @@ namespace Eightfold\EfqsRules\ClassesShouldBeStandalone;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\AttributeClass;
 use Eightfold\EfqsRules\ClassesMustBeStandalone\PHPStanRule as MustRule;
+use Eightfold\EfqsRules\SubclassesMustDeclareRationale\PHPStanRule as SubclassMustRule;
 use Eightfold\EfqsRules\PHPStanRuleShould;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\Class_;
@@ -39,6 +40,10 @@ final class PHPStanRule extends PHPStanRuleShould
             || AttributeClass::isDecorated($node, $scope)
             || self::hasRationale($node, $scope)
             || self::mustVariantIsActive()
+            || (
+                $node->extends !== null
+                && self::subclassMustVariantIsActive()
+            )
         ) {
             return [];
         }
@@ -78,5 +83,15 @@ final class PHPStanRule extends PHPStanRuleShould
     private static function mustVariantIsActive(): bool
     {
         return self::siblingRuleIsActive(MustRule::class);
+    }
+
+    /**
+     * An extending class without its rationale is the subclass MUST
+     * convention's diagnostic; this advisory convention stays silent on it
+     * when that sibling is active.
+     */
+    private static function subclassMustVariantIsActive(): bool
+    {
+        return self::siblingRuleIsActive(SubclassMustRule::class);
     }
 }

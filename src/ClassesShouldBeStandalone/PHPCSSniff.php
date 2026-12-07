@@ -8,6 +8,7 @@ use Attribute;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsPHPCS\AttributeResolver;
 use Eightfold\EfqsPHPCS\Sniffs\Classes\ClassesMustBeStandaloneSniff;
+use Eightfold\EfqsPHPCS\Sniffs\Classes\SubclassesMustDeclareRationaleSniff;
 use LogicException;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
@@ -23,6 +24,8 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
 final class PHPCSSniff implements Sniff
 {
     private const string MUST_SNIFF = ClassesMustBeStandaloneSniff::class;
+
+    private const string SUBCLASS_MUST_SNIFF = SubclassesMustDeclareRationaleSniff::class;
 
     private const string CODE = 'Diagnostic';
 
@@ -48,6 +51,10 @@ final class PHPCSSniff implements Sniff
             || AttributeResolver::hasAttribute($tokens, $stackPtr, Attribute::class)
             || AttributeResolver::hasAttribute($tokens, $stackPtr, SubclassRationale::class)
             || isset($phpcsFile->ruleset->sniffs[self::MUST_SNIFF])
+            || (
+                self::hasExtends($tokens, $stackPtr)
+                && isset($phpcsFile->ruleset->sniffs[self::SUBCLASS_MUST_SNIFF])
+            )
         ) {
             return $stackPtr;
         }
@@ -98,6 +105,29 @@ final class PHPCSSniff implements Sniff
                     true
                 )
             ) {
+                return false;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, ...}> $tokens
+     */
+    private static function hasExtends(array $tokens, int $class): bool
+    {
+        for ($position = $class + 1, $count = count($tokens); $position < $count; ++$position) {
+            $code = $tokens[$position]['code'];
+            if (in_array($code, Tokens::$emptyTokens, true)) {
+                continue;
+            }
+
+            if ($code === T_EXTENDS) {
+                return true;
+            }
+
+            if (in_array($code, [T_OPEN_CURLY_BRACKET, T_SEMICOLON], true)) {
                 return false;
             }
         }

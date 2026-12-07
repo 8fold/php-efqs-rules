@@ -241,10 +241,10 @@ classes and classes carrying PHP's built-in `#[\Attribute]` marker are outside
 this convention; a concrete class is never an extension point. The rationale
 attribute is the compliance path; no additional attribute is required.
 
-This is a SHOULD convention and remains inactive until explicitly adopted in
-repository analysis. PHPStan diagnostics are ignorable, and PHPCS reports
+This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS reports
 warnings. If `ClassesMustBeStandalone` is enabled, this advisory variant stays
-silent.
+silent; when `SubclassesMustDeclareRationale` is enabled, this advisory also
+stays silent on extending classes — the MUST convention owns that demand.
 
 ### Files MUST import class names
 
