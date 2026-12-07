@@ -22,8 +22,8 @@ final class Message
 
     public static function help(stdClass $diagnostic): string
     {
-        return 'Classes SHOULD be standalone; add an AbstractRationale or SubclassRationale attribute'
-            . ' when the non-final declaration is intentional. This diagnostic can be suppressed when justified.';
+        return 'Classes SHOULD be standalone; add a SubclassRationale attribute'
+            . ' when the class extends another by design. This diagnostic can be suppressed when justified.';
     }
 
     public static function combined(stdClass $diagnostic): string

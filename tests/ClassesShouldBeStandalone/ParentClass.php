@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\ClassesShouldBeStandalone;
 
-use Eightfold\EfqsContracts\SubclassRationale;
-
-#[SubclassRationale('Provides the base implementation for the fixture child.')]
-class ParentClass
+// The fixture parent is abstract: extension points declare themselves
+// with the keyword, not an attribute.
+abstract class ParentClass
 {
 }

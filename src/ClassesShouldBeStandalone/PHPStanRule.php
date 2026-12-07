@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ClassesShouldBeStandalone;
 
-use Eightfold\EfqsContracts\AbstractRationale;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\AttributeClass;
 use Eightfold\EfqsRules\ClassesMustBeStandalone\PHPStanRule as MustRule;
@@ -66,7 +65,7 @@ final class PHPStanRule extends PHPStanRuleShould
             // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer scans class attributes, inner resolves each attribute. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer scans class attributes, inner resolves each attribute.)
             foreach ($group->attrs as $attribute) {
                 $name = $scope->resolveName($attribute->name);
-                if (in_array($name, [AbstractRationale::class, SubclassRationale::class], true)) {
+                if ($name === SubclassRationale::class) {
                     return true;
                 }
             }

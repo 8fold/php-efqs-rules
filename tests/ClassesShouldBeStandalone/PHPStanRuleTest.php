@@ -30,8 +30,6 @@ final class PHPStanRuleTest extends RuleTestCase
         parent::analyse(
             [
                 __DIR__ . '/Compliant.php',
-                __DIR__ . '/AttributeCompliant.php',
-                __DIR__ . '/RationaleCompliant.php',
                 __DIR__ . '/ParentClass.php',
                 __DIR__ . '/SubclassRationaleCompliant.php',
                 __DIR__ . '/AbstractOutsideScope.php',
@@ -47,9 +45,14 @@ final class PHPStanRuleTest extends RuleTestCase
     {
         foreach (
             [
-                'use Eightfold\\EfqsContracts\\AbstractRationale; #[AbstractRationale("reason")] class User {}',
-                'use Eightfold\\EfqsContracts\\SubclassRationale as Reason; #[Reason("reason")] class User {}',
-                '#[\\Eightfold\\EfqsContracts\\SubclassRationale("reason")] class User {}',
+                'abstract class User {}' . "\n"
+                    . 'use Eightfold\\EfqsContracts\\SubclassRationale;' . "\n"
+                    . '#[SubclassRationale("reason")] class Admin extends User {}',
+                'abstract class User {}' . "\n"
+                    . 'use Eightfold\\EfqsContracts\\SubclassRationale as Reason;' . "\n"
+                    . '#[Reason("reason")] class Admin extends User {}',
+                'abstract class User {}' . "\n"
+                    . '#[\\Eightfold\\EfqsContracts\\SubclassRationale("reason")] class Admin extends User {}',
             ] as $source
         ) {
             $path = tempnam(sys_get_temp_dir(), 'efqs-standalone-');

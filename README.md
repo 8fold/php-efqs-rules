@@ -236,11 +236,10 @@ This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS report
 ### Classes SHOULD be standalone
 
 `ClassesShouldBeStandalone` reports named, concrete, non-final classes that do
-not carry either the `Eightfold\EfqsContracts\AbstractRationale` or
-`Eightfold\EfqsContracts\SubclassRationale` attribute. Abstract classes and
-classes carrying PHP's built-in `#[\Attribute]` marker are outside this
-convention. The existing rationale attributes are the compliance path; no
-additional attribute is required.
+not carry the `Eightfold\EfqsContracts\SubclassRationale` attribute. Abstract
+classes and classes carrying PHP's built-in `#[\Attribute]` marker are outside
+this convention; a concrete class is never an extension point. The rationale
+attribute is the compliance path; no additional attribute is required.
 
 This is a SHOULD convention and remains inactive until explicitly adopted in
 repository analysis. PHPStan diagnostics are ignorable, and PHPCS reports

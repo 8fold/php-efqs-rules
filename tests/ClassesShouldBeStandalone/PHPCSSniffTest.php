@@ -30,8 +30,6 @@ final class PHPCSSniffTest extends TestCase
         foreach (
             [
                 'Compliant.php',
-                'AttributeCompliant.php',
-                'RationaleCompliant.php',
                 'ParentClass.php',
                 'SubclassRationaleCompliant.php',
                 'AbstractOutsideScope.php',
@@ -63,14 +61,19 @@ final class PHPCSSniffTest extends TestCase
     public static function rationaleNameCases(): array
     {
         return [
-            'imported abstract rationale' => [
-                'use Eightfold\EfqsContracts\AbstractRationale; #[AbstractRationale("reason")] class User {}',
+            'imported subclass rationale' => [
+                'use Eightfold\EfqsContracts\SubclassRationale;' . "\n"
+                    . 'abstract class User {}' . "\n"
+                    . '#[SubclassRationale("reason")] class Admin extends User {}',
             ],
             'aliased subclass rationale' => [
-                'use Eightfold\EfqsContracts\SubclassRationale as Reason; #[Reason("reason")] class User {}',
+                'use Eightfold\EfqsContracts\SubclassRationale as Reason;' . "\n"
+                    . 'abstract class User {}' . "\n"
+                    . '#[Reason("reason")] class Admin extends User {}',
             ],
-            'fully qualified abstract rationale' => [
-                '#[\\Eightfold\\EfqsContracts\\AbstractRationale("reason")] class User {}',
+            'fully qualified subclass rationale' => [
+                'abstract class User {}' . "\n"
+                    . '#[\\Eightfold\\EfqsContracts\\SubclassRationale("reason")] class Admin extends User {}',
             ],
         ];
     }

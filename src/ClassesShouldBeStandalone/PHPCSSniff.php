@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\ClassesShouldBeStandalone;
 
 use Attribute;
-use Eightfold\EfqsContracts\AbstractRationale;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsPHPCS\AttributeResolver;
 use Eightfold\EfqsPHPCS\Sniffs\Classes\ClassesMustBeStandaloneSniff;
@@ -47,7 +46,6 @@ final class PHPCSSniff implements Sniff
             self::hasModifier($tokens, $stackPtr, T_FINAL)
             || self::hasModifier($tokens, $stackPtr, T_ABSTRACT)
             || AttributeResolver::hasAttribute($tokens, $stackPtr, Attribute::class)
-            || AttributeResolver::hasAttribute($tokens, $stackPtr, AbstractRationale::class)
             || AttributeResolver::hasAttribute($tokens, $stackPtr, SubclassRationale::class)
             || isset($phpcsFile->ruleset->sniffs[self::MUST_SNIFF])
         ) {
