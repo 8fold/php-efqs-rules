@@ -105,18 +105,44 @@ final class PHPCSSniff implements Sniff
     private static function isDoWhileTail(array $tokens, int $position): bool
     {
         $previous = self::previousMeaningful($tokens, $position - 1);
-        if ($previous === null || $tokens[$previous]['code'] !== T_CLOSE_CURLY_BRACKET) {
+        if ($previous === null) {
             return false;
         }
 
-        $opener = $tokens[$previous]['scope_opener'] ?? null;
-        if (is_int($opener) === false) {
-            return false;
+        if ($tokens[$previous]['code'] === T_CLOSE_CURLY_BRACKET) {
+            $opener = $tokens[$previous]['scope_opener'] ?? null;
+            if (is_int($opener) === false) {
+                return false;
+            }
+
+            $do = self::previousMeaningful($tokens, $opener - 1);
+
+            return $do !== null && $tokens[$do]['code'] === T_DO;
         }
 
-        $do = self::previousMeaningful($tokens, $opener - 1);
+        $depth = 0;
+        for ($cursor = $previous; $cursor >= 0; --$cursor) {
+            $code = $tokens[$cursor]['code'];
+            if (in_array($code, [T_CLOSE_PARENTHESIS, T_CLOSE_SQUARE_BRACKET, T_CLOSE_CURLY_BRACKET], true)) {
+                ++$depth;
+                continue;
+            }
+            if (in_array($code, [T_OPEN_PARENTHESIS, T_OPEN_SQUARE_BRACKET, T_OPEN_CURLY_BRACKET], true)) {
+                --$depth;
+                continue;
+            }
+            if ($depth !== 0) {
+                continue;
+            }
+            if ($code === T_DO) {
+                return true;
+            }
+            if ($cursor !== $previous && $code === T_SEMICOLON) {
+                return false;
+            }
+        }
 
-        return $do !== null && $tokens[$do]['code'] === T_DO;
+        return false;
     }
 
     /**

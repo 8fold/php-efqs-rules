@@ -35,4 +35,10 @@ function compliantLoopHeaders(array $values): void
     } while (
         false
     );
+
+    // phpcs:ignore Generic.ControlStructures.InlineControlStructure.NotAllowed -- Unbraced parity case.
+    do array_pop($values);
+    while (
+        count($values) > 0
+    );
 }
