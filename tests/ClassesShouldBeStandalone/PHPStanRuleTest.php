@@ -103,14 +103,11 @@ final class PHPStanRuleTest extends RuleTestCase
     public function each_diagnostic_uses_the_convention_identifier(): void
     {
         $identifiers = [];
-        foreach (
-            $this->gatherAnalyserErrors(
-                [
-                    __DIR__ . '/Noncompliant.php',
-                    __DIR__ . '/ExtendingNoncompliant.php',
-                ]
-            ) as $error
-        ) {
+        $errors = $this->gatherAnalyserErrors([
+            __DIR__ . '/Noncompliant.php',
+            __DIR__ . '/ExtendingNoncompliant.php',
+        ]);
+        foreach ($errors as $error) {
             $identifiers[] = $error->getIdentifier();
             parent::assertTrue($error->canBeIgnored());
         }

@@ -84,11 +84,8 @@ final class PHPStanRule extends PHPStanRuleMust
         string $methodName,
         Scope $scope,
     ): bool {
-        for (
-            $ancestor = $classReflection->getParentClass();
-            $ancestor !== null;
-            $ancestor = $ancestor->getParentClass()
-        ) {
+        $parent = $classReflection->getParentClass();
+        for ($ancestor = $parent; $ancestor !== null; $ancestor = $ancestor->getParentClass()) {
             if ($ancestor->hasMethod($methodName) === false) {
                 continue;
             }

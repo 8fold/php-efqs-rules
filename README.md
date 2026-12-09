@@ -69,6 +69,7 @@ parameters:
 | [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) ([details](#files-must-import-class-names)) | available | true | true |
 | [Files Must Not Group Imported Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Logical Operands Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/LogicalOperandsMustBeInParentheses/instructions.md) ([details](#logical-operands-must-be-in-parentheses)) | available | true | true |
+| [Loops Must Be Declared On One Line](https://github.com/8fold/efqs-agents/blob/main/conventions/LoopsMustBeDeclaredOnOneLine/instructions.md) | available | true | true |
 | [Loops Must Iterate Named Expressions](https://github.com/8fold/efqs-agents/blob/main/conventions/LoopsMustIterateNamedExpressions/instructions.md) | available | true | true |
 | [Loops Should Not Be Declared Inside Closures](https://github.com/8fold/efqs-agents/blob/main/conventions/LoopsShouldNotBeDeclaredInsideClosures/instructions.md) | available | true | true |
 | [Loops Should Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/LoopsShouldNotBeNested/instructions.md) | available | true | true |
@@ -181,7 +182,6 @@ We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com
 | [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) ([details](#classes-must-be-standalone)) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) ([details](#classes-should-be-final)) | available | available | available |
-| [Loops Must Be Declared On One Line](https://github.com/8fold/efqs-agents/blob/main/conventions/LoopsMustBeDeclaredOnOneLine/instructions.md) | available | available | available |
 | [Overridden Methods Must Declare Override](https://github.com/8fold/efqs-agents/blob/main/conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
 
 ## Conventions under consideration
