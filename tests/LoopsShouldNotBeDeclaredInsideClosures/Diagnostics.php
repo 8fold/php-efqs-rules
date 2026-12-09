@@ -21,10 +21,10 @@ final class Diagnostics
     {
         return [
             self::diagnostic(11, 9, 'foreach'),
-            self::diagnostic(16, 9, 'for'),
-            self::diagnostic(21, 9, 'while'),
-            self::diagnostic(26, 9, 'do'),
-            self::diagnostic(32, 9, 'foreach'),
+            self::diagnostic(15, 9, 'for'),
+            self::diagnostic(19, 9, 'while'),
+            self::diagnostic(23, 9, 'do'),
+            self::diagnostic(29, 9, 'foreach'),
         ];
     }
 

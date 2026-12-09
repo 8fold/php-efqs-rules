@@ -4,9 +4,15 @@ declare(strict_types=1);
 
 /**
  * @param list<int> $values
+ * @return list<int>
  */
 function compliantCallableIteration(array $values): array
 {
+    $namedFunctionLoop = 0;
+    foreach ($values as $value) { // Named function body: only closure bodies are in scope.
+        $namedFunctionLoop += $value;
+    }
+
     $mapped = array_map(
         static fn (int $value): int => $value * 2,
         $values,
@@ -23,5 +29,5 @@ function compliantCallableIteration(array $values): array
         }
     };
 
-    return [...$mapped, ...$filtered, ...$generator()];
+    return [...$mapped, ...$filtered, ...$generator(), $namedFunctionLoop];
 }

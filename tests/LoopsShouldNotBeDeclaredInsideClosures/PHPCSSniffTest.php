@@ -78,12 +78,12 @@ final class PHPCSSniffTest extends TestCase
             if (is_array($columns) === false) {
                 continue;
             }
-            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeDeclaredInsideClosures.Diagnostic -- Iterating line→column warning matrix. @phpstan-ignore efqs.loopsShouldNotBeDeclaredInsideClosures (Iterating line→column warning matrix.)
+            // @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating nested warning matrix levels.)
             foreach ($columns as $column => $reports) {
                 if (is_array($reports) === false) {
                     continue;
                 }
-                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeDeclaredInsideClosures.Diagnostic -- Iterating reports per column. @phpstan-ignore efqs.loopsShouldNotBeDeclaredInsideClosures (Iterating reports per column.)
+                // @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating nested warning matrix levels.)
                 foreach ($reports as $report) {
                     if (is_array($report) === false) {
                         continue;
