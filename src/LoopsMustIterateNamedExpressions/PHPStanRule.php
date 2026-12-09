@@ -127,7 +127,8 @@ final class PHPStanRule extends PHPStanRuleMust
         }
 
         if ($node instanceof For_) {
-            foreach ([$node->init, $node->cond, $node->loop] as $expressions) {
+            $headerExpressionLists = [$node->init, $node->cond, $node->loop];
+            foreach ($headerExpressionLists as $expressions) {
                 // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Inspecting each for-header expression list. @phpstan-ignore efqs.loopsShouldNotBeNested (Inspecting each for-header expression list.)
                 foreach ($expressions as $expression) {
                     if ($expression instanceof Array_) {

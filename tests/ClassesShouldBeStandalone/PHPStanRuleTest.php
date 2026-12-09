@@ -45,18 +45,17 @@ final class PHPStanRuleTest extends RuleTestCase
     #[Group('phpstan')]
     public function imported_aliased_and_fully_qualified_rationale_attributes_are_compliant(): void
     {
-        foreach (
-            [
-                'abstract class User {}' . "\n"
-                    . 'use Eightfold\\EfqsContracts\\SubclassRationale;' . "\n"
-                    . '#[SubclassRationale("reason")] class Admin extends User {}',
-                'abstract class User {}' . "\n"
-                    . 'use Eightfold\\EfqsContracts\\SubclassRationale as Reason;' . "\n"
-                    . '#[Reason("reason")] class Admin extends User {}',
-                'abstract class User {}' . "\n"
-                    . '#[\\Eightfold\\EfqsContracts\\SubclassRationale("reason")] class Admin extends User {}',
-            ] as $source
-        ) {
+        $sources = [
+            'abstract class User {}' . "\n"
+                . 'use Eightfold\\EfqsContracts\\SubclassRationale;' . "\n"
+                . '#[SubclassRationale("reason")] class Admin extends User {}',
+            'abstract class User {}' . "\n"
+                . 'use Eightfold\\EfqsContracts\\SubclassRationale as Reason;' . "\n"
+                . '#[Reason("reason")] class Admin extends User {}',
+            'abstract class User {}' . "\n"
+                . '#[\\Eightfold\\EfqsContracts\\SubclassRationale("reason")] class Admin extends User {}',
+        ];
+        foreach ($sources as $source) {
             $path = tempnam(sys_get_temp_dir(), 'efqs-standalone-');
             if ($path === false || file_put_contents($path, "<?php\n{$source}\n") === false) {
                 throw new LogicException('Could not create a rationale fixture.');

@@ -62,34 +62,57 @@ final class PHPStanRule extends PHPStanRuleMust
                 continue;
             }
 
-            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer finds conditions, inner walks operands. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer finds conditions, inner walks operands.)
-            foreach ([$binaryOp->left, $binaryOp->right] as $operand) {
-                $operator = self::operator($operand);
-                if (
-                    $operator === null
-                    || (
-                        $operator !== 'instanceof'
-                        && self::isConjunction($operator) === self::isConjunction($enclosing)
-                    )
-                    || self::isGrouped($operand, $tokens, $parentheses)
-                ) {
-                    continue;
-                }
-
-                $offset = $operand->getStartFilePos();
-                $newline = strrpos(substr($source, 0, $offset), "\n");
-                $diagnostic = new stdClass();
-                $diagnostic->offset = $offset;
-                $diagnostic->line = $operand->getStartLine();
-                $diagnostic->column = ($newline === false) ? $offset + 1 : $offset - $newline;
-                $diagnostic->operand = self::excerpt($operand, $tokens);
-                $diagnostic->operator = $operator;
-                $diagnostic->enclosing = $enclosing;
-                $diagnostics[] = $diagnostic;
-            }
+            $diagnostics = array_merge(
+                $diagnostics,
+                self::operandDiagnostics($binaryOp, $enclosing, $tokens, $parentheses, $source),
+            );
         }
 
         usort($diagnostics, self::byOffset(...));
+
+        return $diagnostics;
+    }
+
+    /**
+     * The diagnostics raised by one binary operation's operands.
+     *
+     * @param list<\PhpParser\Token> $tokens
+     * @param array<int, int> $parentheses
+     * @return list<stdClass>
+     */
+    private static function operandDiagnostics(
+        BinaryOp $binaryOp,
+        string $enclosing,
+        array $tokens,
+        array $parentheses,
+        string $source
+    ): array {
+        $operands = [$binaryOp->left, $binaryOp->right];
+        $diagnostics = [];
+        foreach ($operands as $operand) {
+            $operator = self::operator($operand);
+            if (
+                $operator === null
+                || (
+                    $operator !== 'instanceof'
+                    && self::isConjunction($operator) === self::isConjunction($enclosing)
+                )
+                || self::isGrouped($operand, $tokens, $parentheses)
+            ) {
+                continue;
+            }
+
+            $offset = $operand->getStartFilePos();
+            $newline = strrpos(substr($source, 0, $offset), "\n");
+            $diagnostic = new stdClass();
+            $diagnostic->offset = $offset;
+            $diagnostic->line = $operand->getStartLine();
+            $diagnostic->column = ($newline === false) ? $offset + 1 : $offset - $newline;
+            $diagnostic->operand = self::excerpt($operand, $tokens);
+            $diagnostic->operator = $operator;
+            $diagnostic->enclosing = $enclosing;
+            $diagnostics[] = $diagnostic;
+        }
 
         return $diagnostics;
     }

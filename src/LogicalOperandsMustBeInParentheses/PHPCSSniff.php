@@ -112,7 +112,8 @@ final class PHPCSSniff implements Sniff
 
         $enclosing = strtolower($tokens[$stackPtr]['content']);
 
-        foreach ([-1, 1] as $direction) {
+        $directions = [-1, 1];
+        foreach ($directions as $direction) {
             $span = self::operand($tokens, $stackPtr, $direction);
             if ($span === null) {
                 throw new LogicException('A logical operand could not be located in the PHPCS token stream.');

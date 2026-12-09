@@ -61,7 +61,8 @@ final class NeonEmitter
         $lines[] = '';
         $lines[] = 'parameters:';
 
-        foreach (['level', 'phpVersion', 'paths', 'excludePaths', 'bootstrapFiles', 'ignoreErrors'] as $section) {
+        $topLevelSections = ['level', 'phpVersion', 'paths', 'excludePaths', 'bootstrapFiles', 'ignoreErrors'];
+        foreach ($topLevelSections as $section) {
             $lines = array_merge($lines, $this->renderEntry($section, $configuration[$section], 1));
         }
 

@@ -29,15 +29,14 @@ final class PHPCSSniffTest extends TestCase
     #[Group('phpcs')]
     public function compliant_classes_have_no_warnings(): void
     {
-        foreach (
-            [
-                'Compliant.php',
-                'ParentClass.php',
-                'SubclassRationaleCompliant.php',
-                'AbstractOutsideScope.php',
-                'AttributeDefinitionOutsideScope.php',
-            ] as $fixture
-        ) {
+        $fixtures = [
+            'Compliant.php',
+            'ParentClass.php',
+            'SubclassRationaleCompliant.php',
+            'AbstractOutsideScope.php',
+            'AttributeDefinitionOutsideScope.php',
+        ];
+        foreach ($fixtures as $fixture) {
             $file = self::process(__DIR__ . '/' . $fixture);
 
             parent::assertSame([], $file->getErrors());
@@ -85,7 +84,8 @@ final class PHPCSSniffTest extends TestCase
     public function each_named_non_final_class_without_rationale_is_reported_as_a_warning(): void
     {
         $warnings = [];
-        foreach (['Noncompliant.php', 'ExtendingNoncompliant.php'] as $fixture) {
+        $noncompliantFixtures = ['Noncompliant.php', 'ExtendingNoncompliant.php'];
+        foreach ($noncompliantFixtures as $fixture) {
             $warnings = [...$warnings, ...self::warnings(self::process(__DIR__ . '/' . $fixture))];
         }
 

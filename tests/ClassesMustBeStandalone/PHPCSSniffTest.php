@@ -37,13 +37,12 @@ final class PHPCSSniffTest extends TestCase
     #[Group('phpcs')]
     public function out_of_scope_classes_have_no_diagnostics(): void
     {
-        foreach (
-            [
-                __DIR__ . '/AbstractOutsideScope.php',
-                __DIR__ . '/AbstractExtendsOutsideScope.php',
-                __DIR__ . '/AttributeDefinitionOutsideScope.php',
-            ] as $fixture
-        ) {
+        $fixtures = [
+            __DIR__ . '/AbstractOutsideScope.php',
+            __DIR__ . '/AbstractExtendsOutsideScope.php',
+            __DIR__ . '/AttributeDefinitionOutsideScope.php',
+        ];
+        foreach ($fixtures as $fixture) {
             $file = self::process($fixture);
 
             parent::assertSame([], $file->getErrors());

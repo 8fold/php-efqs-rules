@@ -38,13 +38,12 @@ final class PHPStanRuleTest extends RuleTestCase
     #[Group('phpstan')]
     public function imported_aliased_and_fully_qualified_attribute_classes_are_compliant(): void
     {
-        foreach (
-            [
+        $sources = [
             'use Attribute; #[Attribute] abstract class User {}',
             'use Attribute as Marker; #[Marker] abstract class User {}',
             '#[\\Attribute] abstract class User {}',
-            ] as $source
-        ) {
+        ];
+        foreach ($sources as $source) {
             $path = tempnam(sys_get_temp_dir(), 'efqs-attribute-');
             if ($path === false || file_put_contents($path, "<?php\n{$source}\n") === false) {
                 throw new LogicException('Could not create an attribute fixture.');
