@@ -49,11 +49,12 @@ function compliantCallableBoundary(array $values): int
             continue;
         }
 
-        $callbacks[] = static function () use ($values): void {
+        $callbacks[] = static function () use ($values): iterable {
             foreach ($values as $other) {
                 if ($other === 0) {
                     continue;
                 }
+                yield $other;
             }
         };
     }
