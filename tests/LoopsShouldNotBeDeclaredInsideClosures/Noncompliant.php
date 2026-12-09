@@ -31,6 +31,17 @@ function noncompliantLoopsInsideClosures(array $values): void
         }
     };
 
+    $generatorWithInnerClosure = static function (): iterable {
+        $inner = static function (): void {
+            foreach ([] as $value) { // Inner non-generator closure remains the nearest boundary.
+                echo $value;
+            }
+        };
+
+        yield from $inner();
+    };
+
     $callback();
     $standalone();
+    $generatorWithInnerClosure();
 }

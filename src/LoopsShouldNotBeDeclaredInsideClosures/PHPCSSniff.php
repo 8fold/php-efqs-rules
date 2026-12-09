@@ -80,7 +80,11 @@ final class PHPCSSniff implements Sniff
             }
 
             $callable = self::enclosingCallable($position, $callables);
-            if (($callable === null) || $callable['generator']) {
+            if (
+                ($callable === null)
+                || ($callable['closure'] === false)
+                || $callable['generator']
+            ) {
                 continue;
             }
 
@@ -140,20 +144,25 @@ final class PHPCSSniff implements Sniff
 
     /**
      * @param list<TokenArray> $tokens
-     * @return list<array{start: int, end: int, generator: bool}>
+     * @return list<array{start: int, end: int, closure: bool, generator: bool}>
      */
     private static function callableSpans(array $tokens): array
     {
         $raw = [];
         foreach ($tokens as $token) {
-            if ($token['code'] !== T_CLOSURE) {
+            $isClosure = $token['code'] === T_CLOSURE;
+            if (($isClosure === false) && ($token['code'] !== T_FUNCTION)) {
                 continue;
             }
 
             $open = $token['scope_opener'] ?? null;
             $close = $token['scope_closer'] ?? null;
             if (is_int($open) && is_int($close)) {
-                $raw[] = ['start' => $open, 'end' => $close];
+                $raw[] = [
+                    'start' => $open,
+                    'end' => $close,
+                    'closure' => $isClosure,
+                ];
             }
         }
 
@@ -162,6 +171,7 @@ final class PHPCSSniff implements Sniff
             $spans[] = [
                 'start' => $span['start'],
                 'end' => $span['end'],
+                'closure' => $span['closure'],
                 'generator' => self::containsYield($tokens, $span, $raw),
             ];
         }
@@ -171,14 +181,15 @@ final class PHPCSSniff implements Sniff
 
     /**
      * @param list<TokenArray> $tokens
-     * @param array{start: int, end: int} $span
-     * @param list<array{start: int, end: int}> $allSpans
+     * @param array{start: int, end: int, closure: bool} $span
+     * @param list<array{start: int, end: int, closure: bool}> $allSpans
      */
     private static function containsYield(array $tokens, array $span, array $allSpans): bool
     {
         for ($position = $span['start'] + 1; $position < $span['end']; ++$position) {
-            if (self::nestedCallableEnd($position, $span, $allSpans) !== null) {
-                $position = self::nestedCallableEnd($position, $span, $allSpans);
+            $nestedEnd = self::nestedCallableEnd($position, $span, $allSpans);
+            if ($nestedEnd !== null) {
+                $position = $nestedEnd;
                 continue;
             }
 
@@ -191,8 +202,8 @@ final class PHPCSSniff implements Sniff
     }
 
     /**
-     * @param list<array{start: int, end: int, generator: bool}> $spans
-     * @return array{start: int, end: int, generator: bool}|null
+     * @param list<array{start: int, end: int, closure: bool, generator: bool}> $spans
+     * @return array{start: int, end: int, closure: bool, generator: bool}|null
      */
     private static function enclosingCallable(int $position, array $spans): ?array
     {
@@ -213,8 +224,8 @@ final class PHPCSSniff implements Sniff
     }
 
     /**
-     * @param array{start: int, end: int} $current
-     * @param list<array{start: int, end: int}> $spans
+     * @param array{start: int, end: int, closure: bool} $current
+     * @param list<array{start: int, end: int, closure: bool}> $spans
      */
     private static function nestedCallableEnd(int $position, array $current, array $spans): ?int
     {

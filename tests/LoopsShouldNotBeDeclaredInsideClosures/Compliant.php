@@ -29,5 +29,20 @@ function compliantCallableIteration(array $values): array
         }
     };
 
+    $callableBoundaries = static function (): void {
+        $anonymousClass = new class {
+            public function iterate(): void
+            {
+                while (random_int(0, 1) === 0) { // Anonymous-class method: the method boundary is nearest.
+                    break;
+                }
+            }
+        };
+
+        $anonymousClass->iterate();
+    };
+
+    $callableBoundaries();
+
     return [...$mapped, ...$filtered, ...$generator(), $namedFunctionLoop];
 }

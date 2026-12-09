@@ -18,7 +18,7 @@ final class Message
         }
 
         return "Loops SHOULD NOT be declared inside closures; this `{$diagnostic->loop}` loop"
-            . ' is declared inside a callable body.';
+            . ' is declared inside a closure body.';
     }
 
     public static function help(stdClass $diagnostic): string
