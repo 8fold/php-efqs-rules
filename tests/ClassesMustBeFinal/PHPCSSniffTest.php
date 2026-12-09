@@ -34,6 +34,11 @@ final class PHPCSSniffTest extends TestCase
         parent::assertSame([], $file->getErrors());
         parent::assertSame([], $file->getWarnings());
 
+        $file = self::process(__DIR__ . '/ExtendsNoncompliant.php');
+
+        parent::assertSame([], $file->getErrors());
+        parent::assertSame([], $file->getWarnings());
+
         $file = self::process(__DIR__ . '/AttributeCompliant.php');
 
         parent::assertSame([], $file->getErrors());
@@ -70,7 +75,7 @@ final class PHPCSSniffTest extends TestCase
 
     #[Test]
     #[Group('phpcs')]
-    public function each_named_non_final_class_is_reported_at_the_class_keyword(): void
+    public function each_named_non_final_class_without_extends_is_reported_at_the_class_keyword(): void
     {
         $file = self::process(__DIR__ . '/Noncompliant.php');
 

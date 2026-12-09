@@ -32,6 +32,7 @@ final class PHPStanRuleTest extends RuleTestCase
         parent::analyse([__DIR__ . '/Compliant.php'], []);
         parent::analyse([__DIR__ . '/AttributeCompliant.php'], []);
         parent::analyse([__DIR__ . '/AbstractCompliant.php'], []);
+        parent::analyse([__DIR__ . '/ExtendsNoncompliant.php'], []);
     }
 
     #[Test]
@@ -59,7 +60,7 @@ final class PHPStanRuleTest extends RuleTestCase
 
     #[Test]
     #[Group('phpstan')]
-    public function each_named_non_final_class_is_reported(): void
+    public function each_named_non_final_class_without_extends_is_reported(): void
     {
         $expected = [];
         foreach (Diagnostics::noncompliant() as $diagnostic) {
