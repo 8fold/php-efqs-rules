@@ -32,7 +32,7 @@ final class PHPStanRuleTest extends RuleTestCase
         parent::analyse([__DIR__ . '/Compliant.php'], []);
         parent::analyse([__DIR__ . '/AttributeCompliant.php'], []);
         parent::analyse([__DIR__ . '/AbstractCompliant.php'], []);
-        parent::analyse([__DIR__ . '/ExtendsNoncompliant.php'], []);
+        parent::analyse([__DIR__ . '/ExtendsOutsideScope.php'], []);
     }
 
     #[Test]

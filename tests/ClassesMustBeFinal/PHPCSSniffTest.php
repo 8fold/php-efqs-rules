@@ -34,7 +34,7 @@ final class PHPCSSniffTest extends TestCase
         parent::assertSame([], $file->getErrors());
         parent::assertSame([], $file->getWarnings());
 
-        $file = self::process(__DIR__ . '/ExtendsNoncompliant.php');
+        $file = self::process(__DIR__ . '/ExtendsOutsideScope.php');
 
         parent::assertSame([], $file->getErrors());
         parent::assertSame([], $file->getWarnings());

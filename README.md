@@ -214,7 +214,7 @@ The analyzers resolve direct imports, aliases, and fully-qualified attribute nam
 
 ### Classes MUST be final
 
-`ClassesMustBeFinal` reports named, concrete, non-final class declarations that do not have an `extends` clause. Classes with an `extends` clause are governed by `SubclassesMustDeclareRationale`, including final concrete subclasses; abstract classes are governed by `AbstractClassesMustDeclareRationale`. Anonymous classes, interfaces, traits, and enums are outside the convention by construction.
+`ClassesMustBeFinal` reports named, concrete, non-final class declarations that do not have an `extends` clause. Concrete classes with an `extends` clause and abstract classes are outside this convention's scope. Anonymous classes, interfaces, traits, and enums are outside the convention by construction.
 
 This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
 
