@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * @return iterable<int>
  */
-function namedLoopInputs(): iterable
+function namedLoopInputs(bool $continue): iterable
 {
     $values = [4, 5, 6];
     foreach ($values as $value) {
@@ -32,7 +32,7 @@ function namedLoopInputs(): iterable
 
     do {
         yield 0;
-    } while (false);
+    } while ($continue);
 }
 
 const NAMED_LOOP_VALUES = [1, 2, 3];
