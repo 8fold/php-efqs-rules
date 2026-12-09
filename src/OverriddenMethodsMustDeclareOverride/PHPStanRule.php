@@ -39,6 +39,10 @@ final class PHPStanRule extends PHPStanRuleMust
             return [];
         }
 
+        if ($node->getAttribute('originalTraitMethodName') !== null) {
+            return [];
+        }
+
         $methodName = $node->name->toString();
         if (
             $methodName === '__construct'
