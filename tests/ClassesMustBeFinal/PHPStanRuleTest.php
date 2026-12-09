@@ -32,7 +32,6 @@ final class PHPStanRuleTest extends RuleTestCase
         parent::analyse([__DIR__ . '/Compliant.php'], []);
         parent::analyse([__DIR__ . '/AttributeCompliant.php'], []);
         parent::analyse([__DIR__ . '/AbstractCompliant.php'], []);
-        parent::analyse([__DIR__ . '/ExtendsOutsideScope.php'], []);
     }
 
     #[Test]
@@ -102,6 +101,18 @@ final class PHPStanRuleTest extends RuleTestCase
         }
 
         parent::analyse([__DIR__ . '/ReadonlyNoncompliant.php'], $expected);
+    }
+
+    #[Test]
+    #[Group('phpstan')]
+    public function non_final_extending_classes_are_reported(): void
+    {
+        $errors = $this->gatherAnalyserErrors(
+            [__DIR__ . '/AbstractCompliant.php', __DIR__ . '/ExtendsNoncompliant.php'],
+        );
+
+        parent::assertCount(1, $errors);
+        parent::assertSame(Message::main(Diagnostics::extendingNoncompliant()[0]), $errors[0]->getMessage());
     }
 
     #[Test]

@@ -32,6 +32,14 @@ final class Diagnostics
         ];
     }
 
+    /** @return list<stdClass> */
+    public static function extendingNoncompliant(): array
+    {
+        return [
+            self::diagnostic(8, 1, 'Child'),
+        ];
+    }
+
     private static function diagnostic(int $line, int $column, string $className): stdClass
     {
         $diagnostic = new stdClass();

@@ -34,11 +34,6 @@ final class PHPCSSniffTest extends TestCase
         parent::assertSame([], $file->getErrors());
         parent::assertSame([], $file->getWarnings());
 
-        $file = self::process(__DIR__ . '/ExtendsOutsideScope.php');
-
-        parent::assertSame([], $file->getErrors());
-        parent::assertSame([], $file->getWarnings());
-
         $file = self::process(__DIR__ . '/AttributeCompliant.php');
 
         parent::assertSame([], $file->getErrors());
@@ -90,6 +85,16 @@ final class PHPCSSniffTest extends TestCase
         $file = self::process(__DIR__ . '/ReadonlyNoncompliant.php');
 
         parent::assertSame(self::expected(Diagnostics::readonlyNoncompliant()), self::errors($file));
+        parent::assertSame([], $file->getWarnings());
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    public function non_final_extending_classes_are_reported(): void
+    {
+        $file = self::process(__DIR__ . '/ExtendsNoncompliant.php');
+
+        parent::assertSame(self::expected(Diagnostics::extendingNoncompliant()), self::errors($file));
         parent::assertSame([], $file->getWarnings());
     }
 
