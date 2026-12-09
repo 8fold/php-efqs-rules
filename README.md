@@ -6,7 +6,7 @@ Static analysis and linting rules for PHPStan and PHP Code_Sniffer.
 
 ## Purpose
 
-This package provides static analysis rules for PHPStan and sniffs for PHP Code_Sniffer to enforce 8fold structural standards across PHP codebases. Examples include `ClassesMustBeFinal` and `ClassesShouldBeFinal`. PHP Code_Sniffer integration is included when a convention can be checked via linting. Canonical terms live in the [glossary](docs/glossary.md).
+This package provides static analysis rules for PHPStan and sniffs for PHP Code_Sniffer to enforce 8fold structural standards across PHP codebases. Examples include `ConcreteClassesMustBeFinal` and `ClassesShouldBeFinal`. PHP Code_Sniffer integration is included when a convention can be checked via linting. Canonical terms live in the [glossary](docs/glossary.md).
 
 ## Requirements
 
@@ -66,7 +66,7 @@ parameters:
 | :--- | :--- | :--- | :--- |
 | [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) ([details](#abstract-classes-must-declare-rationale)) | available | true | true |
 | [Class Name Strings Must Use Class Constants](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassNameStringsMustUseClassConstants/instructions.md) | available | true | true |
-| [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) ([details](#classes-must-be-final)) | available | true | true |
+| [Concrete Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ConcreteClassesMustBeFinal/instructions.md) ([details](#concrete-classes-must-be-final)) | available | true | true |
 | [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) ([details](#files-must-import-class-names)) | available | true | true |
 | [Files Must Not Group Imported Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Logical Operands Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/LogicalOperandsMustBeInParentheses/instructions.md) ([details](#logical-operands-must-be-in-parentheses)) | available | true | true |
@@ -212,9 +212,9 @@ This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS h
 
 The analyzers resolve direct imports, aliases, and fully-qualified attribute names. The attribute is intentionally string-only; a consumer may define a string-backed enum or other structure without changing the convention.
 
-### Classes MUST be final
+### Concrete classes MUST be final
 
-`ClassesMustBeFinal` reports named, concrete, non-final class declarations that do not have an `extends` clause. Concrete classes with an `extends` clause and abstract classes are outside this convention's scope. Anonymous classes, interfaces, traits, and enums are outside the convention by construction.
+`ConcreteClassesMustBeFinal` reports named, concrete, non-final class declarations. Abstract classes and anonymous classes are exempt because abstract final is contradictory and anonymous classes cannot be declared final. Interfaces, traits, and enums are outside the convention by construction.
 
 This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
 
@@ -232,9 +232,9 @@ This is a MUST convention and remains inactive until explicitly adopted in repos
 
 ### Classes SHOULD be final
 
-`ClassesShouldBeFinal` reports the same named, concrete, non-final class declarations as `ClassesMustBeFinal`.
+`ClassesShouldBeFinal` reports the same named, concrete, non-final class declarations as `ConcreteClassesMustBeFinal`.
 
-This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS reports warnings. If both variants are enabled, `ClassesMustBeFinal` is authoritative and `ClassesShouldBeFinal` stays silent.
+This is a SHOULD convention. PHPStan diagnostics are ignorable, and PHPCS reports warnings. If both variants are enabled, `ConcreteClassesMustBeFinal` is authoritative and `ClassesShouldBeFinal` stays silent.
 
 ### Classes SHOULD be standalone
 

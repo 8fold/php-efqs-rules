@@ -9,7 +9,7 @@ use Override;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('Fixture child: the override convention needs an extending class.')]
-class Child extends ConcreteParent implements Contract
+final class Child extends ConcreteParent implements Contract
 {
     #[Override]
     public function save(): void

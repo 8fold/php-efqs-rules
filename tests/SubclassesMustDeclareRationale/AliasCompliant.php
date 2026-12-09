@@ -7,6 +7,6 @@ namespace Eightfold\EfqsRules\Tests\SubclassesMustDeclareRationale;
 use Eightfold\EfqsContracts\SubclassRationale as Rationale;
 
 #[Rationale('Adds audit metadata to User.')]
-class AuditedUser extends User
+final class AuditedUser extends User
 {
 }

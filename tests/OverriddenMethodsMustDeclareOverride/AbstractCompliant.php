@@ -7,7 +7,7 @@ namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('Fixture child: the override convention needs an extending class.')]
-class AbstractChild extends AbstractParent
+final class AbstractChild extends AbstractParent
 {
     public function abstractMethod(): void
     {

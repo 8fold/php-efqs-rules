@@ -7,7 +7,7 @@ namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('Fixture consumer: trait aliases are not overrides.')]
-class TraitAlias extends AliasParent
+final class TraitAlias extends AliasParent
 {
     use SuppliesMarkedAlias {
         SuppliesMarkedAlias::save as public aliasSave;

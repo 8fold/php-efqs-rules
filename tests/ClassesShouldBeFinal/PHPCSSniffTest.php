@@ -105,7 +105,7 @@ final class PHPCSSniffTest extends TestCase
     public function should_variant_is_silent_when_must_variant_is_active(): void
     {
         [$ruleset, $config] = self::configuration(
-            'EfqsPHPCS.Classes.ClassesMustBeFinal,EfqsPHPCS.Classes.ClassesShouldBeFinal'
+            'EfqsPHPCS.Classes.ConcreteClassesMustBeFinal,EfqsPHPCS.Classes.ClassesShouldBeFinal'
         );
         $file = new DummyFile('<?php class User {}', $ruleset, $config);
         $file->process();

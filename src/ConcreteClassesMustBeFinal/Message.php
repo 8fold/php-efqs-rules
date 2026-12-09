@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\ClassesMustBeFinal;
+namespace Eightfold\EfqsRules\ConcreteClassesMustBeFinal;
 
 use stdClass;
 
@@ -28,7 +28,7 @@ final class Message
             property_exists($diagnostic, 'shouldVariantActive')
             && $diagnostic->shouldVariantActive === true
         ) {
-            $help .= ' Only one of ClassesMustBeFinal or ClassesShouldBeFinal should be enabled;'
+            $help .= ' Only one of ConcreteClassesMustBeFinal or ClassesShouldBeFinal should be enabled;'
                 . ' the MUST convention is more restrictive.';
         }
 

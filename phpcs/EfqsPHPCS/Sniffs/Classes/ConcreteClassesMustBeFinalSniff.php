@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsPHPCS\Sniffs\Classes;
 
-use Eightfold\EfqsRules\ClassesMustBeFinal\PHPCSSniff;
+use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\PHPCSSniff;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 
-final class ClassesMustBeFinalSniff implements Sniff
+final class ConcreteClassesMustBeFinalSniff implements Sniff
 {
     private PHPCSSniff $sniff;
 

@@ -6,7 +6,7 @@ namespace Eightfold\EfqsRules\ClassesShouldBeFinal;
 
 use Attribute;
 use Eightfold\EfqsPHPCS\AttributeResolver;
-use Eightfold\EfqsPHPCS\Sniffs\Classes\ClassesMustBeFinalSniff;
+use Eightfold\EfqsPHPCS\Sniffs\Classes\ConcreteClassesMustBeFinalSniff;
 use LogicException;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
@@ -21,7 +21,7 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
  */
 final class PHPCSSniff implements Sniff
 {
-    private const string MUST_SNIFF = ClassesMustBeFinalSniff::class;
+    private const string MUST_SNIFF = ConcreteClassesMustBeFinalSniff::class;
 
     public static function categoryName(): string
     {

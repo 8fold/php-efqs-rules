@@ -7,7 +7,7 @@ namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('Fixture child: the override convention needs an extending class.')]
-class PrivateChild extends PrivateParent
+final class PrivateChild extends PrivateParent
 {
     public function hidden(): void
     {

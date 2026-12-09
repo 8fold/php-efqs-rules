@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\Tests\ClassesMustBeFinal;
+namespace Eightfold\EfqsRules\Tests\ConcreteClassesMustBeFinal;
 
-use Eightfold\EfqsRules\ClassesMustBeFinal\Message;
+use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\Message;
 use LogicException;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;
@@ -21,7 +21,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class PHPCSSniffTest extends TestCase
 {
-    private const string SNIFF = 'EfqsPHPCS.Classes.ClassesMustBeFinal';
+    private const string SNIFF = 'EfqsPHPCS.Classes.ConcreteClassesMustBeFinal';
 
     private const string CODE = self::SNIFF . '.Diagnostic';
 

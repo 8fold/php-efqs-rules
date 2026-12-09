@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\Tests\ClassesMustBeFinal;
+namespace Eightfold\EfqsRules\Tests\ConcreteClassesMustBeFinal;
 
-use Eightfold\EfqsRules\ClassesMustBeFinal\Message;
-use Eightfold\EfqsRules\ClassesMustBeFinal\PHPStanRule;
+use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\Message;
+use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\PHPStanRule;
 use LogicException;
 use PHPStan\Testing\RuleTestCase;
 use PHPUnit\Framework\Attributes\Group;
@@ -18,7 +18,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class PHPStanRuleTest extends RuleTestCase
 {
-    private const string IDENTIFIER = 'efqs.classesMustBeFinal';
+    private const string IDENTIFIER = 'efqs.concreteClassesMustBeFinal';
 
     protected function getRule(): PHPStanRule
     {

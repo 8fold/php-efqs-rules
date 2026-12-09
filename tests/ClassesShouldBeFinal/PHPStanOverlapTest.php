@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\ClassesShouldBeFinal;
 
-use Eightfold\EfqsRules\ClassesMustBeFinal\PHPStanRule as MustRule;
+use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\PHPStanRule as MustRule;
 use Eightfold\EfqsRules\ClassesShouldBeFinal\PHPStanRule;
 use PHPStan\DependencyInjection\Container;
 use PHPStan\Testing\RuleTestCase;

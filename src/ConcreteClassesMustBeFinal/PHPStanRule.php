@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\ClassesMustBeFinal;
+namespace Eightfold\EfqsRules\ConcreteClassesMustBeFinal;
 
 use Eightfold\EfqsRules\ClassesShouldBeFinal\PHPStanRule as ShouldRule;
 use Eightfold\EfqsRules\AttributeClass;
@@ -42,7 +42,6 @@ final class PHPStanRule extends PHPStanRuleMust
         if (
             $node->isAnonymous()
             || $node->isAbstract()
-            || $node->extends !== null
             || $node->isFinal()
             || $node->name === null
             || AttributeClass::isDecorated($node, $scope)
