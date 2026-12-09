@@ -33,6 +33,9 @@ final class PHPStanRuleTest extends RuleTestCase
         require_once __DIR__ . '/AbstractCompliant.php';
         require_once __DIR__ . '/Trait.php';
         require_once __DIR__ . '/TraitChild.php';
+        require_once __DIR__ . '/AliasParent.php';
+        require_once __DIR__ . '/TraitAliasSource.php';
+        require_once __DIR__ . '/TraitAlias.php';
         require_once __DIR__ . '/PrivateCompliant.php';
         require_once __DIR__ . '/EnumCompliant.php';
         require_once __DIR__ . '/Noncompliant.php';
@@ -53,6 +56,10 @@ final class PHPStanRuleTest extends RuleTestCase
         parent::analyse([__DIR__ . '/Compliant.php'], []);
         parent::analyse([__DIR__ . '/AbstractCompliant.php'], []);
         parent::analyse([__DIR__ . '/TraitChild.php'], []);
+        parent::analyse([
+            __DIR__ . '/TraitAliasSource.php',
+            __DIR__ . '/TraitAlias.php',
+        ], []);
         parent::analyse([__DIR__ . '/PrivateCompliant.php'], []);
         parent::analyse([__DIR__ . '/EnumCompliant.php'], []);
     }
