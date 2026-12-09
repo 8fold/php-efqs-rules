@@ -72,6 +72,9 @@ final class PHPCSSniff implements Sniff
             if (in_array($token['code'], [T_FOR, T_FOREACH, T_WHILE], true) === false) {
                 continue;
             }
+            if (($token['code'] === T_WHILE) && self::isDoWhileTail($tokens, $position)) {
+                continue;
+            }
 
             $open = self::nextMeaningful($tokens, $position + 1);
             if ($open === null || $tokens[$open]['code'] !== T_OPEN_PARENTHESIS) {
@@ -86,8 +89,7 @@ final class PHPCSSniff implements Sniff
             $segments = self::headerSegments($tokens, $open + 1, $close, $token['code']);
             // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Inspecting the header segments for one loop token. @phpstan-ignore efqs.loopsShouldNotBeNested (Inspecting the header segments for one loop token.)
             foreach ($segments as $segment) {
-                $first = self::nextMeaningful($tokens, $segment['start'], $segment['end']);
-                if ($first === null || self::isArrayLiteral($tokens[$first]['code']) === false) {
+                if (self::isDirectArrayExpression($tokens, $segment['start'], $segment['end']) === false) {
                     continue;
                 }
 
@@ -103,6 +105,21 @@ final class PHPCSSniff implements Sniff
         ksort($diagnostics);
 
         return $diagnostics;
+    }
+
+    /**
+     * @param list<TokenArray> $tokens
+     */
+    private static function isDoWhileTail(array $tokens, int $position): bool
+    {
+        $previous = self::previousMeaningful($tokens, $position - 1);
+        if ($previous === null || $tokens[$previous]['code'] !== T_CLOSE_CURLY_BRACKET) {
+            return false;
+        }
+
+        $condition = $tokens[$previous]['scope_condition'] ?? null;
+
+        return is_int($condition) && ($tokens[$condition]['code'] ?? null) === T_DO;
     }
 
     /**
@@ -157,11 +174,50 @@ final class PHPCSSniff implements Sniff
     }
 
     /**
-     * @param int|string $code
+     * @param list<TokenArray> $tokens
      */
-    private static function isArrayLiteral(int|string $code): bool
+    private static function isDirectArrayExpression(array $tokens, int $start, int $end): bool
     {
-        return ($code === T_OPEN_SHORT_ARRAY) || ($code === T_ARRAY);
+        $position = self::nextMeaningful($tokens, $start, $end);
+        $wrappers = [];
+        while ($position !== null && $tokens[$position]['code'] === T_OPEN_PARENTHESIS) {
+            $closer = $tokens[$position]['parenthesis_closer'] ?? null;
+            if (is_int($closer) === false || $closer >= $end) {
+                return false;
+            }
+
+            $wrappers[] = $closer;
+            $position = self::nextMeaningful($tokens, $position + 1, $closer);
+        }
+
+        if ($position === null) {
+            return false;
+        }
+
+        if ($tokens[$position]['code'] === T_OPEN_SHORT_ARRAY) {
+            $literalEnd = $tokens[$position]['bracket_closer'] ?? null;
+        } elseif ($tokens[$position]['code'] === T_ARRAY) {
+            $open = self::nextMeaningful($tokens, $position + 1, $end);
+            $literalEnd = ($open !== null) ? ($tokens[$open]['parenthesis_closer'] ?? null) : null;
+        } else {
+            return false;
+        }
+
+        if (is_int($literalEnd) === false || $literalEnd >= $end) {
+            return false;
+        }
+
+        $position = self::nextMeaningful($tokens, $literalEnd + 1, $end);
+        while ($wrappers !== []) {
+            $wrapperCloser = array_pop($wrappers);
+            if ($position !== $wrapperCloser) {
+                return false;
+            }
+
+            $position = self::nextMeaningful($tokens, $position + 1, $end);
+        }
+
+        return $position === null;
     }
 
     /**
@@ -184,6 +240,22 @@ final class PHPCSSniff implements Sniff
     {
         $limit = $end ?? count($tokens);
         for (; $position < $limit; ++$position) {
+            if (in_array($tokens[$position]['code'], Tokens::$emptyTokens, true)) {
+                continue;
+            }
+
+            return $position;
+        }
+
+        return null;
+    }
+
+    /**
+     * @param list<TokenArray> $tokens
+     */
+    private static function previousMeaningful(array $tokens, int $position): ?int
+    {
+        for (; $position >= 0; --$position) {
             if (in_array($tokens[$position]['code'], Tokens::$emptyTokens, true)) {
                 continue;
             }

@@ -24,7 +24,7 @@ final class Diagnostics
             self::diagnostic(10, 5, 'foreach'),
             self::diagnostic(14, 5, 'while'),
             self::diagnostic(18, 5, 'for'),
-            self::diagnostic(31, 9, 'foreach'),
+            self::diagnostic(22, 5, 'foreach'),
         ];
     }
 

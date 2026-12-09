@@ -18,6 +18,8 @@ use PHPUnit\Framework\Attributes\Test;
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class PHPStanRuleTest extends RuleTestCase
 {
+    private const string IDENTIFIER = 'efqs.loopsMustIterateNamedExpressions';
+
     protected function getRule(): PHPStanRule
     {
         return new PHPStanRule();
@@ -51,5 +53,32 @@ final class PHPStanRuleTest extends RuleTestCase
         }
 
         parent::analyse([__DIR__ . '/Noncompliant.php'], $expected);
+    }
+
+    #[Test]
+    #[Group('phpstan')]
+    public function each_diagnostic_uses_the_convention_identifier(): void
+    {
+        $identifiers = [];
+        foreach ($this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']) as $error) {
+            $identifiers[] = $error->getIdentifier();
+        }
+
+        parent::assertSame(
+            array_fill(0, count(Diagnostics::noncompliant()), self::IDENTIFIER),
+            $identifiers,
+        );
+    }
+
+    #[Test]
+    #[Group('phpstan')]
+    public function diagnostics_cannot_be_ignored(): void
+    {
+        $errors = $this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']);
+
+        parent::assertCount(count(Diagnostics::noncompliant()), $errors);
+        foreach ($errors as $error) {
+            parent::assertFalse($error->canBeIgnored());
+        }
     }
 }

@@ -19,17 +19,28 @@ function noncompliantNamedLoopExpressions(): iterable
         break;
     }
 
+    foreach (([8, 9]) as $value) { // Parentheses around a direct array do not make it named.
+        yield $value;
+    }
+
+    foreach ([10, 11] + $extra as $value) { // A binary expression is not a direct array iterable.
+        yield $value;
+    }
+
+    // phpcs:ignore EfqsPHPCS.Operators.TernaryConditionsMustBeInParentheses.Diagnostic,EfqsPHPCS.Operators.TernaryOperatorsMustNotBeInConditionals.Diagnostic -- Probe a compound while condition for direct-expression matching.
+    while ([12, 13] ?: [14, 15]) { // A ternary expression is not a direct array condition.
+        break;
+    }
+
     foreach ($named = [[8, 9]] as $value) { // Nested arrays inside a named assignment are out of scope.
         yield $value;
     }
 
-    for ($index = 0; $index < count([[10, 11]]); ++$index) { // Nested literal is not direct.
+    for ($index = 0; $index < count([[16, 17]]); ++$index) { // Nested literal is not direct.
         yield $index;
     }
 
     do {
-        foreach ([12, 13] as $value) { // Loop-body literals and do-while are out of scope.
-            yield $value;
-        }
-    } while (false);
+        $value = 18;
+    } while ([20, 21]); // The do-while tail has no iterated expression.
 }
