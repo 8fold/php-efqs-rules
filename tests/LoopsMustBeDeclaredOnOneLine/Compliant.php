@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @param list<int> $values
+ */
 function compliantLoopHeaders(array $values): void
 {
     foreach ($values as $value) {

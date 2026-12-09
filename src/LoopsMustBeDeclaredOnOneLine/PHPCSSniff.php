@@ -1,0 +1,166 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eightfold\EfqsRules\LoopsMustBeDeclaredOnOneLine;
+
+use Eightfold\EfqsRules\PHPCSSniffCategory;
+use PHP_CodeSniffer\Files\File;
+use PHP_CodeSniffer\Sniffs\Sniff;
+use PHP_CodeSniffer\Util\Tokens;
+use stdClass;
+
+/**
+ * Detection is token-native: a supported loop is reported when its matching
+ * header parentheses are on different source lines.
+ *
+ * @phpstan-type TokenArray array{
+ *     code: int|string,
+ *     content: string,
+ *     line: int,
+ *     column: int,
+ *     parenthesis_closer?: int,
+ *     scope_opener?: int,
+ * }
+ */
+final class PHPCSSniff implements Sniff
+{
+    private const string CODE = 'Diagnostic';
+
+    /** @var array<int, array<int, stdClass>> */
+    private array $diagnostics = [];
+
+    public static function categoryName(): string
+    {
+        return PHPCSSniffCategory::ControlStructures->value;
+    }
+
+    /** @return list<int|string> */
+    public function register(): array
+    {
+        return [T_FOR, T_FOREACH, T_WHILE];
+    }
+
+    public function process(File $phpcsFile, int $stackPtr): int
+    {
+        $fileId = spl_object_id($phpcsFile);
+        if (isset($this->diagnostics[$fileId]) === false) {
+            /** @var list<TokenArray> $tokens */
+            $tokens = $phpcsFile->getTokens();
+            $this->diagnostics[$fileId] = self::findDiagnostics($tokens);
+        }
+
+        $diagnostic = $this->diagnostics[$fileId][$stackPtr] ?? null;
+        if ($diagnostic !== null) {
+            $phpcsFile->addError(
+                Message::combined($diagnostic),
+                $stackPtr,
+                self::CODE,
+            );
+        }
+
+        return $stackPtr;
+    }
+
+    /**
+     * @param list<TokenArray> $tokens
+     * @return array<int, stdClass>
+     */
+    private static function findDiagnostics(array $tokens): array
+    {
+        $diagnostics = [];
+        foreach ($tokens as $position => $token) {
+            if (in_array($token['code'], [T_FOR, T_FOREACH, T_WHILE], true) === false) {
+                continue;
+            }
+            if (($token['code'] === T_WHILE) && self::isDoWhileTail($tokens, $position)) {
+                continue;
+            }
+
+            $open = self::nextMeaningful($tokens, $position + 1);
+            if ($open === null || $tokens[$open]['code'] !== T_OPEN_PARENTHESIS) {
+                continue;
+            }
+
+            $close = $tokens[$open]['parenthesis_closer'] ?? null;
+            if (is_int($close) === false || $tokens[$open]['line'] === $tokens[$close]['line']) {
+                continue;
+            }
+
+            $diagnostic = new stdClass();
+            $diagnostic->line = $token['line'];
+            $diagnostic->column = $token['column'] ?? 1;
+            $diagnostic->loop = self::loopName($token['code']);
+            $diagnostics[$position] = $diagnostic;
+        }
+
+        ksort($diagnostics);
+
+        return $diagnostics;
+    }
+
+    /**
+     * @param list<TokenArray> $tokens
+     */
+    private static function isDoWhileTail(array $tokens, int $position): bool
+    {
+        $previous = self::previousMeaningful($tokens, $position - 1);
+        if ($previous === null || $tokens[$previous]['code'] !== T_CLOSE_CURLY_BRACKET) {
+            return false;
+        }
+
+        $opener = $tokens[$previous]['scope_opener'] ?? null;
+        if (is_int($opener) === false) {
+            return false;
+        }
+
+        $do = self::previousMeaningful($tokens, $opener - 1);
+
+        return $do !== null && $tokens[$do]['code'] === T_DO;
+    }
+
+    /**
+     * @param int|string $code
+     */
+    private static function loopName(int|string $code): string
+    {
+        return match ($code) {
+            T_FOR => 'for',
+            T_FOREACH => 'foreach',
+            T_WHILE => 'while',
+            default => 'loop',
+        };
+    }
+
+    /**
+     * @param list<TokenArray> $tokens
+     */
+    private static function nextMeaningful(array $tokens, int $position): ?int
+    {
+        for (; $position < count($tokens); ++$position) {
+            if (in_array($tokens[$position]['code'], Tokens::$emptyTokens, true)) {
+                continue;
+            }
+
+            return $position;
+        }
+
+        return null;
+    }
+
+    /**
+     * @param list<TokenArray> $tokens
+     */
+    private static function previousMeaningful(array $tokens, int $position): ?int
+    {
+        for (; $position >= 0; --$position) {
+            if (in_array($tokens[$position]['code'], Tokens::$emptyTokens, true)) {
+                continue;
+            }
+
+            return $position;
+        }
+
+        return null;
+    }
+}

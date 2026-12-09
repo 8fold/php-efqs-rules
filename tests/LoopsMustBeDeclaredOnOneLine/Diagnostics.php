@@ -20,11 +20,11 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(9, 5, 'foreach'),
-            self::diagnostic(17, 5, 'for'),
-            self::diagnostic(26, 5, 'while'),
-            self::diagnostic(34, 5, 'foreach'),
-            self::diagnostic(43, 5, 'foreach'),
+            self::diagnostic(8, 5, 'foreach'),
+            self::diagnostic(15, 5, 'for'),
+            self::diagnostic(24, 5, 'while'),
+            self::diagnostic(31, 5, 'foreach'),
+            self::diagnostic(40, 5, 'foreach'),
         ];
     }
 
