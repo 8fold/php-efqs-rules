@@ -25,6 +25,12 @@ final class PHPStanRuleTest extends RuleTestCase
         return new PHPStanRule();
     }
 
+    /** @return list<string> */
+    public static function getAdditionalConfigFiles(): array
+    {
+        return [__DIR__ . '/phpstan-fixture.neon'];
+    }
+
     #[Test]
     #[Group('phpstan')]
     public function compliant_callable_iteration_has_no_diagnostics(): void

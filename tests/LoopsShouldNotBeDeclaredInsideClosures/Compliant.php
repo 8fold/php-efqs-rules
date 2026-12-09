@@ -39,6 +39,14 @@ function compliantCallableIteration(array $values): array
             }
         };
 
+        function nestedNamedFunction(): void
+        {
+            // Named function boundary is nearest; the enclosing closure is not the target.
+            for ($index = 0; $index < random_int(0, 1); ++$index) {
+                break;
+            }
+        }
+
         $anonymousClass->iterate();
     };
 

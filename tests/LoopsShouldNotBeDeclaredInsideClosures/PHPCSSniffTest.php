@@ -35,29 +35,6 @@ final class PHPCSSniffTest extends TestCase
 
     #[Test]
     #[Group('phpcs')]
-    public function named_function_declared_inside_a_closure_has_no_diagnostic(): void
-    {
-        $source = <<<'PHP'
-<?php
-$callback = static function (): void {
-    function nestedNamedFunction(): void
-    {
-        // Named function boundary is nearest; the enclosing closure is not the target.
-        for ($index = 0; $index < random_int(0, 1); ++$index) {
-            break;
-        }
-    }
-};
-PHP;
-
-        $file = self::processSource($source);
-
-        parent::assertSame([], $file->getErrors());
-        parent::assertSame([], $file->getWarnings());
-    }
-
-    #[Test]
-    #[Group('phpcs')]
     public function each_literal_loop_inside_a_closure_is_reported_at_its_keyword(): void
     {
         $expected = [];
@@ -129,15 +106,6 @@ PHP;
     {
         [$ruleset, $config] = self::configuration();
         $file = new LocalFile($path, $ruleset, $config);
-        $file->process();
-
-        return $file;
-    }
-
-    private static function processSource(string $source): DummyFile
-    {
-        [$ruleset, $config] = self::configuration();
-        $file = new DummyFile($source, $ruleset, $config);
         $file->process();
 
         return $file;
