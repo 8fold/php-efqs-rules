@@ -42,6 +42,7 @@ final class PHPStanRule extends PHPStanRuleMust
         if (
             $node->isAnonymous()
             || $node->isAbstract()
+            || $node->extends !== null
             || $node->isFinal()
             || $node->name === null
             || AttributeClass::isDecorated($node, $scope)

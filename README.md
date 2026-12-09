@@ -64,8 +64,9 @@ parameters:
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
+| [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) ([details](#abstract-classes-must-declare-rationale)) | available | true | true |
 | [Class Name Strings Must Use Class Constants](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassNameStringsMustUseClassConstants/instructions.md) | available | true | true |
-| [Classes Should Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeStandalone/instructions.md) ([details](#classes-should-be-standalone)) | available | true | true |
+| [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) ([details](#classes-must-be-final)) | available | true | true |
 | [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) ([details](#files-must-import-class-names)) | available | true | true |
 | [Files Must Not Group Imported Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Logical Operands Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/LogicalOperandsMustBeInParentheses/instructions.md) ([details](#logical-operands-must-be-in-parentheses)) | available | true | true |
@@ -177,11 +178,10 @@ We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) ([details](#abstract-classes-must-declare-rationale)) | available | available | available |
-| [Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeFinal/instructions.md) ([details](#classes-must-be-final)) | available | available | available |
 | [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) ([details](#classes-must-be-standalone)) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) ([details](#classes-should-be-final)) | available | available | available |
+| [Classes Should Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeStandalone/instructions.md) ([details](#classes-should-be-standalone)) | available | available | available |
 | [Overridden Methods Must Declare Override](https://github.com/8fold/efqs-agents/blob/main/conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
 
 ## Conventions under consideration
@@ -214,7 +214,12 @@ The analyzers resolve direct imports, aliases, and fully-qualified attribute nam
 
 ### Classes MUST be final
 
-`ClassesMustBeFinal` reports named, concrete, non-final class declarations. Abstract classes and anonymous classes are exempt because abstract final is contradictory and anonymous classes cannot be declared final. Interfaces, traits, and enums are outside the convention by construction.
+`ClassesMustBeFinal` reports named, concrete, non-final class declarations
+that do not have an `extends` clause. Classes with an `extends` clause are
+governed by `SubclassesMustDeclareRationale`, including final concrete
+subclasses; abstract classes are governed by
+`AbstractClassesMustDeclareRationale`. Anonymous classes, interfaces, traits,
+and enums are outside the convention by construction.
 
 This is a MUST convention. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: `phpcs:ignore` and `phpcs:disable` comments suppress the sniff unless the run disables annotations, which applies to every sniff:
 
@@ -277,7 +282,9 @@ use Eightfold\EfqsContracts\SubclassRationale;
 class AdminUser extends User {}
 ```
 
-This is a MUST convention and remains inactive until explicitly adopted in repository analysis. PHPStan reports diagnostics as non-ignorable. PHPCS has no per-sniff equivalent: suppression annotations remain effective unless the consumer disables annotations for the run.
+This is a MUST convention. PHPStan reports diagnostics as non-ignorable.
+PHPCS has no per-sniff equivalent: suppression annotations remain effective
+unless the consumer disables annotations for the run.
 
 The analyzers resolve direct imports, aliases, and fully-qualified attribute names. The attribute is intentionally string-only; a consumer may define a string-backed enum or other structure without changing the convention.
 

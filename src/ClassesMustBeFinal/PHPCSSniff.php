@@ -47,6 +47,7 @@ final class PHPCSSniff implements Sniff
         if (
             self::hasModifier($tokens, $stackPtr, T_FINAL)
             || self::hasModifier($tokens, $stackPtr, T_ABSTRACT)
+            || self::hasExtends($tokens, $stackPtr)
             || AttributeResolver::hasAttribute($tokens, $stackPtr, Attribute::class)
         ) {
             return $stackPtr;
@@ -99,6 +100,29 @@ final class PHPCSSniff implements Sniff
                     true
                 )
             ) {
+                return false;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, ...}> $tokens
+     */
+    private static function hasExtends(array $tokens, int $class): bool
+    {
+        for ($position = $class + 1, $count = count($tokens); $position < $count; ++$position) {
+            $code = $tokens[$position]['code'];
+            if (in_array($code, Tokens::$emptyTokens, true)) {
+                continue;
+            }
+
+            if ($code === T_EXTENDS) {
+                return true;
+            }
+
+            if (in_array($code, [T_OPEN_CURLY_BRACKET, T_SEMICOLON], true)) {
                 return false;
             }
         }
