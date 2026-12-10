@@ -228,6 +228,10 @@ final class PHPCSSniffTest extends TestCase
     /** @return array{Ruleset, Config} */
     private static function configuration(): array
     {
+        require_once dirname(__DIR__) . '/OverriddenMethodsMustDeclareOverride/Contract.php';
+        require_once dirname(__DIR__) . '/OverriddenMethodsMustDeclareOverride/Trait.php';
+        require_once dirname(__DIR__) . '/OverriddenMethodsMustDeclareOverride/ConcreteParent.php';
+        require_once dirname(__DIR__) . '/OverriddenMethodsMustDeclareOverride/Compliant.php';
         require_once dirname(__DIR__, 4) . '/vendor/squizlabs/php_codesniffer/autoload.php';
 
         if (defined('PHP_CODESNIFFER_CBF') === false) {

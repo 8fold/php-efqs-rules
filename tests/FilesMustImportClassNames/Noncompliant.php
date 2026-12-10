@@ -2,9 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\FilesMustImportClassNames;
+namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride;
 
+use Exception;
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule as AliasedRule;
+use Eightfold\EfqsRules\PHPStanRuleMust;
 use stdClass;
+use function strlen;
+use const PHP_VERSION;
 
 /** @return list<object|string> */
 function noncompliantReferences(): array
@@ -50,26 +55,48 @@ function noncompliantQualifiedParameter(Eightfold\EfqsRules\PHPStanRuleMust $rul
 }
 
 // A same-namespace class reference must still be listed in the import block.
-function sameNamespaceReferences(PHPStanRule $rule): string
+function sameNamespaceReferences(Child $rule): string
 {
     // A same-namespace instantiation is an undeclared dependency.
-    $created = new PHPStanRule();
+    $created = new Child();
 
     // A same-namespace class reference in an anonymous class heritage is undeclared.
-    $child = new class extends PHPStanRule {
+    $child = new class extends ConcreteParent {
     };
 
     // A same-namespace instanceof reference is an undeclared dependency.
-    $accepted = $rule instanceof PHPStanRule;
+    $accepted = $rule instanceof Child;
 
     // A same-namespace static call is an undeclared dependency.
     $diagnostic = new stdClass();
 
-    return $accepted ? Message::help($diagnostic) : $child::identifier();
+    return $accepted ? Contract::class : Child::class;
 }
 
 // An unresolved bare name is outside this convention's scope.
 function unresolvedReference(): object
 {
     return new MissingClass();
+}
+
+function sameNamespaceShapes(Contract $contract): string
+{
+    $implementation = new class implements Contract {
+        use SuppliesMarkedSave;
+
+        public function contract(): void
+        {
+        }
+
+        public function nullable(): ?Contract
+        {
+            return null;
+        }
+    };
+
+    try {
+        throw new Exception();
+    } catch (Contract $exception) {
+        return $exception->getMessage() . strlen((string) PHP_VERSION) . $contract::class . $implementation::class;
+    }
 }

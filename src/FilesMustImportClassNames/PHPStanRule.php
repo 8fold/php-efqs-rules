@@ -22,6 +22,7 @@ use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
 use PhpParser\Node\Stmt\Class_;
 use PhpParser\Node\Stmt\ClassMethod;
+use PhpParser\Node\Stmt\Catch_;
 use PhpParser\Node\Stmt\Enum_;
 use PhpParser\Node\Stmt\Function_;
 use PhpParser\Node\Stmt\GroupUse;
@@ -53,7 +54,7 @@ final class PHPStanRule extends PHPStanRuleMust
 
     private static ?ReflectionProvider $reflectionProvider = null;
 
-    private const array REFERENCE_FIELDS = ['class', 'extends', 'implements', 'traits', 'name'];
+    private const array REFERENCE_FIELDS = ['class', 'extends', 'implements', 'traits', 'name', 'types'];
 
     private const array TYPE_FIELDS = ['type', 'returnType'];
 
@@ -114,9 +115,13 @@ final class PHPStanRule extends PHPStanRuleMust
 
         $importedNames = [];
         foreach ($imports as $declaration) {
-            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer finds imports, inner records their aliases. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer finds imports, inner records their aliases.)
-            foreach ($finder->findInstanceOf([$declaration], Name::class) as $name) {
-                $importedNames[$name->getLast()] = true;
+            $defaultType = $declaration->type;
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer iterates import declarations, inner records their class aliases. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer iterates import declarations, inner records their class aliases.)
+            foreach ($declaration->uses as $use) {
+                $type = ($use->type === Use_::TYPE_UNKNOWN) ? $defaultType : $use->type;
+                if ($type === Use_::TYPE_NORMAL) {
+                    $importedNames[$use->alias?->toString() ?? $use->name->getLast()] = true;
+                }
             }
         }
 
@@ -187,6 +192,7 @@ final class PHPStanRule extends PHPStanRuleMust
             $finder->findInstanceOf($nodes, Enum_::class),
             $finder->findInstanceOf($nodes, Interface_::class),
             $finder->findInstanceOf($nodes, TraitUse::class),
+            $finder->findInstanceOf($nodes, Catch_::class),
         );
         $typeParents = array_merge(
             $finder->findInstanceOf($nodes, Param::class),
@@ -201,12 +207,7 @@ final class PHPStanRule extends PHPStanRuleMust
             $fields = self::REFERENCE_FIELDS;
             // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer iterates reference parents, inner checks the finite class-reference fields. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer iterates reference parents, inner checks the finite class-reference fields.)
             foreach ($fields as $field) {
-                if (
-                    property_exists($parent, $field)
-                    && ($parent->{$field} instanceof Name)
-                ) {
-                    $references[spl_object_id($parent->{$field})] = true;
-                }
+                self::collectReferenceField($references, $parent, $field);
             }
         }
         foreach ($typeParents as $parent) {
@@ -226,6 +227,30 @@ final class PHPStanRule extends PHPStanRuleMust
         }
 
         return $references;
+    }
+
+    /**
+     * @param array<int, true> $references
+     */
+    private static function collectReferenceField(array &$references, Node $parent, string $field): void
+    {
+        if (property_exists($parent, $field) === false) {
+            return;
+        }
+
+        $value = $parent->{$field};
+        if ($value instanceof Name) {
+            $references[spl_object_id($value)] = true;
+            return;
+        }
+
+        if (is_array($value)) {
+            foreach ($value as $item) {
+                if ($item instanceof Name) {
+                    $references[spl_object_id($item)] = true;
+                }
+            }
+        }
     }
 
     protected static function main(stdClass $diagnostic): string

@@ -54,7 +54,7 @@ final class PHPStanRuleTest extends RuleTestCase
             ];
         }
 
-        parent::analyse([__DIR__ . '/Noncompliant.php'], $expected);
+        parent::analyse(self::noncompliantFiles(), $expected);
     }
 
     #[Test]
@@ -62,7 +62,7 @@ final class PHPStanRuleTest extends RuleTestCase
     public function each_diagnostic_uses_the_convention_identifier(): void
     {
         $identifiers = [];
-        foreach ($this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']) as $error) {
+        foreach ($this->gatherAnalyserErrors(self::noncompliantFiles()) as $error) {
             $identifiers[] = $error->getIdentifier();
         }
 
@@ -76,11 +76,23 @@ final class PHPStanRuleTest extends RuleTestCase
     #[Group('phpstan')]
     public function diagnostics_cannot_be_ignored(): void
     {
-        $errors = $this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']);
+        $errors = $this->gatherAnalyserErrors(self::noncompliantFiles());
 
         parent::assertCount(count(Diagnostics::noncompliant()), $errors);
         foreach ($errors as $error) {
             parent::assertFalse($error->canBeIgnored());
         }
+    }
+
+    /** @return list<string> */
+    private static function noncompliantFiles(): array
+    {
+        return [
+            __DIR__ . '/../OverriddenMethodsMustDeclareOverride/Contract.php',
+            __DIR__ . '/../OverriddenMethodsMustDeclareOverride/Trait.php',
+            __DIR__ . '/../OverriddenMethodsMustDeclareOverride/ConcreteParent.php',
+            __DIR__ . '/../OverriddenMethodsMustDeclareOverride/Compliant.php',
+            __DIR__ . '/Noncompliant.php',
+        ];
     }
 }

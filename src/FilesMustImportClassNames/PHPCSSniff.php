@@ -46,7 +46,7 @@ final class PHPCSSniff implements Sniff
     ];
 
     /** Scopes in which `use` imports a trait, never a class name. */
-    private const array CLASS_LIKE = [T_CLASS, T_TRAIT, T_ANON_CLASS, T_ENUM];
+    private const array CLASS_LIKE = [T_CLASS, T_INTERFACE, T_TRAIT, T_ANON_CLASS, T_ENUM];
 
     /** @return list<int|string> */
     public function register(): array
@@ -99,7 +99,10 @@ final class PHPCSSniff implements Sniff
             }
 
             if ($code === T_USE) {
-                return array_intersect(self::CLASS_LIKE, $tokens[$position]['conditions']) === [];
+                return array_intersect(
+                    self::CLASS_LIKE,
+                    array_merge($tokens[$position]['conditions'], $tokens[$statement]['conditions']),
+                ) === [];
             }
 
             if ($code === T_NAMESPACE) {
@@ -153,17 +156,55 @@ final class PHPCSSniff implements Sniff
                     [T_STRING, T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED],
                     true,
                 )
-                && (
-                    $token['content'] === $name
-                    || str_ends_with($token['content'], '\\' . $name)
-                )
-                && self::isImportUse($tokens, $position)
+                && self::isClassImportUse($tokens, $position)
+                && self::importedName($tokens, $position) === $name
             ) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function isClassImportUse(array $tokens, int $position): bool
+    {
+        if (self::isImportUse($tokens, $position) === false) {
+            return false;
+        }
+
+        $usePosition = self::previousToken($tokens, $position, T_USE);
+        if ($usePosition === null) {
+            return false;
+        }
+
+        for ($cursor = $usePosition + 1; $cursor < $position; ++$cursor) {
+            if (in_array($tokens[$cursor]['code'], [T_FUNCTION, T_CONST], true)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function importedName(array $tokens, int $position): string
+    {
+        $next = self::nextSignificant($tokens, $position);
+        if ($next !== null && $tokens[$next]['code'] === T_AS) {
+            $alias = self::nextSignificant($tokens, $next);
+            if ($alias !== null) {
+                return $tokens[$alias]['content'];
+            }
+        }
+
+        $parts = explode('\\', $tokens[$position]['content']);
+
+        return (string) end($parts);
     }
 
     /**
@@ -179,7 +220,7 @@ final class PHPCSSniff implements Sniff
             $previous = self::previousSignificant($tokens, $position);
             if (
                 $previous !== null
-                && in_array($tokens[$previous]['code'], self::CLASS_LIKE, true)
+                    && in_array($tokens[$previous]['code'], self::CLASS_LIKE, true)
             ) {
                 return true;
             }
@@ -206,6 +247,10 @@ final class PHPCSSniff implements Sniff
 
         if (
             in_array($previousCode, [T_NEW, T_INSTANCEOF, T_EXTENDS, T_IMPLEMENTS, T_ATTRIBUTE], true)
+            || (
+                $previousCode === T_USE
+                && array_intersect(self::CLASS_LIKE, $tokens[$position]['conditions']) !== []
+            )
             || $nextCode === T_DOUBLE_COLON
             || $nextCode === T_VARIABLE
             || in_array($previousCode, ['|', '&'], true)
@@ -214,8 +259,12 @@ final class PHPCSSniff implements Sniff
             return true;
         }
 
-        return $previousCode === ':'
-            && in_array($nextCode, ['{', ';', ',', T_CLOSE_PARENTHESIS], true);
+        return in_array($previousCode, [':', T_NULLABLE], true)
+            && in_array(
+                $nextCode,
+                ['{', ';', ',', T_OPEN_CURLY_BRACKET, T_SEMICOLON, T_COMMA, T_CLOSE_PARENTHESIS],
+                true,
+            );
     }
 
     /**
@@ -280,6 +329,20 @@ final class PHPCSSniff implements Sniff
         $count = count($tokens);
         for ($cursor = $position + 1; $cursor < $count; ++$cursor) {
             if ($tokens[$cursor]['code'] !== T_WHITESPACE) {
+                return $cursor;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function previousToken(array $tokens, int $position, int|string $target): ?int
+    {
+        for ($cursor = $position - 1; $cursor >= 0; --$cursor) {
+            if ($tokens[$cursor]['code'] === $target) {
                 return $cursor;
             }
         }
