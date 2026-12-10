@@ -51,7 +51,7 @@ final class PHPCSSniff implements Sniff
     /** @return list<int|string> */
     public function register(): array
     {
-        return [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED, T_STRING];
+        return [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED, T_NAME_RELATIVE, T_STRING];
     }
 
     public function process(File $phpcsFile, int $stackPtr): int
@@ -125,7 +125,7 @@ final class PHPCSSniff implements Sniff
         if (
             str_contains($name, '\\')
             || self::isImportedName($tokens, $name)
-            || self::isDeclaredName($tokens, $name)
+            || self::isDeclaredName($tokens, $position)
             || self::isClassReferenceContext($tokens, $position) === false
         ) {
             return false;
@@ -181,7 +181,10 @@ final class PHPCSSniff implements Sniff
         }
 
         for ($cursor = $usePosition + 1; $cursor < $position; ++$cursor) {
-            if (in_array($tokens[$cursor]['code'], [T_FUNCTION, T_CONST], true)) {
+            if (
+                in_array($tokens[$cursor]['code'], [T_FUNCTION, T_CONST], true)
+                || in_array(strtolower($tokens[$cursor]['content']), ['function', 'const'], true)
+            ) {
                 return false;
             }
         }
@@ -210,20 +213,11 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
-    private static function isDeclaredName(array $tokens, string $name): bool
+    private static function isDeclaredName(array $tokens, int $position): bool
     {
-        foreach ($tokens as $position => $token) {
-            if ($token['code'] !== T_STRING || $token['content'] !== $name) {
-                continue;
-            }
-
-            $previous = self::previousSignificant($tokens, $position);
-            if (
-                $previous !== null
-                    && in_array($tokens[$previous]['code'], self::CLASS_LIKE, true)
-            ) {
-                return true;
-            }
+        $previous = self::previousSignificant($tokens, $position);
+        if ($previous !== null && in_array($tokens[$previous]['code'], self::CLASS_LIKE, true)) {
+            return true;
         }
 
         return false;
@@ -251,6 +245,10 @@ final class PHPCSSniff implements Sniff
                 $previousCode === T_USE
                 && array_intersect(self::CLASS_LIKE, $tokens[$position]['conditions']) !== []
             )
+            || (
+                in_array($previousCode, [',', T_COMMA], true)
+                && self::isHeritageListContext($tokens, $position)
+            )
             || $nextCode === T_DOUBLE_COLON
             || $nextCode === T_VARIABLE
             || in_array($previousCode, ['|', '&'], true)
@@ -265,6 +263,25 @@ final class PHPCSSniff implements Sniff
                 ['{', ';', ',', T_OPEN_CURLY_BRACKET, T_SEMICOLON, T_COMMA, T_CLOSE_PARENTHESIS],
                 true,
             );
+    }
+
+    /**
+     * @param list<array{code: int|string, conditions: array<int, int|string>, ...}> $tokens
+     */
+    private static function isHeritageListContext(array $tokens, int $position): bool
+    {
+        for ($cursor = $position - 1; $cursor >= 0; --$cursor) {
+            $code = $tokens[$cursor]['code'];
+            if (in_array($code, self::STATEMENT_ENDS, true)) {
+                return false;
+            }
+
+            if (in_array($code, [T_EXTENDS, T_IMPLEMENTS], true)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

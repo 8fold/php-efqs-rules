@@ -31,7 +31,10 @@ final class PHPStanRuleTest extends RuleTestCase
     #[Group('phpstan')]
     public function compliant_magic_method_constructs_have_no_diagnostics(): void
     {
-        parent::analyse([__DIR__ . '/Compliant.php'], []);
+        parent::analyse([
+            __DIR__ . '/CompliantMagicMethodsTarget.php',
+            __DIR__ . '/Compliant.php',
+        ], []);
     }
 
     #[Test]

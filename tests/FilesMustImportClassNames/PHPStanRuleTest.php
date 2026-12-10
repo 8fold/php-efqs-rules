@@ -90,6 +90,7 @@ final class PHPStanRuleTest extends RuleTestCase
         return [
             __DIR__ . '/../OverriddenMethodsMustDeclareOverride/Contract.php',
             __DIR__ . '/../OverriddenMethodsMustDeclareOverride/Trait.php',
+            __DIR__ . '/../OverriddenMethodsMustDeclareOverride/Widget.php',
             __DIR__ . '/../OverriddenMethodsMustDeclareOverride/ConcreteParent.php',
             __DIR__ . '/../OverriddenMethodsMustDeclareOverride/Compliant.php',
             __DIR__ . '/Noncompliant.php',

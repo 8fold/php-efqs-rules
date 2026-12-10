@@ -29,6 +29,7 @@ final class PHPCSSniffTest extends TestCase
     #[Group('phpcs')]
     public function compliant_magic_method_constructs_have_no_diagnostics(): void
     {
+        require_once __DIR__ . '/CompliantMagicMethodsTarget.php';
         $file = self::process(__DIR__ . '/Compliant.php');
 
         parent::assertSame([], $file->getErrors());

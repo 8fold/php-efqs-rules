@@ -125,12 +125,12 @@ final class PHPStanRule extends PHPStanRuleMust
             }
         }
 
-        $declaredNames = [];
+        $declaredNameIds = [];
         foreach (self::CLASS_LIKE_NODE_TYPES as $classLike) {
             // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer iterates class-like node types, inner records declarations. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer iterates class-like node types, inner records declarations.)
             foreach ($finder->findInstanceOf($nodes, $classLike) as $declaration) {
                 if ($declaration->name !== null) {
-                    $declaredNames[$declaration->name->toString()] = true;
+                    $declaredNameIds[spl_object_id($declaration->name)] = true;
                 }
             }
         }
@@ -150,7 +150,7 @@ final class PHPStanRule extends PHPStanRuleMust
             if (
                 isset($classReferences[spl_object_id($name)])
                 && isset($importedNames[$name->toString()]) === false
-                && isset($declaredNames[$name->toString()]) === false
+                && isset($declaredNameIds[spl_object_id($name)]) === false
                 && self::resolvesToSameNamespaceClass($name, $namespace)
             ) {
                 $names[] = $name;

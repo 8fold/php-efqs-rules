@@ -30,6 +30,7 @@ final class PHPCSSniffTest extends TestCase
     #[Group('phpcs')]
     public function compliant_named_and_anonymous_subclasses_have_no_diagnostics(): void
     {
+        require_once __DIR__ . '/parent.php';
         $compliant = self::process(__DIR__ . '/Compliant.php');
         $alias = self::process(__DIR__ . '/AliasCompliant.php');
         $fullyQualified = self::process(__DIR__ . '/FullyQualifiedCompliant.php');

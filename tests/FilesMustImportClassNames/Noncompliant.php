@@ -10,6 +10,22 @@ use Eightfold\EfqsRules\PHPStanRuleMust;
 use stdClass;
 use function strlen;
 use const PHP_VERSION;
+use function Eightfold\EfqsRules\PHPStanRuleMust\widget;
+use const Eightfold\EfqsRules\PHPStanRuleMust\WIDGET;
+
+// phpcs:disable PSR1.Classes.ClassDeclaration.MultipleClasses
+interface LocalInterface
+{
+}
+
+interface ExtendedInterface extends LocalInterface
+{
+}
+
+final class PHPStanRule
+{
+}
+// phpcs:enable PSR1.Classes.ClassDeclaration.MultipleClasses
 
 /** @return list<object|string> */
 function noncompliantReferences(): array
@@ -39,7 +55,26 @@ function noncompliantReferences(): array
     // Qualified static references also belong in the import list.
     $qualifiedIdentifier = Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule::identifier();
 
-    return [$rule, $identifier, $isRule, $extension, $name, $now, $qualified, $qualifiedIdentifier];
+    // A name anchored to the current namespace by the operator is also an undeclared dependency.
+    $contract = namespace\Diagnostics::noncompliant();
+
+    // An aliased import is exempt while the original bare name remains undeclared.
+    $aliased = new AliasedRule();
+    $bare = new PHPStanRule();
+
+    return [
+        $rule,
+        $identifier,
+        $isRule,
+        $extension,
+        $name,
+        $now,
+        $qualified,
+        $qualifiedIdentifier,
+        $contract,
+        $aliased,
+        $bare,
+    ];
 }
 
 // A fully qualified parameter type is a dependency the import list does not declare.
@@ -81,7 +116,7 @@ function unresolvedReference(): object
 
 function sameNamespaceShapes(Contract $contract): string
 {
-    $implementation = new class implements Contract {
+    $implementation = new class implements Contract, ExtendedInterface {
         use SuppliesMarkedSave;
 
         public function contract(): void
@@ -93,10 +128,17 @@ function sameNamespaceShapes(Contract $contract): string
             return null;
         }
     };
+    $pollutedFunctionImport = new widget();
+    $pollutedConstantImport = new WIDGET();
 
     try {
         throw new Exception();
     } catch (Contract $exception) {
-        return $exception->getMessage() . strlen((string) PHP_VERSION) . $contract::class . $implementation::class;
+        return $exception->getMessage()
+            . strlen((string) PHP_VERSION)
+            . $contract::class
+            . $implementation::class
+            . $pollutedFunctionImport::class
+            . $pollutedConstantImport::class;
     }
 }
