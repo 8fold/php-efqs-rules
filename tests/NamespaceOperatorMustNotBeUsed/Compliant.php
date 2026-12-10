@@ -4,27 +4,27 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\NamespaceOperatorMustNotBeUsed;
 
-use Eightfold\EfqsRules\Tests\NamespaceOperatorMustNotBeUsed\Transport\Send;
-use function Eightfold\EfqsRules\Tests\NamespaceOperatorMustNotBeUsed\measure;
-use const Eightfold\EfqsRules\Tests\NamespaceOperatorMustNotBeUsed\LIMIT;
+use DateTime;
+use function strlen;
+use const PHP_INT_MAX;
 
 /** @return list<mixed> */
 function compliantReferences(): array
 {
     // A class is imported with use and referenced by its unqualified name.
-    $object = new Send();
+    $object = new DateTime();
 
     // A static call goes through the imported class name.
-    $json = Send::json([]);
+    $now = DateTime::createFromFormat('Y', '2026');
 
     // A function is imported with use function and called unqualified.
-    $length = measure('x');
+    $length = strlen('x');
 
     // A constant is imported with use const and read unqualified.
-    $limit = LIMIT;
+    $limit = PHP_INT_MAX;
 
     // The word namespace in a string or comment is not the operator: namespace\Transport\Send.
     $text = 'namespace\Transport\Send';
 
-    return [$object, $json, $length, $limit, $text];
+    return [$object, $now, $length, $limit, $text];
 }
