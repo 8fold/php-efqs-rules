@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\LoopsMustIterateNamedExpressions;
 
 use Eightfold\EfqsRules\LoopsMustIterateNamedExpressions\Message;
 
-
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;

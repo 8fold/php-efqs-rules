@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\TernaryConditionsMustBeInParentheses;
 
 use Eightfold\EfqsRules\TernaryConditionsMustBeInParentheses\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use LogicException;
 use PhpParser\Node;

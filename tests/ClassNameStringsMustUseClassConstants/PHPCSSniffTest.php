@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\ClassNameStringsMustUseClassConstants;
 
 use Eightfold\EfqsRules\Tests\ClassNameStringsMustUseClassConstants\Diagnostics;
 
-
 use Eightfold\EfqsRules\ClassNameStringsMustUseClassConstants\Message;
 use LogicException;
 use PHP_CodeSniffer\Config;

@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\LoopsShouldNotBeNested;
 
 use Eightfold\EfqsRules\Tests\LoopsShouldNotBeNested\Diagnostics;
 
-
 use Eightfold\EfqsRules\LoopsShouldNotBeNested\Message;
 use Eightfold\EfqsRules\LoopsShouldNotBeNested\PHPStanRule;
 use LogicException;

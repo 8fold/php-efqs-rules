@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\ClassesShouldBeFinal;
 
 use Eightfold\EfqsRules\Tests\ClassesShouldBeFinal\Diagnostics;
 
-
 use Eightfold\EfqsRules\ClassesShouldBeFinal\Message;
 use Eightfold\EfqsRules\ClassesShouldBeFinal\PHPStanRule;
 use LogicException;

@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\ClassesMustBeStandalone;
 
 use Eightfold\EfqsRules\ClassesMustBeStandalone\Message;
 
-
 use Attribute;
 use Eightfold\EfqsPHPCS\AttributeResolver;
 use LogicException;

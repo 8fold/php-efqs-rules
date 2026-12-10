@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\ClassesShouldBeFinal;
 
 use Eightfold\EfqsRules\ClassesShouldBeFinal\Message;
 
-
 use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\PHPStanRule as MustRule;
 use Eightfold\EfqsRules\AttributeClass;
 use Eightfold\EfqsRules\PHPStanRuleShould;

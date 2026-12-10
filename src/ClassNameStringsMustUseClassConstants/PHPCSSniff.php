@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\ClassNameStringsMustUseClassConstants;
 
 use Eightfold\EfqsRules\ClassNameStringsMustUseClassConstants\Message;
 
-
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;

@@ -7,7 +7,6 @@ namespace Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly;
 use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\MagicMethods;
 use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use LogicException;
 use PhpParser\Node;

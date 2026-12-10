@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\SubclassesMustDeclareRationale;
 
 use Eightfold\EfqsRules\SubclassesMustDeclareRationale\Message;
 
-
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsPHPCS\AttributeResolver;
 use Eightfold\EfqsRules\PHPCSSniffCategory;

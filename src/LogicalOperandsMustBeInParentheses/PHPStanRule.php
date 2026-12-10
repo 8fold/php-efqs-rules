@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use LogicException;
 use PhpParser\Node;

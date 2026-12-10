@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\OverriddenMethodsMustDeclareOverride;
 
 use Eightfold\EfqsRules\OverriddenMethodsMustDeclareOverride\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\ClassMethod;

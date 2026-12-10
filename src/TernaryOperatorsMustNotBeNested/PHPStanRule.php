@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\TernaryOperatorsMustNotBeNested;
 
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeNested\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use LogicException;
 use PhpParser\Node;

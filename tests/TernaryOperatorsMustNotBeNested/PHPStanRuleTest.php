@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\TernaryOperatorsMustNotBeNested;
 
 use Eightfold\EfqsRules\Tests\TernaryOperatorsMustNotBeNested\Diagnostics;
 
-
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeNested\Message;
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeNested\PHPStanRule;
 use LogicException;

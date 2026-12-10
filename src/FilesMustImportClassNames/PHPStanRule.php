@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\FilesMustImportClassNames;
 
 use Eightfold\EfqsRules\FilesMustImportClassNames\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
 use PhpParser\Node\Attribute;

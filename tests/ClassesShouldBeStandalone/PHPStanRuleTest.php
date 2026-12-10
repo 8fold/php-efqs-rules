@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\ClassesShouldBeStandalone;
 
 use Eightfold\EfqsRules\Tests\ClassesShouldBeStandalone\Diagnostics;
 
-
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\ClassesShouldBeStandalone\Message;
 use Eightfold\EfqsRules\ClassesShouldBeStandalone\PHPStanRule;

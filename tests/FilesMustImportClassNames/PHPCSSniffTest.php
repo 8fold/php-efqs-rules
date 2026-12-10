@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
 use Eightfold\EfqsRules\Tests\FilesMustImportClassNames\Diagnostics;
 
-
 use Eightfold\EfqsRules\FilesMustImportClassNames\Message;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;

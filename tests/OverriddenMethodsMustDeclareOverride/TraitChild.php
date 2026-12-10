@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride;
 
 use Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride\ConcreteParent;
 
-
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('Fixture child: the override convention needs an extending class.')]

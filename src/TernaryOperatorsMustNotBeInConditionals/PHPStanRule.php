@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals;
 
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use LogicException;
 use PhpParser\Node;

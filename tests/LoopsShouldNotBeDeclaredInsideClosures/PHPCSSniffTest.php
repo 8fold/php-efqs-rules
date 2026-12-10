@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\LoopsShouldNotBeDeclaredInsideClosures;
 
 use Eightfold\EfqsRules\Tests\LoopsShouldNotBeDeclaredInsideClosures\Diagnostics;
 
-
 use Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures\Message;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;

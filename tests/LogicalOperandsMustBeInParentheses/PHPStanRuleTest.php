@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
 use Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses\Diagnostics;
 
-
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule;
 use LogicException;

@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\LoopsMustIterateNamedExpressions;
 
 use Eightfold\EfqsRules\LoopsMustIterateNamedExpressions\Message;
 
-
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;

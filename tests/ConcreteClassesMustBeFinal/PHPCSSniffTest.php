@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\ConcreteClassesMustBeFinal;
 
 use Eightfold\EfqsRules\Tests\ConcreteClassesMustBeFinal\Diagnostics;
 
-
 use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\Message;
 use LogicException;
 use PHP_CodeSniffer\Config;

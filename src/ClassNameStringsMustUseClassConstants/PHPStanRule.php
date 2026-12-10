@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\ClassNameStringsMustUseClassConstants;
 
 use Eightfold\EfqsRules\ClassNameStringsMustUseClassConstants\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
 use PhpParser\Node\Scalar\String_;

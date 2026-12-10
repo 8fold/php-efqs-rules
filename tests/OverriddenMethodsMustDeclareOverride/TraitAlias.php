@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride;
 
 use Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride\AliasParent;
 
-
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('Fixture consumer: trait aliases are not overrides.')]

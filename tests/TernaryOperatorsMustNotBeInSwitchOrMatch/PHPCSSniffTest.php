@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\TernaryOperatorsMustNotBeInSwitchOrMatch;
 
 use Eightfold\EfqsRules\Tests\TernaryOperatorsMustNotBeInSwitchOrMatch\Diagnostics;
 
-
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch\Message;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;

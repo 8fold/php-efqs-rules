@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\LoopsShouldNotBeNested;
 
 use Eightfold\EfqsRules\LoopsShouldNotBeNested\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleShould;
 use PhpParser\Node;
 use PhpParser\Node\Expr\ArrowFunction;

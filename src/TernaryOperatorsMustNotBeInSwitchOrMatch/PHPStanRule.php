@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch;
 
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use LogicException;
 use PhpParser\Node;

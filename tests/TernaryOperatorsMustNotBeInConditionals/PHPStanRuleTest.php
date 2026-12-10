@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\TernaryOperatorsMustNotBeInConditionals;
 
 use Eightfold\EfqsRules\Tests\TernaryOperatorsMustNotBeInConditionals\Diagnostics;
 
-
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals\Message;
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals\PHPStanRule;
 use LogicException;

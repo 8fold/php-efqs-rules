@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Configuration;
 
 use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 
-
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use RuntimeException;
 

@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch;
 
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch\Message;
 
-
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 use PHP_CodeSniffer\Util\Tokens;

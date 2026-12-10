@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\LoopsMustBeDeclaredOnOneLine;
 
 use Eightfold\EfqsRules\LoopsMustBeDeclaredOnOneLine\Message;
 
-
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;

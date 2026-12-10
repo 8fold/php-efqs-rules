@@ -7,7 +7,6 @@ namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride;
 use Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride\ConcreteParent;
 use Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride\Contract;
 
-
 use Override;
 
 use Eightfold\EfqsContracts\SubclassRationale;

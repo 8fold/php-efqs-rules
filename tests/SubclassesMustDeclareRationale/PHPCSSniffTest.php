@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\SubclassesMustDeclareRationale;
 
 use Eightfold\EfqsRules\Tests\SubclassesMustDeclareRationale\Diagnostics;
 
-
 use Eightfold\EfqsRules\SubclassesMustDeclareRationale\Message;
 use LogicException;
 use PHP_CodeSniffer\Config;

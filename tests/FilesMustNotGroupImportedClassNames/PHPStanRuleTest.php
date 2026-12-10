@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\FilesMustNotGroupImportedClassNames;
 
 use Eightfold\EfqsRules\Tests\FilesMustNotGroupImportedClassNames\Diagnostics;
 
-
 use Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames\Message;
 use Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames\PHPStanRule;
 use LogicException;

@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\ClassesMustBeStandalone;
 
 use Eightfold\EfqsRules\Tests\ClassesMustBeStandalone\Diagnostics;
 
-
 use Eightfold\EfqsRules\ClassesMustBeStandalone\Message;
 use Eightfold\EfqsRules\ClassesMustBeStandalone\PHPStanRule;
 use LogicException;

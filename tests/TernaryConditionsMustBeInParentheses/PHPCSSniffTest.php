@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\TernaryConditionsMustBeInParentheses;
 
 use Eightfold\EfqsRules\Tests\TernaryConditionsMustBeInParentheses\Diagnostics;
 
-
 use Eightfold\EfqsRules\TernaryConditionsMustBeInParentheses\Message;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;

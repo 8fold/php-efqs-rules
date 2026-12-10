@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\MagicMethodsMustNotBeCalledDirectly;
 
 use Eightfold\EfqsRules\Tests\MagicMethodsMustNotBeCalledDirectly\Diagnostics;
 
-
 use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\Message;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;

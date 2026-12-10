@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\AbstractClassesMustDeclareRationale;
 
 use Eightfold\EfqsRules\AbstractClassesMustDeclareRationale\Message;
 
-
 use Eightfold\EfqsContracts\AbstractRationale;
 use Eightfold\EfqsRules\AttributeClass;
 use Eightfold\EfqsRules\PHPStanRuleMust;

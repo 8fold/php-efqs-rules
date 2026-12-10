@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Tests\LoopsShouldNotBeNested;
 
 use Eightfold\EfqsRules\Tests\LoopsShouldNotBeNested\Diagnostics;
 
-
 use Eightfold\EfqsRules\LoopsShouldNotBeNested\Message;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;

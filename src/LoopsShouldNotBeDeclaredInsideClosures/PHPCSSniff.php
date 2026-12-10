@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures;
 
 use Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures\Message;
 
-
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;

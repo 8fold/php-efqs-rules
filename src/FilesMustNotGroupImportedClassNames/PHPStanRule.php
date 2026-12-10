@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames;
 
 use Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames\Message;
 
-
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\GroupUse;

@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames;
 
 use Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames\Message;
 
-
 use LogicException;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
