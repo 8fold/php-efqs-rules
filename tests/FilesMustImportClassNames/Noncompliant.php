@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
+namespace Eightfold\EfqsRules\FilesMustImportClassNames;
 
-use Attribute;
+use stdClass;
 
 /** @return list<object|string> */
 function noncompliantReferences(): array
@@ -50,28 +50,22 @@ function noncompliantQualifiedParameter(Eightfold\EfqsRules\PHPStanRuleMust $rul
 }
 
 // A same-namespace class reference must still be listed in the import block.
-#[Attribute(Attribute::TARGET_FUNCTION)]
-class LocalDependency
+function sameNamespaceReferences(PHPStanRule $rule): string
 {
-    public static function create(): self
-    {
-        return new self();
-    }
-}
+    // A same-namespace instantiation is an undeclared dependency.
+    $created = new PHPStanRule();
 
-// The attribute class is in this file's namespace but is not imported.
-#[LocalDependency]
-function localConsumer(LocalDependency $dependency): LocalDependency
-{
     // A same-namespace class reference in an anonymous class heritage is undeclared.
-    $child = new class extends LocalDependency {
+    $child = new class extends PHPStanRule {
     };
 
     // A same-namespace instanceof reference is an undeclared dependency.
-    $accepted = $dependency instanceof LocalDependency;
+    $accepted = $rule instanceof PHPStanRule;
 
-    // A same-namespace static call and return type are undeclared dependencies.
-    return $accepted ? $child : LocalDependency::create();
+    // A same-namespace static call is an undeclared dependency.
+    $diagnostic = new stdClass();
+
+    return $accepted ? Message::help($diagnostic) : $child::identifier();
 }
 
 // An unresolved bare name is outside this convention's scope.

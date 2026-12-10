@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
 use DateTime;
+use Eightfold\EfqsRules\FilesMustImportClassNames\Message;
+use Eightfold\EfqsRules\FilesMustImportClassNames\PHPStanRule;
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule as LogicalRule;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PHPStan\Analyser\Scope;
@@ -35,12 +37,11 @@ final class Diagnostics
             self::diagnostic(41, 32, '\\' . Scope::class),
             self::diagnostic(47, 41, PHPStanRuleMust::class),
             self::diagnostic(49, 29, PHPStanRuleMust::class),
-            self::diagnostic(63, 3, 'LocalDependency'),
-            self::diagnostic(64, 24, 'LocalDependency'),
-            self::diagnostic(64, 54, 'LocalDependency'),
-            self::diagnostic(67, 32, 'LocalDependency'),
-            self::diagnostic(71, 40, 'LocalDependency'),
-            self::diagnostic(74, 33, 'LocalDependency'),
+            self::diagnostic(53, 34, PHPStanRule::class),
+            self::diagnostic(56, 20, PHPStanRule::class),
+            self::diagnostic(59, 32, PHPStanRule::class),
+            self::diagnostic(63, 34, PHPStanRule::class),
+            self::diagnostic(68, 24, Message::class),
         ];
     }
 
