@@ -50,7 +50,7 @@ final class PHPCSSniff implements Sniff
     /** @return list<int|string> */
     public function register(): array
     {
-        return [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED];
+        return [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED, T_NAME_RELATIVE];
     }
 
     public function process(File $phpcsFile, int $stackPtr): int

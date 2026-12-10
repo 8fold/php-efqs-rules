@@ -32,7 +32,10 @@ function noncompliantReferences(): array
     // Qualified static references also belong in the import list.
     $qualifiedIdentifier = Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule::identifier();
 
-    return [$rule, $identifier, $isRule, $extension, $name, $now, $qualified, $qualifiedIdentifier];
+    // A name anchored to the current namespace by the operator is also an undeclared dependency.
+    $contract = namespace\Diagnostics::noncompliant();
+
+    return [$rule, $identifier, $isRule, $extension, $name, $now, $qualified, $qualifiedIdentifier, $contract];
 }
 
 // A fully qualified parameter type is a dependency the import list does not declare.

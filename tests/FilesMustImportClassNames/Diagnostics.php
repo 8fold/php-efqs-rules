@@ -32,9 +32,11 @@ final class Diagnostics
             self::diagnostic(27, 16, '\\' . DateTime::class),
             self::diagnostic(30, 22, LogicalRule::class),
             self::diagnostic(33, 28, LogicalRule::class),
-            self::diagnostic(39, 32, '\\' . Scope::class),
-            self::diagnostic(45, 41, PHPStanRuleMust::class),
-            self::diagnostic(47, 29, PHPStanRuleMust::class),
+            // The operand is the source form as written, not the resolved FQCN.
+            self::diagnostic(36, 17, 'namespace\Diagnostics'),
+            self::diagnostic(42, 32, '\\' . Scope::class),
+            self::diagnostic(48, 41, PHPStanRuleMust::class),
+            self::diagnostic(50, 29, PHPStanRuleMust::class),
         ];
     }
 
