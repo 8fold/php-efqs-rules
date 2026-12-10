@@ -24,17 +24,23 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(11, 17, '\\' . LogicalRule::class),
-            self::diagnostic(14, 19, '\\' . LogicalRule::class),
-            self::diagnostic(17, 32, '\\' . LogicalRule::class),
-            self::diagnostic(20, 36, '\\' . PHPStanRuleMust::class),
-            self::diagnostic(24, 13, '\\' . PHPStanRuleMust::class),
-            self::diagnostic(27, 16, '\\' . DateTime::class),
-            self::diagnostic(30, 22, LogicalRule::class),
-            self::diagnostic(33, 28, LogicalRule::class),
-            self::diagnostic(39, 32, '\\' . Scope::class),
-            self::diagnostic(45, 41, PHPStanRuleMust::class),
-            self::diagnostic(47, 29, PHPStanRuleMust::class),
+            self::diagnostic(13, 17, '\\' . LogicalRule::class),
+            self::diagnostic(16, 19, '\\' . LogicalRule::class),
+            self::diagnostic(19, 32, '\\' . LogicalRule::class),
+            self::diagnostic(22, 36, '\\' . PHPStanRuleMust::class),
+            self::diagnostic(26, 13, '\\' . PHPStanRuleMust::class),
+            self::diagnostic(29, 16, '\\' . DateTime::class),
+            self::diagnostic(32, 22, LogicalRule::class),
+            self::diagnostic(35, 28, LogicalRule::class),
+            self::diagnostic(41, 32, '\\' . Scope::class),
+            self::diagnostic(47, 41, PHPStanRuleMust::class),
+            self::diagnostic(49, 29, PHPStanRuleMust::class),
+            self::diagnostic(63, 3, 'LocalDependency'),
+            self::diagnostic(64, 24, 'LocalDependency'),
+            self::diagnostic(64, 54, 'LocalDependency'),
+            self::diagnostic(67, 32, 'LocalDependency'),
+            self::diagnostic(71, 40, 'LocalDependency'),
+            self::diagnostic(74, 33, 'LocalDependency'),
         ];
     }
 

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
+use Attribute;
+
 /** @return list<object|string> */
 function noncompliantReferences(): array
 {
@@ -45,4 +47,35 @@ function noncompliantParameter(\PHPStan\Analyser\Scope $scope): bool
 function noncompliantQualifiedParameter(Eightfold\EfqsRules\PHPStanRuleMust $rule): bool
 {
     return $rule instanceof Eightfold\EfqsRules\PHPStanRuleMust;
+}
+
+// A same-namespace class reference must still be listed in the import block.
+#[Attribute(Attribute::TARGET_FUNCTION)]
+class LocalDependency
+{
+    public static function create(): self
+    {
+        return new self();
+    }
+}
+
+// The attribute class is in this file's namespace but is not imported.
+#[LocalDependency]
+function localConsumer(LocalDependency $dependency): LocalDependency
+{
+    // A same-namespace class reference in an anonymous class heritage is undeclared.
+    $child = new class extends LocalDependency {
+    };
+
+    // A same-namespace instanceof reference is an undeclared dependency.
+    $accepted = $dependency instanceof LocalDependency;
+
+    // A same-namespace static call and return type are undeclared dependencies.
+    return $accepted ? $child : LocalDependency::create();
+}
+
+// An unresolved bare name is outside this convention's scope.
+function unresolvedReference(): object
+{
+    return new MissingClass();
 }
