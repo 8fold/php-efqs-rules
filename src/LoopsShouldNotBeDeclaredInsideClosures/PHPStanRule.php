@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures;
 
+use Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures\Message;
+
+
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\PHPStanRuleShould;
 use PhpParser\Node;

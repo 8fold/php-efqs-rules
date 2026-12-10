@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\ClassesShouldBeFinal;
 
+use Eightfold\EfqsRules\Tests\ClassesShouldBeFinal\Diagnostics;
+
+
 use Eightfold\EfqsRules\ClassesShouldBeFinal\Message;
 use LogicException;
 use PHP_CodeSniffer\Config;

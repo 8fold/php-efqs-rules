@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\LoopsMustIterateNamedExpressions;
 
+use Eightfold\EfqsRules\Tests\LoopsMustIterateNamedExpressions\Diagnostics;
+
+
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\LoopsMustIterateNamedExpressions\Message;
 use PHP_CodeSniffer\Config;

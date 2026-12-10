@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\TernaryOperatorsMustNotBeInSwitchOrMatch;
 
+use Eightfold\EfqsRules\Tests\TernaryOperatorsMustNotBeInSwitchOrMatch\Diagnostics;
+
+
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch\Message;
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch\PHPStanRule;
 use LogicException;

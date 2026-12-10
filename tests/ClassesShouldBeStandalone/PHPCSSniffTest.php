@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\ClassesShouldBeStandalone;
 
+use Eightfold\EfqsRules\Tests\ClassesShouldBeStandalone\Diagnostics;
+
+
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\ClassesShouldBeStandalone\Message;
 use LogicException;

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\ClassesMustBeStandalone;
 
+use Eightfold\EfqsRules\Tests\ClassesMustBeStandalone\Diagnostics;
+
+
 use Eightfold\EfqsRules\ClassesMustBeStandalone\Message;
 use Eightfold\EfqsRules\ClassesMustBeStandalone\PHPStanRule;
 use LogicException;

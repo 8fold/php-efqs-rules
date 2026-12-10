@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
+use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
+
+
 use LogicException;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;

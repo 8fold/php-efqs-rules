@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\LoopsShouldNotBeDeclaredInsideClosures;
 
+use Eightfold\EfqsRules\Tests\LoopsShouldNotBeDeclaredInsideClosures\Diagnostics;
+
+
 use Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures\Message;
 use Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures\PHPStanRule;
 use LogicException;

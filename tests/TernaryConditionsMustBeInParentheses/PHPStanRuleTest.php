@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\TernaryConditionsMustBeInParentheses;
 
+use Eightfold\EfqsRules\Tests\TernaryConditionsMustBeInParentheses\Diagnostics;
+
+
 use Eightfold\EfqsRules\TernaryConditionsMustBeInParentheses\Message;
 use Eightfold\EfqsRules\TernaryConditionsMustBeInParentheses\PHPStanRule;
 use LogicException;

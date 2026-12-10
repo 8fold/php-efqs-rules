@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ConcreteClassesMustBeFinal;
 
+use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\Message;
+
+
 use Eightfold\EfqsRules\ClassesShouldBeFinal\PHPStanRule as ShouldRule;
 use Eightfold\EfqsRules\AttributeClass;
 use Eightfold\EfqsRules\PHPStanRuleMust;

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ConcreteClassesMustBeFinal;
 
+use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\Message;
+
+
 use Attribute;
 use Eightfold\EfqsPHPCS\AttributeResolver;
 use Eightfold\EfqsPHPCS\Sniffs\Classes\ClassesShouldBeFinalSniff;

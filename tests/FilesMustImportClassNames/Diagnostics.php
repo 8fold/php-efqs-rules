@@ -37,11 +37,11 @@ final class Diagnostics
             self::diagnostic(41, 32, '\\' . Scope::class),
             self::diagnostic(47, 41, PHPStanRuleMust::class),
             self::diagnostic(49, 29, PHPStanRuleMust::class),
-            self::diagnostic(53, 34, PHPStanRule::class),
-            self::diagnostic(56, 20, PHPStanRule::class),
-            self::diagnostic(59, 32, PHPStanRule::class),
-            self::diagnostic(63, 34, PHPStanRule::class),
-            self::diagnostic(68, 24, Message::class),
+            self::diagnostic(53, 34, 'PHPStanRule'),
+            self::diagnostic(56, 20, 'PHPStanRule'),
+            self::diagnostic(59, 32, 'PHPStanRule'),
+            self::diagnostic(63, 34, 'PHPStanRule'),
+            self::diagnostic(68, 24, 'Message'),
         ];
     }
 

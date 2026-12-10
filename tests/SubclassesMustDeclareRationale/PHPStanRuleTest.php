@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\SubclassesMustDeclareRationale;
 
+use Eightfold\EfqsRules\Tests\SubclassesMustDeclareRationale\Diagnostics;
+
+
 use Eightfold\EfqsRules\SubclassesMustDeclareRationale\Message;
 use Eightfold\EfqsRules\SubclassesMustDeclareRationale\PHPStanRule;
 use LogicException;

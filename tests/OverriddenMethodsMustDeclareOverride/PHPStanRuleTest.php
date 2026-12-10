@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride;
 
+use Eightfold\EfqsRules\Tests\OverriddenMethodsMustDeclareOverride\Diagnostics;
+
+
 use Eightfold\EfqsRules\OverriddenMethodsMustDeclareOverride\Message;
 use Eightfold\EfqsRules\OverriddenMethodsMustDeclareOverride\PHPStanRule;
 use LogicException;

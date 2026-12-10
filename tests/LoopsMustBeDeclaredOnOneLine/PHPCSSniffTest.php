@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\LoopsMustBeDeclaredOnOneLine;
 
+use Eightfold\EfqsRules\Tests\LoopsMustBeDeclaredOnOneLine\Diagnostics;
+
+
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\LoopsMustBeDeclaredOnOneLine\Message;
 use PHP_CodeSniffer\Config;

@@ -16,7 +16,7 @@ final class Diagnostics
     {
         return [
             self::diagnostic(12, 'save', 'Child'),
-            self::diagnostic(14, 'save', 'AnonymousClass'),
+            self::diagnostic(17, 'save', 'AnonymousClass'),
             self::diagnostic(17, 'protectedSave', 'Child'),
         ];
     }

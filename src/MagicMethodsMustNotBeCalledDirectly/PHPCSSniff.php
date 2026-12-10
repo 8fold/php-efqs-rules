@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly;
 
+use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\MagicMethods;
+use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\Message;
+
+
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
+use Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses\Diagnostics;
+
+
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
 use LogicException;
 use PHP_CodeSniffer\Config;

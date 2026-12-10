@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ClassesShouldBeStandalone;
 
+use Eightfold\EfqsRules\ClassesShouldBeStandalone\Message;
+
+
 use Attribute;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsPHPCS\AttributeResolver;

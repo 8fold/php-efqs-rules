@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\ConcreteClassesMustBeFinal;
 
+use Eightfold\EfqsRules\Tests\ConcreteClassesMustBeFinal\Diagnostics;
+
+
 use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\Message;
 use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\PHPStanRule;
 use LogicException;

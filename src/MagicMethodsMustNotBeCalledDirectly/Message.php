@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly;
 
+use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\MagicMethods;
+
+
 use stdClass;
 
 final class Message

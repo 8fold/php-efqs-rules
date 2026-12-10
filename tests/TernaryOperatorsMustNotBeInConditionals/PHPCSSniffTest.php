@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\TernaryOperatorsMustNotBeInConditionals;
 
+use Eightfold\EfqsRules\Tests\TernaryOperatorsMustNotBeInConditionals\Diagnostics;
+
+
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals\Message;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;

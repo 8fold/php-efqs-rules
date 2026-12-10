@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\AbstractClassesMustDeclareRationale;
 
+use Eightfold\EfqsRules\AbstractClassesMustDeclareRationale\Message;
+
+
 use Attribute;
 use Eightfold\EfqsContracts\AbstractRationale;
 use Eightfold\EfqsPHPCS\AttributeResolver;

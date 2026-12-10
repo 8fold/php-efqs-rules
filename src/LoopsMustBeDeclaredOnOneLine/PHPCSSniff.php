@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LoopsMustBeDeclaredOnOneLine;
 
+use Eightfold\EfqsRules\LoopsMustBeDeclaredOnOneLine\Message;
+
+
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;

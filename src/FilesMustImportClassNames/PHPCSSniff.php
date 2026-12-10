@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\FilesMustImportClassNames;
 
+use Eightfold\EfqsRules\FilesMustImportClassNames\Message;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 use stdClass;
@@ -50,7 +51,7 @@ final class PHPCSSniff implements Sniff
     /** @return list<int|string> */
     public function register(): array
     {
-        return [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED];
+        return [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED, T_STRING];
     }
 
     public function process(File $phpcsFile, int $stackPtr): int
@@ -61,6 +62,13 @@ final class PHPCSSniff implements Sniff
         $tokens = $phpcsFile->getTokens();
 
         if (self::isImportUse($tokens, $stackPtr)) {
+            return $stackPtr;
+        }
+
+        if (
+            $tokens[$stackPtr]['code'] === T_STRING
+            && self::isSameNamespaceClassReference($tokens, $stackPtr) === false
+        ) {
             return $stackPtr;
         }
 
@@ -100,5 +108,182 @@ final class PHPCSSniff implements Sniff
         }
 
         return false;
+    }
+
+    /**
+     * A bare name is a same-namespace class reference only when its token
+     * context is a class position and the namespace contains that class.
+     *
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function isSameNamespaceClassReference(array $tokens, int $position): bool
+    {
+        $name = $tokens[$position]['content'];
+        if (
+            str_contains($name, '\\')
+            || self::isImportedName($tokens, $name)
+            || self::isDeclaredName($tokens, $name)
+            || self::isClassReferenceContext($tokens, $position) === false
+        ) {
+            return false;
+        }
+
+        $namespace = self::namespaceName($tokens);
+        if ($namespace === '') {
+            return false;
+        }
+
+        $className = $namespace . '\\' . $name;
+
+        return class_exists($className)
+            || interface_exists($className)
+            || trait_exists($className)
+            || enum_exists($className);
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function isImportedName(array $tokens, string $name): bool
+    {
+        foreach ($tokens as $position => $token) {
+            if (
+                in_array(
+                    $token['code'],
+                    [T_STRING, T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED],
+                    true,
+                )
+                && (
+                    $token['content'] === $name
+                    || str_ends_with($token['content'], '\\' . $name)
+                )
+                && self::isImportUse($tokens, $position)
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function isDeclaredName(array $tokens, string $name): bool
+    {
+        foreach ($tokens as $position => $token) {
+            if ($token['code'] !== T_STRING || $token['content'] !== $name) {
+                continue;
+            }
+
+            $previous = self::previousSignificant($tokens, $position);
+            if (
+                $previous !== null
+                && in_array($tokens[$previous]['code'], self::CLASS_LIKE, true)
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function isClassReferenceContext(array $tokens, int $position): bool
+    {
+        $previous = self::previousSignificant($tokens, $position);
+        $next = self::nextSignificant($tokens, $position);
+        $previousCode = null;
+        if ($previous !== null) {
+            $previousCode = $tokens[$previous]['code'];
+        }
+        $nextCode = null;
+        if ($next !== null) {
+            $nextCode = $tokens[$next]['code'];
+        }
+
+        if (
+            in_array($previousCode, [T_NEW, T_INSTANCEOF, T_EXTENDS, T_IMPLEMENTS, T_ATTRIBUTE], true)
+            || $nextCode === T_DOUBLE_COLON
+            || $nextCode === T_VARIABLE
+            || in_array($previousCode, ['|', '&'], true)
+            || in_array($nextCode, ['|', '&'], true)
+        ) {
+            return true;
+        }
+
+        return $previousCode === ':'
+            && in_array($nextCode, ['{', ';', ',', T_CLOSE_PARENTHESIS], true);
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function namespaceName(array $tokens): string
+    {
+        foreach ($tokens as $position => $token) {
+            if ($token['code'] !== T_NAMESPACE) {
+                continue;
+            }
+
+            return self::namespaceSegments($tokens, $position);
+        }
+
+        return '';
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function namespaceSegments(array $tokens, int $position): string
+    {
+        $parts = [];
+        $count = count($tokens);
+        for ($cursor = $position + 1; $cursor < $count; ++$cursor) {
+            $current = $tokens[$cursor];
+            if (in_array($current['code'], [T_SEMICOLON, T_OPEN_CURLY_BRACKET], true)) {
+                break;
+            }
+            if (
+                $current['code'] === T_STRING
+                || $current['code'] === T_NAME_QUALIFIED
+                || $current['code'] === T_NAME_FULLY_QUALIFIED
+            ) {
+                $parts[] = $current['content'];
+            }
+        }
+
+        return implode('\\', $parts);
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function previousSignificant(array $tokens, int $position): ?int
+    {
+        for ($cursor = $position - 1; $cursor >= 0; --$cursor) {
+            if ($tokens[$cursor]['code'] !== T_WHITESPACE) {
+                return $cursor;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     */
+    private static function nextSignificant(array $tokens, int $position): ?int
+    {
+        $count = count($tokens);
+        for ($cursor = $position + 1; $cursor < $count; ++$cursor) {
+            if ($tokens[$cursor]['code'] !== T_WHITESPACE) {
+                return $cursor;
+            }
+        }
+
+        return null;
     }
 }

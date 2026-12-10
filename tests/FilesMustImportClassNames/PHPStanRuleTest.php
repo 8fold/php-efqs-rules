@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
+use Eightfold\EfqsRules\Tests\FilesMustImportClassNames\Diagnostics;
+
+
 use Eightfold\EfqsRules\FilesMustImportClassNames\Message;
 use Eightfold\EfqsRules\FilesMustImportClassNames\PHPStanRule;
 use LogicException;
@@ -22,7 +25,7 @@ final class PHPStanRuleTest extends RuleTestCase
 
     protected function getRule(): PHPStanRule
     {
-        return new PHPStanRule();
+        return new PHPStanRule(self::createReflectionProvider());
     }
 
     #[Test]

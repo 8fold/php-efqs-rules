@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Configuration;
 
+use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
+
+
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use RuntimeException;
 

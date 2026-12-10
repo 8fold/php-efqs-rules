@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ClassesShouldBeStandalone;
 
+use Eightfold\EfqsRules\ClassesShouldBeStandalone\Message;
+
+
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\AttributeClass;
 use Eightfold\EfqsRules\ClassesMustBeStandalone\PHPStanRule as MustRule;

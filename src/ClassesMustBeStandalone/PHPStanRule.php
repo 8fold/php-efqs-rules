@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ClassesMustBeStandalone;
 
+use Eightfold\EfqsRules\ClassesMustBeStandalone\Message;
+
+
 use Eightfold\EfqsRules\AttributeClass;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use PhpParser\Node;
