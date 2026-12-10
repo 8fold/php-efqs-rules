@@ -75,6 +75,7 @@ parameters:
 | [Loops Should Not Be Declared Inside Closures](https://github.com/8fold/efqs-agents/blob/main/conventions/LoopsShouldNotBeDeclaredInsideClosures/instructions.md) | available | true | true |
 | [Loops Should Not Be Nested](https://github.com/8fold/efqs-agents/blob/main/conventions/LoopsShouldNotBeNested/instructions.md) | available | true | true |
 | [Magic Methods Must Not Be Called Directly](https://github.com/8fold/efqs-agents/blob/main/conventions/MagicMethodsMustNotBeCalledDirectly/instructions.md) | available | true | true |
+| [Namespace Operator Must Not Be Used](https://github.com/8fold/efqs-agents/blob/main/conventions/NamespaceOperatorMustNotBeUsed/instructions.md) | available | true | true |
 | [Subclasses Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/SubclassesMustDeclareRationale/instructions.md) ([details](#subclasses-must-declare-rationale)) | available | true | true |
 | [Ternary Conditions Must Be In Parentheses](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryConditionsMustBeInParentheses/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Conditionals](https://github.com/8fold/efqs-agents/blob/main/conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) ([details](#ternary-operators-must-not-be-in-conditionals)) | available | true | true |
