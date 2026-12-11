@@ -8,6 +8,7 @@ use Eightfold\EfqsRules\FilesMustImportClassNames\Message;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 use stdClass;
+use WeakMap;
 
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 
@@ -48,6 +49,14 @@ final class PHPCSSniff implements Sniff
     /** Scopes in which `use` imports a trait, never a class name. */
     private const array CLASS_LIKE = [T_CLASS, T_INTERFACE, T_TRAIT, T_ANON_CLASS, T_ENUM];
 
+    /**
+     * Namespace and imported names are facts about the whole file; computing
+     * them once per file keeps per-name detection from rescanning the tokens.
+     *
+     * @var WeakMap<File, array{count: int, namespace: string, imported: array<string, true>}>|null
+     */
+    private static ?WeakMap $fileFacts = null;
+
     /** @return list<int|string> */
     public function register(): array
     {
@@ -67,7 +76,7 @@ final class PHPCSSniff implements Sniff
 
         if (
             $tokens[$stackPtr]['code'] === T_STRING
-            && self::isSameNamespaceClassReference($tokens, $stackPtr) === false
+            && self::isSameNamespaceClassReference($phpcsFile, $tokens, $stackPtr) === false
         ) {
             return $stackPtr;
         }
@@ -119,24 +128,24 @@ final class PHPCSSniff implements Sniff
      *
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
-    private static function isSameNamespaceClassReference(array $tokens, int $position): bool
+    private static function isSameNamespaceClassReference(File $file, array $tokens, int $position): bool
     {
+        $facts = self::factsFor($file, $tokens);
+        if ($facts['namespace'] === '') {
+            return false;
+        }
+
         $name = $tokens[$position]['content'];
         if (
             str_contains($name, '\\')
-            || self::isImportedName($tokens, $name)
+            || isset($facts['imported'][$name])
             || self::isDeclaredName($tokens, $position)
             || self::isClassReferenceContext($tokens, $position) === false
         ) {
             return false;
         }
 
-        $namespace = self::namespaceName($tokens);
-        if ($namespace === '') {
-            return false;
-        }
-
-        $className = $namespace . '\\' . $name;
+        $className = $facts['namespace'] . '\\' . $name;
 
         return class_exists($className)
             || interface_exists($className)
@@ -146,9 +155,34 @@ final class PHPCSSniff implements Sniff
 
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     * @return array{count: int, namespace: string, imported: array<string, true>}
      */
-    private static function isImportedName(array $tokens, string $name): bool
+    private static function factsFor(File $file, array $tokens): array
     {
+        self::$fileFacts ??= new WeakMap();
+        $count = count($tokens);
+        if (isset(self::$fileFacts[$file]) && self::$fileFacts[$file]['count'] === $count) {
+            return self::$fileFacts[$file];
+        }
+
+        $namespace = self::namespaceName($tokens);
+        $imported = [];
+        if ($namespace !== '') {
+            $imported = self::importedNames($tokens);
+        }
+
+        self::$fileFacts[$file] = ['count' => $count, 'namespace' => $namespace, 'imported' => $imported];
+
+        return self::$fileFacts[$file];
+    }
+
+    /**
+     * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
+     * @return array<string, true>
+     */
+    private static function importedNames(array $tokens): array
+    {
+        $names = [];
         foreach ($tokens as $position => $token) {
             if (
                 in_array(
@@ -157,13 +191,12 @@ final class PHPCSSniff implements Sniff
                     true,
                 )
                 && self::isClassImportUse($tokens, $position)
-                && self::importedName($tokens, $position) === $name
             ) {
-                return true;
+                $names[self::importedName($tokens, $position)] = true;
             }
         }
 
-        return false;
+        return $names;
     }
 
     /**
