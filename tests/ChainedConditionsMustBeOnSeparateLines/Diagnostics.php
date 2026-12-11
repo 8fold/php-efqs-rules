@@ -12,9 +12,9 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(6),
-            self::diagnostic(11),
+            self::diagnostic(12),
             self::diagnostic(16),
+            self::diagnostic(23),
         ];
     }
 

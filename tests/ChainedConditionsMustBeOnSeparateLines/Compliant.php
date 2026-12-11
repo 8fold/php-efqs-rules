@@ -20,5 +20,5 @@ if (
 ) {
 }
 
-if ($ready && $authorized && $admin) {
+if (($ready && $authorized) && $admin) {
 }
