@@ -147,6 +147,31 @@ final class PHPCSSniffTest extends TestCase
     }
 
     /**
+     * Regression for 8fold/php-efqs-rules#1: bare names in a file without a
+     * namespace cannot be same-namespace classes, so detection must not scan
+     * the whole token stream per name (quadratic cost, minutes on real trees).
+     */
+    #[Test]
+    #[Group('phpcs')]
+    public function non_namespaced_files_are_processed_in_linear_time(): void
+    {
+        $source = '<?php use A\B; ';
+        for ($index = 0; $index < 400; ++$index) {
+            $source .= 'function f' . $index . '(B $b): string { return strtolower(trim((string) $b)); } ';
+        }
+
+        [$ruleset, $config] = self::configuration();
+        $file = new DummyFile($source, $ruleset, $config);
+
+        $start = hrtime(true);
+        $file->process();
+        $seconds = (hrtime(true) - $start) / 1e9;
+
+        parent::assertSame(0, $file->getErrorCount());
+        parent::assertLessThan(2.0, $seconds);
+    }
+
+    /**
      * PHPCS limitation: a sniff cannot refuse suppression, so MUST enforcement
      * depends on the run disabling annotations.
      */
