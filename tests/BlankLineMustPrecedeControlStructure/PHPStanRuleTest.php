@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\BlankLineMustPrecedeControlStructure;
 
 use Eightfold\EfqsContracts\SubclassRationale;
+use Eightfold\EfqsRules\BlankLineMustPrecedeControlStructure\Message;
 use Eightfold\EfqsRules\BlankLineMustPrecedeControlStructure\PHPStanRule;
 use Eightfold\EfqsRules\Tests\BlankLineMustPrecedeControlStructure\Diagnostics;
 use LogicException;
@@ -37,9 +38,22 @@ final class PHPStanRuleTest extends RuleTestCase
             if (property_exists($diagnostic, 'line') === false || is_int($diagnostic->line) === false) {
                 throw new LogicException('Diagnostics entries must carry an integer line.');
             }
-            $expected[] = ['Control structures MUST be preceded by a blank line.', $diagnostic->line];
+            $expected[] = [Message::main($diagnostic), $diagnostic->line, Message::help($diagnostic)];
         }
 
         parent::analyse([__DIR__ . '/Noncompliant.php'], $expected);
+    }
+
+    #[Test]
+    #[Group('phpstan')]
+    public function diagnostics_use_the_non_ignorable_convention_identifier(): void
+    {
+        $errors = $this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']);
+
+        parent::assertCount(count(Diagnostics::noncompliant()), $errors);
+        foreach ($errors as $error) {
+            parent::assertSame('efqs.blankLineMustPrecedeControlStructure', $error->getIdentifier());
+            parent::assertFalse($error->canBeIgnored());
+        }
     }
 }

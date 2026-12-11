@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\BlankLineMustPrecedeControlStructure;
 
 use Eightfold\EfqsContracts\SubclassRationale;
+use Eightfold\EfqsRules\BlankLineMustPrecedeControlStructure\Message;
 use Eightfold\EfqsRules\Tests\BlankLineMustPrecedeControlStructure\Diagnostics;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\File;
@@ -19,6 +20,8 @@ use PHPUnit\Framework\TestCase;
 final class PHPCSSniffTest extends TestCase
 {
     private const string SNIFF = 'EfqsPHPCS.ControlStructures.BlankLineMustPrecedeControlStructure';
+
+    private const string CODE = self::SNIFF . '.Diagnostic';
 
     #[Test]
     #[Group('phpcs')]
@@ -36,7 +39,17 @@ final class PHPCSSniffTest extends TestCase
     {
         $file = self::process(__DIR__ . '/Noncompliant.php');
 
-        parent::assertCount(count(Diagnostics::noncompliant()), self::errors($file));
+        $expected = [];
+        foreach (Diagnostics::noncompliant() as $diagnostic) {
+            $expected[] = [
+                'line' => $diagnostic->line,
+                'column' => $diagnostic->column,
+                'message' => Message::combined($diagnostic),
+                'code' => self::CODE,
+            ];
+        }
+
+        parent::assertSame($expected, self::errors($file));
     }
 
     /** @return list<array{line: int, column: int, message: mixed, code: mixed}> */

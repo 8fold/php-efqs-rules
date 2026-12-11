@@ -15,12 +15,12 @@ final class Diagnostics
     public static function noncompliant(): array
     {
         return [
-            self::diagnostic(8, 5, 'if'),
-            self::diagnostic(13, 5, 'foreach'),
-            self::diagnostic(17, 5, 'for'),
-            self::diagnostic(21, 5, 'while'),
-            self::diagnostic(29, 5, 'switch'),
-            self::diagnostic(36, 5, 'try'),
+            self::diagnostic(9, 5, 'if'),
+            self::diagnostic(12, 5, 'foreach'),
+            self::diagnostic(15, 5, 'for'),
+            self::diagnostic(18, 5, 'while'),
+            self::diagnostic(25, 5, 'switch'),
+            self::diagnostic(31, 5, 'try'),
         ];
     }
 
