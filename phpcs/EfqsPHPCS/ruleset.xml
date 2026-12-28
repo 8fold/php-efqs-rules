@@ -4,4 +4,5 @@
     <rule ref="EfqsPHPCS.ControlStructures.LoopsMustBeDeclaredOnOneLine"/>
     <rule ref="EfqsPHPCS.ControlStructures.BlankLineMustPrecedeControlStructure"/>
     <rule ref="EfqsPHPCS.ControlStructures.LoopsMustIterateNamedExpressions"/>
+    <rule ref="EfqsPHPCS.ControlStructures.ChainedConditionsMustBeOnSeparateLines"/>
 </ruleset>
