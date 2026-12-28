@@ -2,6 +2,7 @@
 <ruleset name="EfqsPHPCS">
     <description>8fold Quality Suite conventions for PHP_CodeSniffer.</description>
     <rule ref="EfqsPHPCS.ControlStructures.LoopsMustBeDeclaredOnOneLine"/>
+    <rule ref="EfqsPHPCS.ControlStructures.BlankLineMustPrecedeControlStructure"/>
     <rule ref="EfqsPHPCS.ControlStructures.LoopsMustIterateNamedExpressions"/>
     <rule ref="EfqsPHPCS.ControlStructures.ChainedConditionsMustBeOnSeparateLines"/>
 </ruleset>
