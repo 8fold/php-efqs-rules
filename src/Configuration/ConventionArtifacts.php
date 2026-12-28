@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Configuration;
 
+use Eightfold\EfqsRules\PHPCSSniffCategory;
+use RuntimeException;
+
 /**
  * The single derivation point behind the ID-keyed efqs registry: every
  * artifact lookup flows from the lowerCamel convention ID, so renaming a
@@ -19,6 +22,26 @@ final class ConventionArtifacts
     public static function phpcsSniffClass(string $conventionId): string
     {
         return 'Eightfold\\EfqsRules\\' . ucfirst($conventionId) . '\\PHPCSSniff';
+    }
+
+    /**
+     * The PHPCS rule category a sniff declares through categoryName(); the
+     * enum closes the set, so an unknown category fails at generation time.
+     */
+    public static function phpcsSniffCategory(string $sniffClass): PHPCSSniffCategory
+    {
+        $callable = [$sniffClass, 'categoryName'];
+        if (is_callable($callable) === false) {
+            throw new RuntimeException($sniffClass . ' must define categoryName().');
+        }
+
+        $name = $callable();
+        if (is_string($name) === false) {
+            throw new RuntimeException($sniffClass . '::categoryName() must return a string.');
+        }
+
+        return PHPCSSniffCategory::tryFrom($name)
+            ?? throw new RuntimeException('categoryName() must return a PHPCSSniffCategory value.');
     }
 
     public static function manifestPath(string $repositoryRoot, string $conventionId): string
