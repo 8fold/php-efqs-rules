@@ -1,8 +1,11 @@
 <?php
 
-declare(strict_types=1);
-
+// phpcs:disable PSR1.Files.SideEffects -- This fixture intentionally exercises a file-level first control structure.
 use RuntimeException;
+
+if (isset($argv[1])) {
+    echo 'first top-level statement';
+}
 
 /**
  * @param list<string> $values
@@ -11,8 +14,10 @@ function compliantControlStructureSpacing(array $values): void
 {
     $value = $values[0] ?? null;
 
-    if ($value !== null) {
+    if ($value === 'special') {
         echo $value;
+    } elseif ($value === null) {
+        echo 'missing';
     } else {
         echo 'none';
     }
@@ -20,6 +25,8 @@ function compliantControlStructureSpacing(array $values): void
     foreach ($values as $item) {
         echo $item;
     }
+
+
 
     for ($index = 0; $index < count($values); ++$index) {
         echo $values[$index];
