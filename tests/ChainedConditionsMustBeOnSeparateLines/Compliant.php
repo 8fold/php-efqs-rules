@@ -14,11 +14,17 @@ if ($age >= 18 && $hasAccess) {
 }
 
 if (
+    $age >= 18
+    && $hasAccess
+) {
+}
+
+if (
     $start !== false
     and $stop !== false
     and $stop !== null
 ) {
 }
 
-if (($ready && $authorized) && $admin) {
+if (($ready && $authorized) || $admin) {
 }

@@ -9,6 +9,7 @@ use Eightfold\EfqsRules\ChainedConditionsMustBeOnSeparateLines\Message;
 use Eightfold\EfqsContracts\SubclassRationale;
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\DummyFile;
+use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Ruleset;
 use PHP_CodeSniffer\Util\Tokens;
 use PHPUnit\Framework\Attributes\Group;
@@ -19,6 +20,8 @@ use PHPUnit\Framework\TestCase;
 final class PHPCSSniffTest extends TestCase
 {
     private const string SNIFF = 'EfqsPHPCS.ControlStructures.ChainedConditionsMustBeOnSeparateLines';
+
+    private const string CODE = self::SNIFF . '.Diagnostic';
 
     #[Test]
     #[Group('phpcs')]
@@ -43,7 +46,50 @@ final class PHPCSSniffTest extends TestCase
         $file = new DummyFile($source, $ruleset, $config);
         $file->process();
 
-        parent::assertCount(count(Diagnostics::noncompliant()), $file->getErrors());
+        $expected = [];
+        foreach (Diagnostics::noncompliant() as $diagnostic) {
+            $expected[] = [
+                'line' => $diagnostic->line,
+                'column' => $diagnostic->column,
+                'message' => Message::combined($diagnostic),
+                'code' => self::CODE,
+            ];
+        }
+
+        parent::assertSame($expected, self::errors($file));
+    }
+
+    /**
+     * @return list<array{line: int, column: int, message: mixed, code: mixed}>
+     */
+    private static function errors(File $file): array
+    {
+        $errors = [];
+        foreach ($file->getErrors() as $line => $columns) {
+            if (is_array($columns) === false) {
+                continue;
+            }
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Traversing PHPCS's line-to-column matrix. @phpstan-ignore efqs.loopsShouldNotBeNested (Traversing PHPCS's line-to-column matrix.)
+            foreach ($columns as $column => $reports) {
+                if (is_array($reports) === false) {
+                    continue;
+                }
+                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Traversing PHPCS's reports per column. @phpstan-ignore efqs.loopsShouldNotBeNested (Traversing PHPCS's reports per column.)
+                foreach ($reports as $report) {
+                    if (is_array($report) === false) {
+                        continue;
+                    }
+                    $errors[] = [
+                        'line' => $line,
+                        'column' => $column,
+                        'message' => $report['message'] ?? null,
+                        'code' => $report['source'] ?? null,
+                    ];
+                }
+            }
+        }
+
+        return $errors;
     }
 
     /** @return array{Ruleset, Config} */

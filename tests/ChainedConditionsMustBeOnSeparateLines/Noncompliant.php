@@ -22,3 +22,8 @@ if (
 // Mixed logical spellings still form one top-level chain.
 if ($ready && $authorized || $admin) {
 }
+
+// An elseif condition follows the same three-operand rule.
+if ($ready) {
+} elseif ($ready && $authorized || $admin) {
+}
