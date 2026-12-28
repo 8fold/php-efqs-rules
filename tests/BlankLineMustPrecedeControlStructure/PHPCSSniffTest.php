@@ -35,6 +35,16 @@ final class PHPCSSniffTest extends TestCase
 
     #[Test]
     #[Group('phpcs')]
+    public function a_file_level_first_control_structure_has_no_diagnostics(): void
+    {
+        $file = self::process(__DIR__ . '/GlobalCompliant.php');
+
+        parent::assertSame([], $file->getErrors());
+        parent::assertSame([], $file->getWarnings());
+    }
+
+    #[Test]
+    #[Group('phpcs')]
     public function missing_blank_lines_are_reported(): void
     {
         $file = self::process(__DIR__ . '/Noncompliant.php');

@@ -31,6 +31,13 @@ final class PHPStanRuleTest extends RuleTestCase
 
     #[Test]
     #[Group('phpstan')]
+    public function a_file_level_first_control_structure_has_no_diagnostics(): void
+    {
+        parent::analyse([__DIR__ . '/GlobalCompliant.php'], []);
+    }
+
+    #[Test]
+    #[Group('phpstan')]
     public function missing_blank_lines_are_reported(): void
     {
         $expected = [];
