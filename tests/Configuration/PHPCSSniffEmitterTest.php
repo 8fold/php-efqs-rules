@@ -101,7 +101,7 @@ final class PHPCSSniffEmitterTest extends TestCase
     public function committed_wrappers_match_the_generator(): void
     {
         $root = dirname(__DIR__, 4);
-        $configuration = ConfigurationLoader::load($root . '/analysis.php');
+        $configuration = ConfigurationLoader::load($root . '/config.php');
         $wrappers = $this->generate($configuration['efqs']);
 
         self::assertNotSame([], $wrappers);
