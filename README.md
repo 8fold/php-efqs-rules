@@ -179,6 +179,8 @@ We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
+| [Blank Line Must Precede Control Structure](https://github.com/8fold/efqs-agents/blob/main/conventions/BlankLineMustPrecedeControlStructure/instructions.md) | available | available | available |
+| [Chained Conditions Must Be On Separate Lines](https://github.com/8fold/efqs-agents/blob/main/conventions/ChainedConditionsMustBeOnSeparateLines/instructions.md) | available | available | available |
 | [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) ([details](#classes-must-be-standalone)) | available | available | available |
 | [Classes Must Not Be Subclass](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) ([details](#classes-should-be-final)) | available | available | available |

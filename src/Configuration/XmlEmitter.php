@@ -6,7 +6,6 @@ namespace Eightfold\EfqsRules\Configuration;
 
 use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 
-use Eightfold\EfqsRules\PHPCSSniffCategory;
 use RuntimeException;
 
 /**
@@ -89,10 +88,7 @@ final class XmlEmitter
             'Unexpected PHPCSSniff class: ' . $sniffClass,
         );
 
-        $category = PHPCSSniffCategory::tryFrom($this->categoryName($sniffClass));
-        if ($category === null) {
-            throw new RuntimeException('categoryName() must return a PHPCSSniffCategory value.');
-        }
+        $category = ConventionArtifacts::phpcsSniffCategory($sniffClass);
 
         $exclusions = '';
         foreach ($excludePatterns as $pattern) {
@@ -102,22 +98,5 @@ final class XmlEmitter
         return '    ' . '<rule ref="EfqsPHPCS.' . $category->value . '.' . $convention . '">' . "\n"
             . $exclusions
             . '    ' . '</rule>';
-    }
-
-    /**
-     */
-    private function categoryName(string $sniffClass): string
-    {
-        $callable = [$sniffClass, 'categoryName'];
-        if (is_callable($callable) === false) {
-            throw new RuntimeException($sniffClass . ' must define categoryName().');
-        }
-
-        $category = $callable();
-        if (is_string($category) === false) {
-            throw new RuntimeException($sniffClass . '::categoryName() must return a string.');
-        }
-
-        return $category;
     }
 }
