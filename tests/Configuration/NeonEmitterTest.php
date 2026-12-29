@@ -18,7 +18,7 @@ final class NeonEmitterTest extends TestCase
         $configuration = [
             'level' => 10,
             'phpVersion' => 80500,
-            'paths' => ['analysis.php'],
+            'paths' => ['config.php'],
             'excludePaths' => ['*/vendor/*'],
             'bootstrapFiles' => ['bootstrap.php'],
             'ignoreErrors' => [],
@@ -193,7 +193,7 @@ final class NeonEmitterTest extends TestCase
         return [
             'level' => 10,
             'phpVersion' => 80500,
-            'paths' => ['analysis.php'],
+            'paths' => ['config.php'],
             'excludePaths' => ['*/vendor/*'],
             'bootstrapFiles' => ['bootstrap.php'],
             'ignoreErrors' => [],

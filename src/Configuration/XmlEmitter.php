@@ -9,7 +9,7 @@ use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 use RuntimeException;
 
 /**
- * Projects the PHPCS ruleset from analysis.php. The template carries the static
+ * Projects the PHPCS ruleset from config.php. The template carries the static
  * surface (arguments, PSR-12 base, installed paths, global exclusions); this
  * emitter fills two regions: the file list, and one rule block per active
  * convention whose PHPCSSniff class exists.

@@ -30,7 +30,7 @@ use RuntimeException;
  */
 final class MarkdownEmitter
 {
-    private const string NOTICE = '<!-- This table is generated from analysis.php; do not edit. -->';
+    private const string NOTICE = '<!-- This table is generated from config.php; do not edit. -->';
 
     /** RFC-2119 modals stay uppercase when a nice name becomes a heading. */
     private const array MODALS = ['must', 'should', 'shall', 'may'];
@@ -209,7 +209,7 @@ final class MarkdownEmitter
         ];
 
         // Tables group by state; within a table, rows sort by convention ID —
-        // deterministic, and immune to declaration-order churn in analysis.php.
+        // deterministic, and immune to declaration-order churn in config.php.
         ksort($efqs);
 
         foreach ($efqs as $conventionId => $active) {

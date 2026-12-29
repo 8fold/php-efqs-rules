@@ -17,12 +17,12 @@ final class XmlEmitterTest extends TestCase
     {
         $output = $this->render([
             'phpcs' => [
-                'files' => ['analysis.php', 'bin', 'packages/php-efqs-rules/src'],
+                'files' => ['config.php', 'bin', 'packages/php-efqs-rules/src'],
             ],
         ]);
 
         self::assertStringContainsString(
-            "    <file>analysis.php</file>\n"
+            "    <file>config.php</file>\n"
             . "    <file>bin</file>\n"
             . "    <file>packages/php-efqs-rules/src</file>",
             $output,

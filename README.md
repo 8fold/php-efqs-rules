@@ -60,7 +60,7 @@ parameters:
 ## 8fold Conventions
 
 <!-- @conventions:eightfold -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
@@ -87,7 +87,7 @@ parameters:
 The generated configuration (phpstan.neon, phpcs.xml) ships with these phpstan-strict-rules toggles and pinned PHPStan core parameters:
 
 <!-- @conventions:phpstan-strict -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 | Toggle | State |
 | :--- | :--- |
@@ -112,7 +112,7 @@ The generated configuration (phpstan.neon, phpcs.xml) ships with these phpstan-s
 | `uselessCast` | adopted |
 
 <!-- @conventions:phpstan-core -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 | Parameter | State |
 | :--- | :--- |
@@ -125,7 +125,7 @@ The generated configuration (phpstan.neon, phpcs.xml) ships with these phpstan-s
 The configuration also enables PHPStan's bleedingEdge ruleset — rules that become defaults in the next PHPStan major — with each feature toggle enumerated so it can be triaged individually:
 
 <!-- @conventions:phpstan-toggles -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 | Toggle | State |
 | :--- | :--- |
@@ -170,12 +170,12 @@ The `EfqsPHPCS` standard ships one sniff per convention, coded by category and c
 
 ### Spaze disallowed function calls
 
-We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaze/phpstan-disallowed-calls) (the loose, insecure, non-timing-safe, dangerous, and execution call presets); the allow-list lives in `analysis.php`.
+We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaze/phpstan-disallowed-calls) (the loose, insecure, non-timing-safe, dangerous, and execution call presets); the allow-list lives in `config.php`.
 
 ## Other available conventions
 
 <!-- @conventions:available -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
@@ -190,7 +190,7 @@ We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com
 ## Conventions under consideration
 
 <!-- @conventions:consideration -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 _None yet._
 

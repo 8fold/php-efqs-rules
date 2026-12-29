@@ -9,12 +9,12 @@ use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 use RuntimeException;
 
 /**
- * The typed trust boundary for analysis.php: a bare `require` returns mixed,
+ * The typed trust boundary for config.php: a bare `require` returns mixed,
  * which level-10 analysis rejects at every emitter call site. Loading through
  * here validates the section inventory at runtime and asserts the shape
  * statically, so bin/ scripts stay analyzable.
  *
- * @phpstan-type AnalysisConfig array{
+ * @phpstan-type CentralConfig array{
  *     level: int,
  *     phpVersion: int,
  *     paths: list<string>,
@@ -54,28 +54,28 @@ final class ConfigurationLoader
     ];
 
     /**
-     * @return AnalysisConfig the verified analysis configuration
+     * @return CentralConfig the verified central configuration
      */
     public static function load(string $path): array
     {
         if (is_file($path) === false) {
-            throw new RuntimeException('Analysis configuration not found: ' . $path);
+            throw new RuntimeException('Central configuration not found: ' . $path);
         }
 
         $configuration = require $path;
         if (is_array($configuration) === false) {
-            throw new RuntimeException('Analysis configuration must return an array: ' . $path);
+            throw new RuntimeException('Central configuration must return an array: ' . $path);
         }
 
         foreach (self::REQUIRED_SECTIONS as $section) {
             if (array_key_exists($section, $configuration) === false) {
-                throw new RuntimeException('Analysis configuration is missing the ' . $section . ' section.');
+                throw new RuntimeException('Central configuration is missing the ' . $section . ' section.');
             }
         }
 
         self::validateEfqs($configuration['efqs'], dirname($path));
 
-        /** @var AnalysisConfig $configuration */
+        /** @var CentralConfig $configuration */
         return $configuration;
     }
 
@@ -90,7 +90,7 @@ final class ConfigurationLoader
     private static function validateEfqs(mixed $efqs, string $repositoryRoot): void
     {
         if (is_array($efqs) === false) {
-            throw new RuntimeException('Analysis configuration efqs must be an array.');
+            throw new RuntimeException('Central configuration efqs must be an array.');
         }
 
         foreach ($efqs as $id => $active) {
@@ -100,7 +100,7 @@ final class ConfigurationLoader
                 || preg_match('/^[a-z][a-zA-Z0-9]*$/D', $id) !== 1
             ) {
                 throw new RuntimeException(
-                    'Analysis configuration efqs keys must be lowerCamel convention IDs'
+                    'Central configuration efqs keys must be lowerCamel convention IDs'
                         . ' with bool values: ' . (string) $id,
                 );
             }
