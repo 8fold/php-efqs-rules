@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\BlankLineMustPrecedeControlStructure;
 
 use Eightfold\EfqsRules\BlankLineMustPrecedeControlStructure\Message;
+use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 use PHP_CodeSniffer\Util\Tokens;
@@ -12,6 +13,11 @@ use stdClass;
 
 final class PHPCSSniff implements Sniff
 {
+    public static function categoryName(): string
+    {
+        return PHPCSSniffCategory::ControlStructures->value;
+    }
+
     private const string CODE = 'Diagnostic';
 
     /** @var array<int, array<int, stdClass>> */
