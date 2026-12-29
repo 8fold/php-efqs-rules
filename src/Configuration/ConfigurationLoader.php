@@ -14,7 +14,7 @@ use RuntimeException;
  * here validates the section inventory at runtime and asserts the shape
  * statically, so bin/ scripts stay analyzable.
  *
- * @phpstan-type AnalysisConfig array{
+ * @phpstan-type CentralConfig array{
  *     level: int,
  *     phpVersion: int,
  *     paths: list<string>,
@@ -54,7 +54,7 @@ final class ConfigurationLoader
     ];
 
     /**
-     * @return AnalysisConfig the verified central configuration
+     * @return CentralConfig the verified central configuration
      */
     public static function load(string $path): array
     {
@@ -75,7 +75,7 @@ final class ConfigurationLoader
 
         self::validateEfqs($configuration['efqs'], dirname($path));
 
-        /** @var AnalysisConfig $configuration */
+        /** @var CentralConfig $configuration */
         return $configuration;
     }
 

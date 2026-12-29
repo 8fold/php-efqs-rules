@@ -9,7 +9,7 @@ use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 use RuntimeException;
 
 /**
- * @phpstan-type AnalysisConfig array{
+ * @phpstan-type CentralConfig array{
  *     level: int,
  *     phpVersion: int,
  *     paths: list<string>,
@@ -37,7 +37,7 @@ final class NeonEmitter
     private const string BLEEDING_EDGE = 'vendor/phpstan/phpstan/conf/bleedingEdge.neon';
 
     /**
-     * @param AnalysisConfig $configuration
+     * @param CentralConfig $configuration
      */
     public function render(array $configuration): string
     {
