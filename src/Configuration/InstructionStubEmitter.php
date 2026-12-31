@@ -9,10 +9,11 @@ use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 use RuntimeException;
 
 /**
- * Projects the .github/instructions pointer stubs from the efqs registry. Every registered
- * convention with a published manifest gets a stub, active or inactive; activation stays a
- * ruleset concern. A stub copies the manifest's applyTo and first H1 and points at the manifest,
- * so the manifest remains the only authored content.
+ * Projects the .github/instructions pointer stubs from the efqs registry. Every active
+ * convention with a published manifest gets a stub; inactive conventions get none, so the
+ * activation in config.php decides which instructions exist in this repository. A stub copies
+ * the manifest's applyTo and first H1 and points at the manifest, so the manifest remains the
+ * only authored content.
  *
  * Only files carrying NOTICE are managed. A markerless file at a stub path of a published
  * convention blocks generation until it is deleted; markerless files elsewhere are never touched.
@@ -37,7 +38,7 @@ final class InstructionStubEmitter
      */
     public function render(array $efqs, string $repositoryRoot): array
     {
-        $conventionIds = array_keys($efqs);
+        $conventionIds = array_keys(array_filter($efqs));
         $stubs = [];
         foreach ($conventionIds as $conventionId) {
             $manifest = ConventionArtifacts::manifestPath($repositoryRoot, $conventionId);

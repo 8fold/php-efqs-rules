@@ -46,17 +46,33 @@ final class InstructionStubEmitterTest extends TestCase
     }
 
     #[Test]
-    public function inactive_conventions_with_manifests_get_stubs_and_ids_without_manifests_do_not(): void
+    public function only_active_conventions_with_manifests_get_stubs(): void
     {
         $root = $this->repository();
         $this->writeManifest($root, 'ExampleConvention', "---\napplyTo: \"**/*.php\"\n---\n\n# Example\n");
+        $this->writeManifest($root, 'InactiveConvention', "---\napplyTo: \"**/*.php\"\n---\n\n# Inactive\n");
 
         $stubs = (new InstructionStubEmitter())->render(
-            ['exampleConvention' => false, 'withoutManifest' => true],
+            ['exampleConvention' => true, 'inactiveConvention' => false, 'withoutManifest' => true],
             $root,
         );
 
         self::assertSame([self::STUB], array_keys($stubs));
+
+        $this->removeTree($root);
+    }
+
+    #[Test]
+    public function marked_stubs_for_inactive_conventions_are_orphans(): void
+    {
+        $root = $this->repository();
+        $this->writeManifest($root, 'InactiveConvention', "---\napplyTo: \"**/*.php\"\n---\n\n# Inactive\n");
+        $this->writeStub($root, 'InactiveConvention.instructions.md', self::MARKED . "\n");
+        $emitter = new InstructionStubEmitter();
+
+        $orphans = $emitter->orphans($emitter->render(['inactiveConvention' => false], $root), $root);
+
+        self::assertSame(['.github/instructions/InactiveConvention.instructions.md'], $orphans);
 
         $this->removeTree($root);
     }
