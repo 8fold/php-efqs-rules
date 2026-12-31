@@ -23,6 +23,7 @@ function compliantComposedPredicate(int $value): bool
 }
 
 // Closures and arrow functions are out of scope for this version.
+#[Predicate]
 function compliantClosureFactory(bool $enabled): bool
 {
     $closure = function () use ($enabled): bool {

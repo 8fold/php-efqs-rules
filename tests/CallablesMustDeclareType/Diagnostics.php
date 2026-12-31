@@ -17,6 +17,7 @@ final class Diagnostics
     {
         return [
             self::diagnostic(8, 'function', 'undeclaredStandalone'),
+            self::diagnostic(8, 'function', 'undeclaredAnonymousHost'),
             self::diagnostic(10, 'method', 'label', 'UndeclaredContract'),
             self::diagnostic(10, 'method', 'render', 'UndeclaredBase'),
             self::diagnostic(10, 'method', 'isReady', 'UndeclaredOverride'),
