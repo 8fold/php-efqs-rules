@@ -180,6 +180,7 @@ We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | [Blank Line Must Precede Control Structure](https://github.com/8fold/efqs-agents/blob/main/conventions/BlankLineMustPrecedeControlStructure/instructions.md) | available | available | available |
+| Callables Must Declare Type | internal | unavailable | available |
 | [Chained Conditions Must Be On Separate Lines](https://github.com/8fold/efqs-agents/blob/main/conventions/ChainedConditionsMustBeOnSeparateLines/instructions.md) | available | available | available |
 | [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) ([details](#classes-must-be-standalone)) | available | available | available |
 | [Classes Must Not Extend Other Classes](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotExtendOtherClasses/instructions.md) | available | unavailable | unavailable |
