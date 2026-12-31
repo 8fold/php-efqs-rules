@@ -51,9 +51,9 @@ final class ConventionArtifacts
     }
 
     /**
-     * The internal proving ground: an instruction here without a published
-     * manifest means the convention is trialing internally (the internal
-     * state), not yet available in efqs-agents.
+     * The instruction stub path. A published convention's file here is a generated pointer stub
+     * (InstructionStubEmitter); without a published manifest, a markerless file here is the
+     * internal proving ground: the convention is trialing internally, not yet available in efqs-agents.
      */
     public static function provingGroundPath(string $repositoryRoot, string $conventionId): string
     {
