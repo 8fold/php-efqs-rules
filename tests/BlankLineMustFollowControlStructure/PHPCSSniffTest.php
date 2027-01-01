@@ -92,7 +92,11 @@ final class PHPCSSniffTest extends TestCase
             $line = $diagnostic->line ?? null;
             $column = $diagnostic->column ?? null;
             $structure = $diagnostic->structure ?? null;
-            if ((is_int($line) === false) || (is_int($column) === false) || (is_string($structure) === false)) {
+            if (
+                (is_int($line) === false)
+                || (is_int($column) === false)
+                || (is_string($structure) === false)
+            ) {
                 throw new LogicException('Follow diagnostics require line, column, and structure values.');
             }
 

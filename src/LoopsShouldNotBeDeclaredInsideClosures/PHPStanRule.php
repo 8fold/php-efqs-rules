@@ -96,7 +96,11 @@ final class PHPStanRule extends PHPStanRuleShould
         }
 
         $loop = self::loopName($node);
-        if (($loop !== null) && $insideClosure && ($generator === false)) {
+        if (
+            ($loop !== null)
+            && $insideClosure
+            && ($generator === false)
+        ) {
             $diagnostics[] = self::diagnostic($node, $loop, $source);
         }
 

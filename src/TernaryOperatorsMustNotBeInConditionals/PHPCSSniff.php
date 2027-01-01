@@ -79,7 +79,11 @@ final class PHPCSSniff implements Sniff
 
             $open = $token['parenthesis_opener'];
             $close = $tokens[$open]['parenthesis_closer'] ?? null;
-            if (is_int($close) === false || $ternary <= $open || $ternary >= $close) {
+            if (
+                is_int($close) === false
+                || $ternary <= $open
+                || $ternary >= $close
+            ) {
                 continue;
             }
 

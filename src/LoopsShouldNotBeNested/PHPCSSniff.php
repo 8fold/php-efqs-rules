@@ -297,7 +297,11 @@ final class PHPCSSniff implements Sniff
     private static function crossesCallable(int $outer, int $inner, array $callables): bool
     {
         foreach ($callables as $callable) {
-            if ($outer < $callable['start'] && $inner >= $callable['start'] && $inner <= $callable['end']) {
+            if (
+                $outer < $callable['start']
+                && $inner >= $callable['start']
+                && $inner <= $callable['end']
+            ) {
                 return true;
             }
         }
