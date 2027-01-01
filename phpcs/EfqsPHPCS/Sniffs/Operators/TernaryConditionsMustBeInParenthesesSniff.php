@@ -12,26 +12,30 @@ use Eightfold\EfqsRules\TernaryConditionsMustBeInParentheses\PHPCSSniff;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 
+/**
+ * Delegates PHPCS processing to the TernaryConditionsMustBeInParentheses sniff.
+ *
+ * The convention owns detection; this wrapper adapts it to PHPCS discovery.
+ */
 final class TernaryConditionsMustBeInParenthesesSniff implements Sniff
 {
-    private PHPCSSniff $sniff;
-
     #[MagicConstruct]
-    public function __construct()
+    public function __construct(
+        private PHPCSSniff $implementation = new PHPCSSniff(),
+    ) {
+    }
+
+    #[InstanceMethod]
+    public function process(File $phpcsFile, int $stackPtr): void
     {
-        $this->sniff = new PHPCSSniff();
+        $this->implementation->process($phpcsFile, $stackPtr);
     }
 
     /** @return list<int|string> */
     #[InstanceMethod]
     public function register(): array
     {
-        return $this->sniff->register();
-    }
-
-    #[InstanceMethod]
-    public function process(File $phpcsFile, int $stackPtr): void
-    {
-        $this->sniff->process($phpcsFile, $stackPtr);
+        $listeners = $this->implementation->register();
+        return $listeners;
     }
 }

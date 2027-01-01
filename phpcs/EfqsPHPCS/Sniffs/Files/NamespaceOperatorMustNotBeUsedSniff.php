@@ -12,26 +12,32 @@ use Eightfold\EfqsRules\NamespaceOperatorMustNotBeUsed\PHPCSSniff;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 
+/**
+ * Delegates PHPCS processing to the NamespaceOperatorMustNotBeUsed sniff.
+ *
+ * The convention owns detection; this wrapper adapts it to PHPCS discovery.
+ */
 final class NamespaceOperatorMustNotBeUsedSniff implements Sniff
 {
-    private PHPCSSniff $sniff;
-
     #[MagicConstruct]
-    public function __construct()
+    public function __construct(
+        private PHPCSSniff $implementation = new PHPCSSniff(),
+    ) {
+    }
+
+    #[InstanceMethod]
+    public function process(File $phpcsFile, int $stackPtr): int
     {
-        $this->sniff = new PHPCSSniff();
+        $result = $this->implementation->process($phpcsFile, $stackPtr);
+
+        return $result;
     }
 
     /** @return list<int|string> */
     #[InstanceMethod]
     public function register(): array
     {
-        return $this->sniff->register();
-    }
-
-    #[InstanceMethod]
-    public function process(File $phpcsFile, int $stackPtr): int
-    {
-        return $this->sniff->process($phpcsFile, $stackPtr);
+        $listeners = $this->implementation->register();
+        return $listeners;
     }
 }

@@ -43,27 +43,31 @@ use Eightfold\EfqsRules\@convention@\PHPCSSniff;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 
+/**
+ * Delegates PHPCS processing to the @convention@ sniff.
+ *
+ * The convention owns detection; this wrapper adapts it to PHPCS discovery.
+ */
 final class @convention@Sniff implements Sniff
 {
-    private PHPCSSniff $sniff;
-
     #[MagicConstruct]
-    public function __construct()
+    public function __construct(
+        private PHPCSSniff $implementation = new PHPCSSniff(),
+    ) {
+    }
+
+    #[InstanceMethod]
+    public function process(File $phpcsFile, int $stackPtr): @returnType@
     {
-        $this->sniff = new PHPCSSniff();
+        @processBody@
     }
 
     /** @return list<int|string> */
     #[InstanceMethod]
     public function register(): array
     {
-        return $this->sniff->register();
-    }
-
-    #[InstanceMethod]
-    public function process(File $phpcsFile, int $stackPtr): @returnType@
-    {
-        @delegation@$this->sniff->process($phpcsFile, $stackPtr);
+        $listeners = $this->implementation->register();
+        return $listeners;
     }
 }
 PHP;
@@ -85,14 +89,15 @@ PHP;
             $category = ConventionArtifacts::phpcsSniffCategory($sniffClass)->value;
             $convention = ucfirst($conventionId);
             $returnType = $this->processReturnType($sniffClass);
-            $delegation = match ($returnType) {
-                'void' => '',
-                default => 'return ',
+            $processBody = match ($returnType) {
+                'void' => '$this->implementation->process($phpcsFile, $stackPtr);',
+                default => '$result = $this->implementation->process($phpcsFile, $stackPtr);'
+                    . "\n\n" . '        return $result;',
             };
             $path = self::SNIFFS_DIRECTORY . '/' . $category . '/' . $convention . 'Sniff.php';
             $wrappers[$path] = str_replace(
-                ['@category@', '@convention@', '@returnType@', '@delegation@'],
-                [$category, $convention, $returnType, $delegation],
+                ['@category@', '@convention@', '@returnType@', '@processBody@'],
+                [$category, $convention, $returnType, $processBody],
                 self::TEMPLATE,
             ) . "\n";
         }
