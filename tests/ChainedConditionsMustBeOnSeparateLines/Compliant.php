@@ -36,14 +36,3 @@ if (
     && $stop !== null
 ) {
 }
-
-// A multiline parenthesized subgroup counts as one operand on the shared boundary.
-if (
-    $ready
-    || (
-        $authorized
-        && $admin
-    )
-    || $start
-) {
-}
