@@ -65,6 +65,8 @@ parameters:
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | [Abstract Classes Must Declare Rationale](https://github.com/8fold/efqs-agents/blob/main/conventions/AbstractClassesMustDeclareRationale/instructions.md) ([details](#abstract-classes-must-declare-rationale)) | available | true | true |
+| [Blank Line Must Follow Control Structure](https://github.com/8fold/efqs-agents/blob/main/conventions/BlankLineMustFollowControlStructure/instructions.md) | available | true | true |
+| [Chained Conditions Must Be On Separate Lines](https://github.com/8fold/efqs-agents/blob/main/conventions/ChainedConditionsMustBeOnSeparateLines/instructions.md) | available | true | true |
 | [Class Name Strings Must Use Class Constants](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassNameStringsMustUseClassConstants/instructions.md) | available | true | true |
 | [Concrete Classes Must Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ConcreteClassesMustBeFinal/instructions.md) ([details](#concrete-classes-must-be-final)) | available | true | true |
 | [Files Must Import Class Names](https://github.com/8fold/efqs-agents/blob/main/conventions/FilesMustImportClassNames/instructions.md) ([details](#files-must-import-class-names)) | available | true | true |
@@ -179,9 +181,7 @@ We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| [Blank Line Must Follow Control Structure](https://github.com/8fold/efqs-agents/blob/main/conventions/BlankLineMustFollowControlStructure/instructions.md) | available | available | available |
 | Callables Must Declare Type | internal | unavailable | available |
-| [Chained Conditions Must Be On Separate Lines](https://github.com/8fold/efqs-agents/blob/main/conventions/ChainedConditionsMustBeOnSeparateLines/instructions.md) | available | available | available |
 | [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) ([details](#classes-must-be-standalone)) | available | available | available |
 | [Classes Must Not Extend Other Classes](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotExtendOtherClasses/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) ([details](#classes-should-be-final)) | available | available | available |
