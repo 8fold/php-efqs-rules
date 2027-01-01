@@ -8,13 +8,11 @@ use stdClass;
 
 final class Message
 {
-    public static function main(stdClass $diagnostic): string
-    {
-        if (property_exists($diagnostic, 'structure') && is_string($diagnostic->structure)) {
-            return "The {$diagnostic->structure} control structure MUST be followed by a blank line.";
-        }
+    private const string FALLBACK = 'Control structures MUST be followed by a blank line.';
 
-        return 'Control structures MUST be followed by a blank line.';
+    public static function combined(stdClass $diagnostic): string
+    {
+        return self::main($diagnostic) . ' ' . self::help($diagnostic);
     }
 
     public static function help(stdClass $diagnostic): string
@@ -22,8 +20,13 @@ final class Message
         return 'Separate a completed control structure from the following statement with one or more blank lines.';
     }
 
-    public static function combined(stdClass $diagnostic): string
+    public static function main(stdClass $diagnostic): string
     {
-        return self::main($diagnostic) . ' ' . self::help($diagnostic);
+        $structure = $diagnostic->structure ?? null;
+        if (is_string($structure) === false) {
+            return self::FALLBACK;
+        }
+
+        return 'The ' . $structure . ' control structure MUST be followed by a blank line.';
     }
 }
