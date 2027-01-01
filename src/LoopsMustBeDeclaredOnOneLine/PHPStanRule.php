@@ -193,6 +193,7 @@ final class PHPStanRule extends PHPStanRuleMust
                 $code = $token;
                 $tokenLine = $line;
             }
+
             $entry = new stdClass();
             $entry->code = $code;
             $entry->content = $content;

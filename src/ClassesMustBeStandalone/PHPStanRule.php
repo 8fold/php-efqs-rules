@@ -45,6 +45,7 @@ final class PHPStanRule extends PHPStanRuleMust
         if ($node->isFinal() === false) {
             $diagnostics[] = self::diagnostic($node, 'final');
         }
+
         if ($node->extends !== null) {
             $diagnostics[] = self::diagnostic($node, 'extends');
         }

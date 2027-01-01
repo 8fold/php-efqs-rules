@@ -256,6 +256,7 @@ final class PHPCSSniff implements Sniff
                 if ($depth === 0) {
                     return $position;
                 }
+
                 --$depth;
                 continue;
             }

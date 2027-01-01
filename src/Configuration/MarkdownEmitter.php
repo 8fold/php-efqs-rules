@@ -185,6 +185,7 @@ final class MarkdownEmitter
             } else {
                 $cased[] = $lower;
             }
+
             $afterModal = $modal;
         }
 
@@ -270,12 +271,15 @@ final class MarkdownEmitter
         if (($lines[$end] ?? null) === self::NOTICE) {
             $end++;
         }
+
         if (($lines[$end] ?? null) === '') {
             $end++;
         }
+
         while (isset($lines[$end]) && ($lines[$end] === '_None yet._' || str_starts_with($lines[$end], '|'))) {
             $end++;
         }
+
         if (($lines[$end] ?? null) === '') {
             $end++;
         }
@@ -309,6 +313,7 @@ final class MarkdownEmitter
         foreach ($rows as $row) {
             $lines[] = $row;
         }
+
         $lines[] = '';
 
         return $lines;

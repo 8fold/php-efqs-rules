@@ -94,6 +94,7 @@ final class PHPStanRule extends PHPStanRuleMust
                 $excluded[spl_object_id($declaration->name)] = true;
             }
         }
+
         $imports = array_merge(
             $finder->findInstanceOf($nodes, Use_::class),
             $finder->findInstanceOf($nodes, GroupUse::class),
@@ -110,6 +111,7 @@ final class PHPStanRule extends PHPStanRuleMust
             if ($declaration->name instanceof Name) {
                 $namespace = $declaration->name->toCodeString();
             }
+
             break;
         }
 
@@ -210,6 +212,7 @@ final class PHPStanRule extends PHPStanRuleMust
                 self::collectReferenceField($references, $parent, $field);
             }
         }
+
         foreach ($typeParents as $parent) {
             $fields = self::TYPE_FIELDS;
             // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST: outer iterates type parents, inner checks the finite type fields. @phpstan-ignore efqs.loopsShouldNotBeNested (AST: outer iterates type parents, inner checks the finite type fields.)

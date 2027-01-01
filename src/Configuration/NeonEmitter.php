@@ -52,6 +52,7 @@ final class NeonEmitter
         if (($configuration['phpstan']['bleedingEdge'] ?? false) === true) {
             $includes[] = self::BLEEDING_EDGE;
         }
+
         if ($includes !== []) {
             $lines[] = '';
             $lines[] = 'includes:';
@@ -76,6 +77,7 @@ final class NeonEmitter
                 $this->renderMap('featureToggles', $configuration['phpstan']['featureToggles'], 1),
             );
         }
+
         $lines = array_merge(
             $lines,
             $this->renderDisallowedFunctionCalls($configuration['disallowedCalls']['allow'], 1),

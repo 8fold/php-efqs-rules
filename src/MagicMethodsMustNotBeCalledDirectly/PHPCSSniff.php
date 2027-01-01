@@ -84,6 +84,7 @@ final class PHPCSSniff implements Sniff
             if (isset(Tokens::$emptyTokens[$tokens[$position]['code']]) === false) {
                 return $position;
             }
+
             ++$position;
         }
 
@@ -99,6 +100,7 @@ final class PHPCSSniff implements Sniff
             if (isset(Tokens::$emptyTokens[$tokens[$position]['code']]) === false) {
                 return $position;
             }
+
             --$position;
         }
 

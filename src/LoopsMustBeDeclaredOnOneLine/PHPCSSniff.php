@@ -75,6 +75,7 @@ final class PHPCSSniff implements Sniff
             if (in_array($token['code'], [T_FOR, T_FOREACH, T_WHILE], true) === false) {
                 continue;
             }
+
             if (($token['code'] === T_WHILE) && self::isDoWhileTail($tokens, $position)) {
                 continue;
             }
@@ -129,16 +130,20 @@ final class PHPCSSniff implements Sniff
                 ++$depth;
                 continue;
             }
+
             if (in_array($code, [T_OPEN_PARENTHESIS, T_OPEN_SQUARE_BRACKET, T_OPEN_CURLY_BRACKET], true)) {
                 --$depth;
                 continue;
             }
+
             if ($depth !== 0) {
                 continue;
             }
+
             if ($code === T_DO) {
                 return true;
             }
+
             if ($cursor !== $previous && $code === T_SEMICOLON) {
                 return false;
             }
