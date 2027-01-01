@@ -48,7 +48,11 @@ final class PHPCSSniffEmitterTest extends TestCase
             'final class LogicalOperandsMustBeInParenthesesSniff implements Sniff',
             $wrapper,
         );
-        self::assertStringContainsString('        return $this->sniff->process($phpcsFile, $stackPtr);', $wrapper);
+        self::assertStringContainsString(
+            '        $result = $this->implementation->process($phpcsFile, $stackPtr);',
+            $wrapper,
+        );
+        self::assertStringContainsString('        return $result;', $wrapper);
     }
 
     #[Test]
@@ -58,10 +62,16 @@ final class PHPCSSniffEmitterTest extends TestCase
             self::SNIFFS . 'Operators/LogicalOperandsMustBeInParenthesesSniff.php'
         ];
 
-        self::assertStringContainsString('use Eightfold\EfqsContracts\Callables\InstanceMethod;', $wrapper);
+        self::assertStringContainsString(
+            'use Eightfold\EfqsContracts\Callables\InstanceMethod;',
+            $wrapper,
+        );
         self::assertStringContainsString('use Eightfold\EfqsContracts\Callables\MagicConstruct;', $wrapper);
-        self::assertStringContainsString("    #[MagicConstruct]\n    public function __construct()", $wrapper);
-        self::assertStringContainsString("    #[InstanceMethod]\n    public function register(): array", $wrapper);
+        self::assertStringContainsString(
+            "    #[MagicConstruct]\n    public function __construct(\n"
+            . '        private PHPCSSniff $implementation = new PHPCSSniff(),',
+            $wrapper,
+        );
         self::assertStringContainsString(
             "    #[InstanceMethod]\n    public function process(File \$phpcsFile, int \$stackPtr)",
             $wrapper,
@@ -76,8 +86,8 @@ final class PHPCSSniffEmitterTest extends TestCase
         ];
 
         self::assertStringContainsString('public function process(File $phpcsFile, int $stackPtr): void', $wrapper);
-        self::assertStringContainsString('        $this->sniff->process($phpcsFile, $stackPtr);', $wrapper);
-        self::assertStringNotContainsString('return $this->sniff->process', $wrapper);
+        self::assertStringContainsString('        $this->implementation->process($phpcsFile, $stackPtr);', $wrapper);
+        self::assertStringNotContainsString('return $this->implementation->process', $wrapper);
     }
 
     #[Test]
