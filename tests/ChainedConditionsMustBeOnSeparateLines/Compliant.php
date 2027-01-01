@@ -28,3 +28,11 @@ if (
 
 if (($ready && $authorized) || $admin) {
 }
+
+// Punctuation operators lead their own continuation lines just like keyword operators.
+if (
+    $start !== false
+    && $stop !== false
+    && $stop !== null
+) {
+}
