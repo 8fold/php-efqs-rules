@@ -30,8 +30,7 @@ final class PHPStanRule extends PHPStanRuleMust
             return [];
         }
 
-        /** @var list<array{0:int,1:string,2:int}|string> $tokens */
-        $tokens = token_get_all($source);
+        $tokens = self::sourceTokens($source);
         $diagnostics = [];
         foreach ($tokens as $position => $token) {
             if (
@@ -75,7 +74,7 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /**
-     * @param list<array{0:int,1:string,2:int}|string> $tokens
+     * @param list<array{0:int,1:string,2:int}> $tokens
      * @return array{int|null, list<array{line:int,text:string,left:int,right:int}>, list<array{line:int,text:string}>}
      */
     private static function condition(array $tokens, int $open): array
@@ -121,7 +120,7 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /**
-     * @param list<array{0:int,1:string,2:int}|string> $tokens
+     * @param list<array{0:int,1:string,2:int}> $tokens
      * @return array{line:int,text:string}
      */
     private static function operand(array $tokens, int $start, int $end): array
@@ -155,7 +154,28 @@ final class PHPStanRule extends PHPStanRuleMust
         return true;
     }
 
-    /** @param list<array{0:int,1:string,2:int}|string> $tokens */
+    /**
+     * @return list<array{0:int,1:string,2:int}>
+     */
+    private static function sourceTokens(string $source): array
+    {
+        $tokens = token_get_all($source);
+        $line = 1;
+        /** @var list<array{0:int,1:string,2:int}> $entries */
+        $entries = [];
+        foreach ($tokens as $token) {
+            if (is_string($token)) {
+                $entries[] = [0, $token, $line];
+                continue;
+            }
+            $entries[] = $token;
+            $line = $token[2] + substr_count($token[1], "\n");
+        }
+
+        return $entries;
+    }
+
+    /** @param list<array{0:int,1:string,2:int}> $tokens */
     private static function nextSignificant(array $tokens, int $position): ?int
     {
         while (isset($tokens[$position]) && self::isIgnorable($tokens[$position])) {
@@ -168,7 +188,7 @@ final class PHPStanRule extends PHPStanRuleMust
         return null;
     }
 
-    /** @param array{0:int,1:string,2:int}|string $token */
+    /** @param array{0:int,1:string,2:int} $token */
     private static function logical(array|string $token): ?string
     {
         $text = strtolower(self::tokenText($token));
@@ -178,7 +198,7 @@ final class PHPStanRule extends PHPStanRuleMust
         };
     }
 
-    /** @param array{0:int,1:string,2:int}|string $token */
+    /** @param array{0:int,1:string,2:int} $token */
     private static function tokenText(array|string $token): string
     {
         if (is_array($token)) {
@@ -188,17 +208,13 @@ final class PHPStanRule extends PHPStanRuleMust
         return $token;
     }
 
-    /** @param array{0:int,1:string,2:int}|string $token */
-    private static function line(array|string $token): int
+    /** @param array{0:int,1:string,2:int} $token */
+    private static function line(array $token): int
     {
-        if (is_array($token)) {
-            return $token[2];
-        }
-
-        return 1;
+        return $token[2];
     }
 
-    /** @param array{0:int,1:string,2:int}|string $token */
+    /** @param array{0:int,1:string,2:int} $token */
     private static function isIgnorable(array|string $token): bool
     {
         return is_array($token) && in_array($token[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true);

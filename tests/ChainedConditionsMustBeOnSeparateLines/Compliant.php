@@ -28,3 +28,22 @@ if (
 
 if (($ready && $authorized) || $admin) {
 }
+
+// Punctuation operators lead their own continuation lines just like keyword operators.
+if (
+    $start !== false
+    && $stop !== false
+    && $stop !== null
+) {
+}
+
+// A multiline parenthesized subgroup counts as one operand on the shared boundary.
+if (
+    $ready
+    || (
+        $authorized
+        && $admin
+    )
+    || $start
+) {
+}
