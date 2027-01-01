@@ -15,6 +15,7 @@ use PHP_CodeSniffer\Util\Tokens;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class PHPCSSniffTest extends TestCase
@@ -60,6 +61,24 @@ final class PHPCSSniffTest extends TestCase
         }
 
         parent::assertSame($expected, self::errors($file));
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    public function phpcs_ignore_annotations_count_as_attached_comments(): void
+    {
+        $file = self::process(__DIR__ . '/PhpcsAnnotationNoncompliant.php');
+        $diagnostic = new stdClass();
+        $diagnostic->line = 9;
+        $diagnostic->column = 5;
+        $diagnostic->structure = 'foreach';
+
+        parent::assertSame([[
+            'line' => 9,
+            'column' => 5,
+            'message' => Message::combined($diagnostic),
+            'code' => self::CODE,
+        ]], self::errors($file));
     }
 
     /** @return list<array{line: int, column: int, message: mixed, code: mixed}> */

@@ -126,7 +126,7 @@ final class PHPCSSniff implements Sniff
         $line = $tokens[$position]['line'];
         for ($cursor = $position - 1; $cursor >= 0; --$cursor) {
             $code = $tokens[$cursor]['code'];
-            if (in_array($code, [T_COMMENT, T_DOC_COMMENT], true)) {
+            if (in_array($code, [T_COMMENT, T_DOC_COMMENT, T_PHPCS_IGNORE], true)) {
                 $line = $tokens[$cursor]['line'];
                 continue;
             }
