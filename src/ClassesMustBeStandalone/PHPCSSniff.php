@@ -55,6 +55,7 @@ final class PHPCSSniff implements Sniff
         if (self::hasModifier($tokens, $stackPtr, T_FINAL) === false) {
             self::report($phpcsFile, $stackPtr, $name, 'final');
         }
+
         if (self::hasExtends($tokens, $stackPtr)) {
             self::report($phpcsFile, $stackPtr, $name, 'extends');
         }
@@ -72,9 +73,11 @@ final class PHPCSSniff implements Sniff
             if (in_array($code, Tokens::$emptyTokens, true)) {
                 continue;
             }
+
             if ($code === $modifier) {
                 return true;
             }
+
             if (
                 in_array(
                     $code,
@@ -106,9 +109,11 @@ final class PHPCSSniff implements Sniff
             if (in_array($code, Tokens::$emptyTokens, true)) {
                 continue;
             }
+
             if ($code === T_EXTENDS) {
                 return true;
             }
+
             if (in_array($code, [T_OPEN_CURLY_BRACKET, T_SEMICOLON], true)) {
                 return false;
             }
@@ -127,9 +132,11 @@ final class PHPCSSniff implements Sniff
             if (in_array($code, Tokens::$emptyTokens, true)) {
                 continue;
             }
+
             if ($code === T_STRING) {
                 return $tokens[$position]['content'];
             }
+
             return null;
         }
 

@@ -48,9 +48,11 @@ final class PHPCSSniff implements Sniff
             } elseif ($code === T_CLOSE_PARENTHESIS) {
                 --$depth;
             }
+
             if ($depth !== 0 || self::logical($code) === null) {
                 continue;
             }
+
             $operands[] = self::operand($tokens, $start, $position - 1);
             $operators[] = [
                 'line' => $tokens[$position]['line'],
@@ -60,9 +62,11 @@ final class PHPCSSniff implements Sniff
             ];
             $start = $position + 1;
         }
+
         if (count($operators) < 2) {
             return $stackPtr;
         }
+
         $operands[] = self::operand($tokens, $start, $close - 1);
         foreach ($operators as $operator) {
             if (
@@ -93,6 +97,7 @@ final class PHPCSSniff implements Sniff
         while ($start <= $end && in_array($tokens[$start]['code'], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)) {
             ++$start;
         }
+
         return [
             'line' => $tokens[$start]['line'],
             'text' => $tokens[$start]['content'],

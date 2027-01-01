@@ -267,6 +267,7 @@ final class PHPCSSniff implements Sniff
         if ($previous !== null) {
             $previousCode = $tokens[$previous]['code'];
         }
+
         $nextCode = null;
         if ($next !== null) {
             $nextCode = $tokens[$next]['code'];
@@ -345,6 +346,7 @@ final class PHPCSSniff implements Sniff
             if (in_array($current['code'], [T_SEMICOLON, T_OPEN_CURLY_BRACKET], true)) {
                 break;
             }
+
             if (
                 $current['code'] === T_STRING
                 || $current['code'] === T_NAME_QUALIFIED

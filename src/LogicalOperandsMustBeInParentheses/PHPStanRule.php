@@ -210,6 +210,7 @@ final class PHPStanRule extends PHPStanRuleMust
             if ($space && $text !== '') {
                 $text .= ' ';
             }
+
             $text .= $token->text;
             $space = false;
         }

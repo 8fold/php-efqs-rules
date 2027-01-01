@@ -90,6 +90,7 @@ final class PHPCSSniff implements Sniff
                             $nested[$question] = true;
                             $nested[$inner] = true;
                         }
+
                         break;
                     }
                 }
@@ -100,6 +101,7 @@ final class PHPCSSniff implements Sniff
             while ($previous >= 0 && isset(Tokens::$emptyTokens[$tokens[$previous]['code']])) {
                 --$previous;
             }
+
             if (
                 ($tokens[$previous]['code'] ?? null) === T_CLOSE_PARENTHESIS
                 && isset($tokens[$previous]['parenthesis_opener'])
@@ -149,6 +151,7 @@ final class PHPCSSniff implements Sniff
         while (isset($tokens[$position]) && $tokens[$position]['code'] !== T_INLINE_ELSE) {
             ++$position;
         }
+
         ++$position;
 
         $depth = 0;
@@ -173,6 +176,7 @@ final class PHPCSSniff implements Sniff
                 if ($depth === 0) {
                     break;
                 }
+
                 --$depth;
             } elseif (
                 $depth === 0
@@ -218,6 +222,7 @@ final class PHPCSSniff implements Sniff
                 if ($depth === 0) {
                     break;
                 }
+
                 --$depth;
             } elseif (
                 $depth === 0

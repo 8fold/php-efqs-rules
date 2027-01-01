@@ -104,6 +104,7 @@ final class AttributeResolver
             while ($close < count($statement) && $statement[$close]['code'] !== T_CLOSE_USE_GROUP) {
                 ++$close;
             }
+
             $entries = self::split(array_slice($statement, $open + 1, $close - $open - 1));
 
             return array_map(
@@ -132,6 +133,7 @@ final class AttributeResolver
                     $entries[] = $entry;
                     $entry = [];
                 }
+
                 continue;
             }
 

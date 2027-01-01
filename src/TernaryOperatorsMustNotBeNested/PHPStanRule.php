@@ -107,6 +107,7 @@ final class PHPStanRule extends PHPStanRuleMust
             if ($tokens[$position]->text === '?') {
                 return $position;
             }
+
             ++$position;
         }
 

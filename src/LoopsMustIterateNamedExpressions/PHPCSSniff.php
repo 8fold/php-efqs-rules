@@ -74,6 +74,7 @@ final class PHPCSSniff implements Sniff
             if (in_array($token['code'], [T_FOR, T_FOREACH, T_WHILE], true) === false) {
                 continue;
             }
+
             if (($token['code'] === T_WHILE) && self::isDoWhileTail($tokens, $position)) {
                 continue;
             }

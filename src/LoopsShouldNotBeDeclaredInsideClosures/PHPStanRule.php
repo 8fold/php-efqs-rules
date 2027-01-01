@@ -151,6 +151,7 @@ final class PHPStanRule extends PHPStanRuleShould
             if (($value instanceof Node) && self::containsYield($value, false)) {
                 return true;
             }
+
             if (is_array($value)) {
                 // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- AST traversal over callable children. @phpstan-ignore efqs.loopsShouldNotBeNested (AST traversal over callable children.)
                 foreach ($value as $child) {

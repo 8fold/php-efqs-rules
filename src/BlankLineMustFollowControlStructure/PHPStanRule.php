@@ -39,10 +39,12 @@ final class PHPStanRule extends PHPStanRuleMust
         if ($node instanceof FileNode === false) {
             return [];
         }
+
         $source = file_get_contents($scope->getFile());
         if ($source === false) {
             throw new RuntimeException('Unable to read PHP source: ' . $scope->getFile());
         }
+
         $lines = preg_split('/\R/', $source);
         if ($lines === false) {
             throw new RuntimeException('Unable to split PHP source into lines.');
@@ -81,12 +83,14 @@ final class PHPStanRule extends PHPStanRuleMust
                 $nodes[] = $statement;
             }
         }
+
         foreach ($nodes as $index => $statement) {
             $structure = self::structureName($statement);
             $next = $nodes[$index + 1] ?? null;
             if (($structure !== null) && ($next !== null)) {
                 self::inspectBoundary($statement, $next, $structure, $lines, $diagnostics);
             }
+
             self::inspectNode($statement, $lines, $diagnostics);
         }
     }
@@ -103,6 +107,7 @@ final class PHPStanRule extends PHPStanRuleMust
                 self::inspectNode($child, $lines, $diagnostics);
                 continue;
             }
+
             if (is_array($child)) {
                 self::inspectStatements($child, $lines, $diagnostics);
             }
@@ -126,6 +131,7 @@ final class PHPStanRule extends PHPStanRuleMust
         if ((trim($followingLine) === '') && ($startsWithoutSeparation === false)) {
             return;
         }
+
         $diagnostic = new stdClass();
         $diagnostic->line = $statement->getStartLine();
         $diagnostic->structure = $structure;

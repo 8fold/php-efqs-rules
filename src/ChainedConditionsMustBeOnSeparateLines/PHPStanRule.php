@@ -87,6 +87,7 @@ final class PHPStanRule extends PHPStanRuleMust
         if ($start === null) {
             return [null, [], []];
         }
+
         $last = $start;
         for ($position = $open + 1; isset($tokens[$position]); ++$position) {
             $text = self::tokenText($tokens[$position]);
@@ -97,11 +98,14 @@ final class PHPStanRule extends PHPStanRuleMust
                     $close = $position;
                     break;
                 }
+
                 --$depth;
             }
+
             if ($depth !== 0 || self::logical($tokens[$position]) === null) {
                 continue;
             }
+
             $operator = self::logical($tokens[$position]);
             $operands[] = self::operand($tokens, $last, $position - 1);
             $operators[] = [
@@ -112,6 +116,7 @@ final class PHPStanRule extends PHPStanRuleMust
             ];
             $last = $position + 1;
         }
+
         if ($close !== null) {
             $operands[] = self::operand($tokens, $last, $close - 1);
         }
@@ -168,6 +173,7 @@ final class PHPStanRule extends PHPStanRuleMust
                 $entries[] = [0, $token, $line];
                 continue;
             }
+
             $entries[] = $token;
             $line = $token[2] + substr_count($token[1], "\n");
         }
@@ -181,6 +187,7 @@ final class PHPStanRule extends PHPStanRuleMust
         while (isset($tokens[$position]) && self::isIgnorable($tokens[$position])) {
             ++$position;
         }
+
         if (isset($tokens[$position])) {
             return $position;
         }

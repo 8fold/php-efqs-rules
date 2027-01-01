@@ -248,6 +248,7 @@ final class PHPCSSniff implements Sniff
                 ++$depth;
                 continue;
             }
+
             if (self::closes($token, $position)) {
                 --$depth;
                 continue;
@@ -308,6 +309,7 @@ final class PHPCSSniff implements Sniff
             if ($space && $text !== '') {
                 $text .= ' ';
             }
+
             $text .= $token['orig_content'] ?? $token['content'];
             $space = false;
         }

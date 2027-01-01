@@ -80,13 +80,16 @@ final class PHPCSSniff implements Sniff
             if ($doTail !== null) {
                 $doWhileTails[$doTail] = true;
             }
+
             if ($end === null) {
                 continue;
             }
+
             $next = self::nextMeaningful($tokens, $end + 1);
             if (($next === null) || ($tokens[$next]['code'] === T_CLOSE_CURLY_BRACKET)) {
                 continue;
             }
+
             if (self::requiresBlankLine($tokens, $end, $next)) {
                 $diagnostic = new stdClass();
                 $diagnostic->line = $token['line'];
@@ -118,6 +121,7 @@ final class PHPCSSniff implements Sniff
         } elseif ($tokens[$position]['code'] === T_TRY) {
             $continuations = [T_CATCH, T_FINALLY];
         }
+
         if ($continuations !== []) {
             $end = self::continuedEnd($tokens, $end, $continuations);
         }
@@ -151,10 +155,12 @@ final class PHPCSSniff implements Sniff
         if (is_int($parenthesisCloser)) {
             $start = $parenthesisCloser + 1;
         }
+
         $body = self::nextMeaningful($tokens, $start);
         if ($body === null) {
             return null;
         }
+
         if (self::isControlStructure($tokens[$body]['code'])) {
             $ignoredTail = null;
             return self::structureEnd($tokens, $body, $ignoredTail);
@@ -175,6 +181,7 @@ final class PHPCSSniff implements Sniff
             if ($continuationEnd === null) {
                 return $end;
             }
+
             $end = $continuationEnd;
             $next = self::nextMeaningful($tokens, $end + 1);
         }
@@ -192,11 +199,13 @@ final class PHPCSSniff implements Sniff
             if ($tokens[$cursor]['code'] === T_SEMICOLON) {
                 return $cursor;
             }
+
             $scopeCloser = $tokens[$cursor]['scope_closer'] ?? null;
             if (is_int($scopeCloser) && ($scopeCloser > $cursor)) {
                 $cursor = $scopeCloser;
                 continue;
             }
+
             $parenthesisCloser = $tokens[$cursor]['parenthesis_closer'] ?? null;
             if (is_int($parenthesisCloser) && ($parenthesisCloser > $cursor)) {
                 $cursor = $parenthesisCloser;
@@ -228,6 +237,7 @@ final class PHPCSSniff implements Sniff
             if ($candidate['line'] !== $line) {
                 continue;
             }
+
             if ($candidate['code'] !== T_WHITESPACE) {
                 return true;
             }
@@ -265,8 +275,10 @@ final class PHPCSSniff implements Sniff
             if (in_array($tokens[$position]['code'], Tokens::$emptyTokens, true)) {
                 continue;
             }
+
             return $position;
         }
+
         return null;
     }
 }
