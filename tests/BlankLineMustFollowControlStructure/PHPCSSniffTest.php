@@ -7,8 +7,8 @@ namespace Eightfold\EfqsRules\Tests\BlankLineMustFollowControlStructure;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\BlankLineMustFollowControlStructure\Message;
 use Eightfold\EfqsRules\Tests\BlankLineMustFollowControlStructure\Diagnostics;
+use LogicException;
 use PHP_CodeSniffer\Config;
-use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Files\LocalFile;
 use PHP_CodeSniffer\Ruleset;
 use PHP_CodeSniffer\Util\Tokens;
@@ -16,7 +16,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class PHPCSSniffTest extends TestCase
@@ -65,19 +64,51 @@ final class PHPCSSniffTest extends TestCase
 
     #[Test]
     #[Group('phpcs')]
-    public function every_missing_separator_has_an_exact_native_position(): void
-    {
-        $expected = array_map(
-            static fn (stdClass $diagnostic): array => [
-                'line' => $diagnostic->line,
-                'column' => $diagnostic->column,
-                'message' => Message::combined($diagnostic),
-                'code' => self::RULE . '.Diagnostic',
-            ],
-            Diagnostics::noncompliant(),
-        );
+    #[DataProvider('expectedDiagnostics')]
+    public function each_missing_separator_has_its_exact_report(
+        int $line,
+        int $column,
+        string $message,
+        string $code,
+    ): void {
+        $errors = $this->inspect(__DIR__ . '/Noncompliant.php')->getErrors();
+        self::assertArrayHasKey($line, $errors);
+        $columns = $errors[$line] ?? null;
+        self::assertIsArray($columns);
+        $reports = $columns[$column] ?? null;
+        self::assertIsArray($reports);
+        $report = $reports[0] ?? null;
+        self::assertIsArray($report);
+        self::assertSame($message, $report['message'] ?? null);
+        self::assertSame($code, $report['source'] ?? null);
+    }
 
-        self::assertSame($expected, $this->nativeErrors($this->inspect(__DIR__ . '/Noncompliant.php')));
+    /** @return iterable<string, array{int, int, string, string}> */
+    public static function expectedDiagnostics(): iterable
+    {
+        foreach (Diagnostics::noncompliant() as $diagnostic) {
+            $line = $diagnostic->line ?? null;
+            $column = $diagnostic->column ?? null;
+            $structure = $diagnostic->structure ?? null;
+            if ((is_int($line) === false) || (is_int($column) === false) || (is_string($structure) === false)) {
+                throw new LogicException('Follow diagnostics require line, column, and structure values.');
+            }
+            yield $structure . ' at line ' . $line => [
+                $line,
+                $column,
+                Message::combined($diagnostic),
+                self::RULE . '.Diagnostic',
+            ];
+        }
+    }
+
+    #[Test]
+    #[Group('phpcs')]
+    public function no_unexpected_reports_appear(): void
+    {
+        $file = $this->inspect(__DIR__ . '/Noncompliant.php');
+
+        self::assertSame(count(Diagnostics::noncompliant()), $file->getErrorCount());
     }
 
     private function inspect(string $path): LocalFile
@@ -86,36 +117,5 @@ final class PHPCSSniffTest extends TestCase
         $file->process();
 
         return $file;
-    }
-
-    /** @return list<array{line: int, column: int, message: mixed, code: mixed}> */
-    private function nativeErrors(File $file): array
-    {
-        $actual = [];
-        foreach ($file->getErrors() as $line => $columns) {
-            if (is_array($columns) === false) {
-                continue;
-            }
-            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Read PHPCS's line-to-column matrix. @phpstan-ignore efqs.loopsShouldNotBeNested
-            foreach ($columns as $column => $reports) {
-                if (is_array($reports) === false) {
-                    continue;
-                }
-                // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Read one column's reports. @phpstan-ignore efqs.loopsShouldNotBeNested
-                foreach ($reports as $report) {
-                    if (is_array($report) === false) {
-                        continue;
-                    }
-                    $actual[] = [
-                        'line' => $line,
-                        'column' => $column,
-                        'message' => $report['message'] ?? null,
-                        'code' => $report['source'] ?? null,
-                    ];
-                }
-            }
-        }
-
-        return $actual;
     }
 }
