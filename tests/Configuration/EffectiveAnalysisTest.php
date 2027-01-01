@@ -232,6 +232,7 @@ final class EffectiveAnalysisTest extends TestCase
         if (mkdir($dir) === false) {
             self::fail('Unable to create the probe directory.');
         }
+
         file_put_contents($dir . '/Probe.php', $source);
 
         $command = implode(' ', [
@@ -267,15 +268,18 @@ final class EffectiveAnalysisTest extends TestCase
             if (is_array($file) === false) {
                 continue;
             }
+
             $messages = $file['messages'] ?? [];
             if (is_array($messages) === false) {
                 continue;
             }
+
             // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating line→column error matrix. @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating line→column error matrix.)
             foreach ($messages as $message) {
                 if (is_array($message) === false) {
                     continue;
                 }
+
                 $identifier = $message['identifier'] ?? null;
                 if (is_string($identifier)) {
                     $identifiers[] = $identifier;

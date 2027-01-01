@@ -33,9 +33,11 @@ final class PHPCSSniffTest extends TestCase
         if (defined('PHP_CODESNIFFER_CBF') === false) {
             define('PHP_CODESNIFFER_CBF', false);
         }
+
         if (defined('PHP_CODESNIFFER_VERBOSITY') === false) {
             define('PHP_CODESNIFFER_VERBOSITY', 0);
         }
+
         class_exists(Tokens::class);
 
         $standard = dirname(__DIR__, 2) . '/phpcs/EfqsPHPCS/ruleset.xml';
@@ -93,6 +95,7 @@ final class PHPCSSniffTest extends TestCase
             if ((is_int($line) === false) || (is_int($column) === false) || (is_string($structure) === false)) {
                 throw new LogicException('Follow diagnostics require line, column, and structure values.');
             }
+
             yield $structure . ' at line ' . $line => [
                 $line,
                 $column,

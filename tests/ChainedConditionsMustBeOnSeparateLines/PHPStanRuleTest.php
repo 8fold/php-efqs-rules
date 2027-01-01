@@ -37,6 +37,7 @@ final class PHPStanRuleTest extends RuleTestCase
             if (is_int($diagnostic->line) === false) {
                 continue;
             }
+
             $expected[] = [
                 Message::main($diagnostic),
                 $diagnostic->line,

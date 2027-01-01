@@ -172,6 +172,7 @@ final class InstructionStubEmitterTest extends TestCase
                 $path . ' is stale or missing; run composer config:generate.',
             );
         }
+
         self::assertSame([], $emitter->orphans($stubs, $root));
         self::assertSame([], $emitter->unmanaged($stubs, $root));
     }

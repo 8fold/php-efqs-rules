@@ -110,10 +110,12 @@ final class MarkdownEmitterTest extends TestCase
         if ($root === false || unlink($root) === false) {
             self::fail('Unable to create the temporary repository root.');
         }
+
         $provingGround = $root . '/.github/instructions';
         if (mkdir($provingGround, 0777, true) === false) {
             self::fail('Unable to create the temporary repository root.');
         }
+
         file_put_contents($provingGround . '/SyntheticInternal.instructions.md', "---\napplyTo: \"**/*.php\"\n---\n");
 
         try {
@@ -158,6 +160,7 @@ final class MarkdownEmitterTest extends TestCase
         if ($path === false) {
             self::fail('Unable to create a temporary README file.');
         }
+
         file_put_contents(
             $path,
             "# Package\n\n"
@@ -207,6 +210,7 @@ final class MarkdownEmitterTest extends TestCase
         if ($path === false) {
             self::fail('Unable to create a temporary README file.');
         }
+
         file_put_contents($path, "# Package\n\nNo markers here.\n");
 
         try {

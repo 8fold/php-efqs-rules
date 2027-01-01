@@ -174,16 +174,19 @@ final class PHPCSSniffTest extends TestCase
             if (is_array($columns) === false) {
                 continue;
             }
+
             // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating line→column report matrix. @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating report matrix.)
             foreach ($columns as $column => $entries) {
                 if (is_array($entries) === false) {
                     continue;
                 }
+
                 // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic -- Iterating reports per column. @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating reports per column.)
                 foreach ($entries as $report) {
                     if (is_array($report) === false) {
                         continue;
                     }
+
                     $reports[] = [
                         'line' => $line,
                         'column' => $column,
@@ -242,6 +245,7 @@ final class PHPCSSniffTest extends TestCase
         if (defined('PHP_CODESNIFFER_CBF') === false) {
             define('PHP_CODESNIFFER_CBF', false);
         }
+
         if (defined('PHP_CODESNIFFER_VERBOSITY') === false) {
             define('PHP_CODESNIFFER_VERBOSITY', 0);
         }
