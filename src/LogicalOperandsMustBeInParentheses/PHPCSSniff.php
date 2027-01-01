@@ -255,7 +255,11 @@ final class PHPCSSniff implements Sniff
             }
 
             $rank = ($depth === 0) ? (self::PRECEDENCE[$token['code']] ?? null) : null;
-            if ($rank !== null && $rank > 0 && $rank < $loosest) {
+            if (
+                $rank !== null
+                && $rank > 0
+                && $rank < $loosest
+            ) {
                 $loosest = $rank;
                 $root = $token['code'];
             }

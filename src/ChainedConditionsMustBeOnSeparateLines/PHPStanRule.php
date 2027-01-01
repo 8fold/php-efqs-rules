@@ -46,7 +46,11 @@ final class PHPStanRule extends PHPStanRuleMust
             }
 
             [$close, $operators, $operands] = self::condition($tokens, $open);
-            if ($close === null || count($operators) < 2 || count($operands) < 3) {
+            if (
+                $close === null
+                || count($operators) < 2
+                || count($operands) < 3
+            ) {
                 continue;
             }
 
