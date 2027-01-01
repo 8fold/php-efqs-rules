@@ -8,11 +8,11 @@ namespace Eightfold\EfqsPHPCS\Sniffs\ControlStructures;
 
 use Eightfold\EfqsContracts\Callables\InstanceMethod;
 use Eightfold\EfqsContracts\Callables\MagicConstruct;
-use Eightfold\EfqsRules\BlankLineMustPrecedeControlStructure\PHPCSSniff;
+use Eightfold\EfqsRules\BlankLineMustFollowControlStructure\PHPCSSniff;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 
-final class BlankLineMustPrecedeControlStructureSniff implements Sniff
+final class BlankLineMustFollowControlStructureSniff implements Sniff
 {
     private PHPCSSniff $sniff;
 

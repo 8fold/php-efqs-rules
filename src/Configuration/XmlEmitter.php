@@ -11,8 +11,8 @@ use RuntimeException;
 /**
  * Projects the PHPCS ruleset from config.php. The template carries the static
  * surface (arguments, PSR-12 base, installed paths, global exclusions); this
- * emitter fills two regions: the file list, and one rule block per active
- * convention whose PHPCSSniff class exists.
+ * emitter fills three regions: the file list, global exclusions, and one rule
+ * block per active convention whose PHPCSSniff class exists.
  *
  * @phpstan-type PhpcsConfig array{
  *     efqs: array<string, bool>,
@@ -33,10 +33,11 @@ final class XmlEmitter
         }
 
         return str_replace(
-            ['<!-- @files -->', '<!-- @rules -->'],
+            ['<!-- @files -->', '<!-- @rules -->', '<!-- @exclusions -->'],
             [
                 $this->renderFiles($configuration['phpcs']['files']),
                 $this->renderRules($configuration['efqs'], $configuration['phpcs']['excludePatterns']),
+                $this->renderExclusions($configuration['phpcs']['excludePatterns'], 4),
             ],
             $template,
         );
@@ -90,13 +91,26 @@ final class XmlEmitter
 
         $category = ConventionArtifacts::phpcsSniffCategory($sniffClass);
 
-        $exclusions = '';
-        foreach ($excludePatterns as $pattern) {
-            $exclusions .= '        ' . '<exclude-pattern>' . $pattern . '</exclude-pattern>' . "\n";
+        $exclusions = $this->renderExclusions($excludePatterns, 8);
+        if ($exclusions !== '') {
+            $exclusions .= "\n";
         }
 
         return '    ' . '<rule ref="EfqsPHPCS.' . $category->value . '.' . $convention . '">' . "\n"
             . $exclusions
             . '    ' . '</rule>';
+    }
+
+    /**
+     * @param list<string> $excludePatterns
+     */
+    private function renderExclusions(array $excludePatterns, int $indent): string
+    {
+        $lines = [];
+        foreach ($excludePatterns as $pattern) {
+            $lines[] = str_repeat(' ', $indent) . '<exclude-pattern>' . $pattern . '</exclude-pattern>';
+        }
+
+        return implode("\n", $lines);
     }
 }

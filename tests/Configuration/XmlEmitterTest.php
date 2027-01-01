@@ -47,7 +47,11 @@ final class XmlEmitterTest extends TestCase
             '<rule ref="EfqsPHPCS.Files.FilesMustImportClassNames">',
             $output,
         );
-        self::assertSame(2, substr_count($output, '<exclude-pattern>*/tests/*/*Noncompliant.php</exclude-pattern>'));
+        self::assertSame(3, substr_count($output, '<exclude-pattern>*/tests/*/*Noncompliant.php</exclude-pattern>'));
+        self::assertStringContainsString(
+            "        <exclude-pattern>*/tests/*/*Noncompliant.php</exclude-pattern>\n    </rule>",
+            $output,
+        );
     }
 
     #[Test]
@@ -107,7 +111,7 @@ final class XmlEmitterTest extends TestCase
             ],
         ]);
 
-        self::assertStringContainsString('<exclude-pattern>*/fixtures/*Skip.php</exclude-pattern>', $output);
+        self::assertSame(2, substr_count($output, '<exclude-pattern>*/fixtures/*Skip.php</exclude-pattern>'));
         self::assertStringNotContainsString('Noncompliant', $output);
     }
 
