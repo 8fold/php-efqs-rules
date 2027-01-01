@@ -52,6 +52,23 @@ final class PHPCSSniffEmitterTest extends TestCase
     }
 
     #[Test]
+    public function wrapper_methods_declare_their_syntactic_callable_types(): void
+    {
+        $wrapper = $this->generate(['logicalOperandsMustBeInParentheses' => true])[
+            self::SNIFFS . 'Operators/LogicalOperandsMustBeInParenthesesSniff.php'
+        ];
+
+        self::assertStringContainsString('use Eightfold\EfqsContracts\Callables\InstanceMethod;', $wrapper);
+        self::assertStringContainsString('use Eightfold\EfqsContracts\Callables\MagicConstruct;', $wrapper);
+        self::assertStringContainsString("    #[MagicConstruct]\n    public function __construct()", $wrapper);
+        self::assertStringContainsString("    #[InstanceMethod]\n    public function register(): array", $wrapper);
+        self::assertStringContainsString(
+            "    #[InstanceMethod]\n    public function process(File \$phpcsFile, int \$stackPtr)",
+            $wrapper,
+        );
+    }
+
+    #[Test]
     public function void_process_sniffs_delegate_without_forwarding_a_value(): void
     {
         $wrapper = $this->generate(['magicMethodsMustNotBeCalledDirectly' => true])[

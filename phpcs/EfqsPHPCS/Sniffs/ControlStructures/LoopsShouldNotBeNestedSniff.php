@@ -6,6 +6,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsPHPCS\Sniffs\ControlStructures;
 
+use Eightfold\EfqsContracts\Callables\InstanceMethod;
+use Eightfold\EfqsContracts\Callables\MagicConstruct;
 use Eightfold\EfqsRules\LoopsShouldNotBeNested\PHPCSSniff;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
@@ -14,17 +16,20 @@ final class LoopsShouldNotBeNestedSniff implements Sniff
 {
     private PHPCSSniff $sniff;
 
+    #[MagicConstruct]
     public function __construct()
     {
         $this->sniff = new PHPCSSniff();
     }
 
     /** @return list<int|string> */
+    #[InstanceMethod]
     public function register(): array
     {
         return $this->sniff->register();
     }
 
+    #[InstanceMethod]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         return $this->sniff->process($phpcsFile, $stackPtr);
