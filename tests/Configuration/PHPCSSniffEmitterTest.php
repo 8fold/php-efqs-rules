@@ -139,6 +139,7 @@ final class PHPCSSniffEmitterTest extends TestCase
                 $path . ' is stale; run composer config:generate.',
             );
         }
+
         self::assertSame([], (new PHPCSSniffEmitter())->orphans($wrappers, $root));
     }
 

@@ -83,6 +83,7 @@ final class PHPStanRuleTest extends RuleTestCase
                 Message::help($diagnostic),
             ];
         }
+
         parent::analyse([__DIR__ . '/Parent.php', __DIR__ . '/GuestNoncompliant.php'], $guestExpected);
     }
 

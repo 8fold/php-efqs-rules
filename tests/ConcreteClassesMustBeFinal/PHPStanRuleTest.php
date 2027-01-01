@@ -125,6 +125,7 @@ final class PHPStanRuleTest extends RuleTestCase
         foreach ($this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']) as $error) {
             $identifiers[] = $error->getIdentifier();
         }
+
         foreach ($this->gatherAnalyserErrors([__DIR__ . '/ReadonlyNoncompliant.php']) as $error) {
             $identifiers[] = $error->getIdentifier();
         }

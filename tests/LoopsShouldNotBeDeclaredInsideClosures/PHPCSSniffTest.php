@@ -80,16 +80,19 @@ final class PHPCSSniffTest extends TestCase
             if (is_array($columns) === false) {
                 continue;
             }
+
             // @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating nested warning matrix levels.)
             foreach ($columns as $column => $reports) {
                 if (is_array($reports) === false) {
                     continue;
                 }
+
                 // @phpstan-ignore efqs.loopsShouldNotBeNested (Iterating nested warning matrix levels.)
                 foreach ($reports as $report) {
                     if (is_array($report) === false) {
                         continue;
                     }
+
                     $warnings[] = [
                         'line' => $line,
                         'column' => $column,
@@ -99,6 +102,7 @@ final class PHPCSSniffTest extends TestCase
                 }
             }
         }
+
         // phpcs:enable EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested.Diagnostic
 
         return $warnings;
@@ -121,6 +125,7 @@ final class PHPCSSniffTest extends TestCase
         if (defined('PHP_CODESNIFFER_CBF') === false) {
             define('PHP_CODESNIFFER_CBF', false);
         }
+
         if (defined('PHP_CODESNIFFER_VERBOSITY') === false) {
             define('PHP_CODESNIFFER_VERBOSITY', 0);
         }

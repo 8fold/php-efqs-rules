@@ -48,6 +48,7 @@ final class PHPStanRuleTest extends RuleTestCase
                 if (property_exists($diagnostic, 'line') === false || is_int($diagnostic->line) === false) {
                     throw new LogicException('A Follow diagnostic requires an integer line.');
                 }
+
                 return [Message::main($diagnostic), $diagnostic->line, Message::help($diagnostic)];
             },
             Diagnostics::noncompliant(),
