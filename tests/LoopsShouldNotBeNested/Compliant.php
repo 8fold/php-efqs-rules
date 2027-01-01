@@ -11,6 +11,7 @@ function compliantFlatLoops(array $values): iterable
     foreach ($values as $value) {
         yield $value;
     }
+
     for ($index = 0; $index < count($values); ++$index) {
         yield $values[$index];
     }
@@ -54,6 +55,7 @@ function compliantCallableBoundary(array $values): int
                 if ($other === 0) {
                     continue;
                 }
+
                 yield $other;
             }
         };
