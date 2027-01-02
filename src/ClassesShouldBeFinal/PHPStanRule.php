@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ClassesShouldBeFinal;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\ClassesShouldBeFinal\Message;
 
 use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\PHPStanRule as MustRule;
@@ -22,6 +23,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class PHPStanRule extends PHPStanRuleShould
 {
     /** @return class-string<Class_> */
+    #[Query]
     protected static function nodeType(): string
     {
         return Class_::class;
@@ -31,6 +33,7 @@ final class PHPStanRule extends PHPStanRuleShould
      * @param Class_ $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         if (
@@ -51,16 +54,19 @@ final class PHPStanRule extends PHPStanRuleShould
         return [$diagnostic];
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }
 
+    #[Query]
     private static function mustVariantIsActive(): bool
     {
         return self::siblingRuleIsActive(MustRule::class);

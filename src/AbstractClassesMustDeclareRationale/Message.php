@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\AbstractClassesMustDeclareRationale;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use stdClass;
 
 final class Message
 {
+    #[Query]
     public static function main(stdClass $diagnostic): string
     {
         if (
@@ -28,6 +30,7 @@ final class Message
         return "Declare the rationale for the abstract class: `{$diagnostic->className}`.";
     }
 
+    #[Query]
     public static function help(stdClass $diagnostic): string
     {
         if (
@@ -41,6 +44,7 @@ final class Message
             . ' explaining why the class is an extension point.';
     }
 
+    #[Query]
     public static function combined(stdClass $diagnostic): string
     {
         return self::main($diagnostic) . ' ' . self::help($diagnostic);

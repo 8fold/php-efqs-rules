@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Configuration;
 
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\Factory;
 use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 
 use RuntimeException;
@@ -90,6 +92,7 @@ final class MarkdownEmitter
      *
      * @param ReadmeConfig $configuration
      */
+    #[Factory]
     public function render(
         array $configuration,
         string $readmePath,
@@ -129,6 +132,7 @@ final class MarkdownEmitter
      * @param array<string, bool> $parameters
      * @return list<string>
      */
+    #[Query]
     private function adoptionRows(array $parameters): array
     {
         $rows = [];
@@ -152,6 +156,7 @@ final class MarkdownEmitter
      * @param list<string> $conventionIds
      * @return array<string, string>
      */
+    #[Query]
     private function detailsAnchors(string $readme, array $conventionIds): array
     {
         $anchors = [];
@@ -171,6 +176,7 @@ final class MarkdownEmitter
      * "LogicalOperandsMustBeInParentheses" becomes
      * "Logical operands MUST be in parentheses".
      */
+    #[Query]
     private static function detailsHeading(string $conventionId): string
     {
         $cased = [];
@@ -197,6 +203,7 @@ final class MarkdownEmitter
      * @param array<string, string> $detailsAnchors
      * @return array<string, list<string>> table key => rendered row lines
      */
+    #[Query]
     private function partition(
         array $efqs,
         string $linkBase,
@@ -254,6 +261,7 @@ final class MarkdownEmitter
      *
      * @param list<string> $rows
      */
+    #[Query]
     private function splice(
         string $readme,
         string $readmePath,
@@ -293,6 +301,7 @@ final class MarkdownEmitter
      * @param list<string> $rows
      * @return list<string>
      */
+    #[Query]
     private function block(array $rows, string $header): array
     {
         $lines = [
@@ -319,6 +328,7 @@ final class MarkdownEmitter
         return $lines;
     }
 
+    #[Query]
     private function renderRow(
         string $conventionId,
         bool $active,
@@ -353,6 +363,7 @@ final class MarkdownEmitter
             . ' |';
     }
 
+    #[Query]
     private function availability(bool $active, bool $artifactExists): string
     {
         if ($artifactExists === false) {

@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\CallablesMustDeclareType;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use stdClass;
 
 final class Message
 {
+    #[Query]
     public static function main(stdClass $diagnostic): string
     {
         if (self::kind($diagnostic) === 'method') {
@@ -19,6 +21,7 @@ final class Message
             . '()` MUST declare at least one EFQS callable taxonomy attribute directly.';
     }
 
+    #[Query]
     public static function help(stdClass $diagnostic): string
     {
         if (self::kind($diagnostic) === 'method') {
@@ -32,6 +35,7 @@ final class Message
             . 'or #[StandaloneFunction].';
     }
 
+    #[Query]
     private static function kind(stdClass $diagnostic): string
     {
         return (property_exists($diagnostic, 'kind') && is_string($diagnostic->kind))
@@ -39,6 +43,7 @@ final class Message
             : 'function';
     }
 
+    #[Query]
     private static function name(stdClass $diagnostic): string
     {
         return (property_exists($diagnostic, 'name') && is_string($diagnostic->name))
@@ -46,6 +51,7 @@ final class Message
             : '__unknown';
     }
 
+    #[Query]
     private static function className(stdClass $diagnostic): string
     {
         return (property_exists($diagnostic, 'className') && is_string($diagnostic->className))

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\NamespaceOperatorMustNotBeUsed;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\NamespaceOperatorMustNotBeUsed\Message;
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
@@ -20,6 +21,7 @@ use stdClass;
  */
 final class PHPCSSniff implements Sniff
 {
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Files->value;
@@ -28,11 +30,13 @@ final class PHPCSSniff implements Sniff
     private const string CODE = 'Diagnostic';
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_NAME_RELATIVE];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         /** @var list<array{content: string}> $tokens */

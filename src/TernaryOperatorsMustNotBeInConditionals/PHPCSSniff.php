@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals\Message;
 
 use PHP_CodeSniffer\Files\File;
@@ -30,6 +31,7 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
  */
 final class PHPCSSniff implements Sniff
 {
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Operators->value;
@@ -38,11 +40,13 @@ final class PHPCSSniff implements Sniff
     private const string CODE = 'Diagnostic';
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_INLINE_THEN];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): void
     {
         /** @var array<int, TokenArray> $tokens */
@@ -66,6 +70,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param array<int, TokenArray> $tokens
      */
+    #[Query]
     private static function inConditional(array $tokens, int $ternary): bool
     {
         foreach ($tokens as $token) {
@@ -102,6 +107,7 @@ final class PHPCSSniff implements Sniff
      * @param array<int, TokenArray> $tokens
      * @return array{int, int}
      */
+    #[Query]
     private static function forCondition(array $tokens, int $open, int $close): array
     {
         $depth = 0;
@@ -127,6 +133,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param array<int, TokenArray> $tokens
      */
+    #[Query]
     private static function operator(array $tokens, int $ternary): string
     {
         $next = $ternary + 1;

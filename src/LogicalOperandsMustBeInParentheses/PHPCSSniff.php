@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
 
 use LogicException;
@@ -35,6 +36,7 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
  */
 final class PHPCSSniff implements Sniff
 {
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Operators->value;
@@ -102,11 +104,13 @@ final class PHPCSSniff implements Sniff
     ];
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_BOOLEAN_AND, T_BOOLEAN_OR, T_LOGICAL_AND, T_LOGICAL_OR];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         /** @var list<TokenArray> $tokens */
@@ -160,6 +164,7 @@ final class PHPCSSniff implements Sniff
      * @param list<TokenArray> $tokens
      * @return array{int, int}|null
      */
+    #[Query]
     private static function operand(array $tokens, int $operator, int $direction): ?array
     {
         $precedence = self::PRECEDENCE[$tokens[$operator]['code']];
@@ -236,6 +241,7 @@ final class PHPCSSniff implements Sniff
      *
      * @param list<TokenArray> $tokens
      */
+    #[Query]
     private static function operator(array $tokens, int $start, int $end): ?string
     {
         $depth = 0;
@@ -275,6 +281,7 @@ final class PHPCSSniff implements Sniff
         };
     }
 
+    #[Query]
     private static function isConjunction(string $operator): bool
     {
         return $operator === '&&' || $operator === 'and';
@@ -286,6 +293,7 @@ final class PHPCSSniff implements Sniff
      *
      * @param list<TokenArray> $tokens
      */
+    #[Query]
     private static function isGrouped(array $tokens, int $start, int $end): bool
     {
         return $tokens[$start]['code'] === T_OPEN_PARENTHESIS
@@ -298,6 +306,7 @@ final class PHPCSSniff implements Sniff
      *
      * @param list<TokenArray> $tokens
      */
+    #[Query]
     private static function excerpt(array $tokens, int $start, int $end): string
     {
         $text = '';
@@ -322,6 +331,7 @@ final class PHPCSSniff implements Sniff
     }
 
     /** @param TokenArray $token */
+    #[Query]
     private static function opens(array $token, int $position): bool
     {
         return $token['code'] === T_OPEN_PARENTHESIS
@@ -329,6 +339,7 @@ final class PHPCSSniff implements Sniff
     }
 
     /** @param TokenArray $token */
+    #[Query]
     private static function closes(array $token, int $position): bool
     {
         return $token['code'] === T_CLOSE_PARENTHESIS

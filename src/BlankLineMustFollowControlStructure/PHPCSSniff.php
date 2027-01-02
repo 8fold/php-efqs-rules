@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\BlankLineMustFollowControlStructure;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\BlankLineMustFollowControlStructure\Message;
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
@@ -25,6 +26,7 @@ use stdClass;
  */
 final class PHPCSSniff implements Sniff
 {
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::ControlStructures->value;
@@ -36,11 +38,13 @@ final class PHPCSSniff implements Sniff
     private array $diagnostics = [];
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_IF, T_FOREACH, T_FOR, T_WHILE, T_DO, T_SWITCH, T_TRY];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         $fileId = spl_object_id($phpcsFile);
@@ -62,6 +66,7 @@ final class PHPCSSniff implements Sniff
      * @param list<Token> $tokens
      * @return array<int, stdClass>
      */
+    #[Query]
     private static function findDiagnostics(array $tokens): array
     {
         $diagnostics = [];
@@ -107,6 +112,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<Token> $tokens
      */
+    #[Query]
     private static function structureEnd(array $tokens, int $position, ?int &$doTail): ?int
     {
         $doTail = null;
@@ -143,6 +149,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<Token> $tokens
      */
+    #[Query]
     private static function bodyEnd(array $tokens, int $position): ?int
     {
         $scopeCloser = $tokens[$position]['scope_closer'] ?? null;
@@ -173,6 +180,7 @@ final class PHPCSSniff implements Sniff
      * @param list<Token> $tokens
      * @param list<int|string> $continuations
      */
+    #[Query]
     private static function continuedEnd(array $tokens, int $end, array $continuations): int
     {
         $next = self::nextMeaningful($tokens, $end + 1);
@@ -192,6 +200,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<Token> $tokens
      */
+    #[Query]
     private static function statementEnd(array $tokens, int $position): ?int
     {
         $count = count($tokens);
@@ -218,6 +227,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<Token> $tokens
      */
+    #[Query]
     private static function requiresBlankLine(array $tokens, int $end, int $next): bool
     {
         $endLine = $tokens[$end]['line'];
@@ -231,6 +241,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<Token> $tokens
      */
+    #[Query]
     private static function lineHasContent(array $tokens, int $line): bool
     {
         foreach ($tokens as $candidate) {
@@ -246,11 +257,13 @@ final class PHPCSSniff implements Sniff
         return false;
     }
 
+    #[Query]
     private static function isControlStructure(int|string $code): bool
     {
         return in_array($code, [T_IF, T_FOREACH, T_FOR, T_WHILE, T_DO, T_SWITCH, T_TRY], true);
     }
 
+    #[Query]
     private static function structureName(int|string $code): string
     {
         return match ($code) {
@@ -268,6 +281,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<Token> $tokens
      */
+    #[Query]
     private static function nextMeaningful(array $tokens, int $position): ?int
     {
         $count = count($tokens);

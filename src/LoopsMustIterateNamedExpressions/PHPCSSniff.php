@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LoopsMustIterateNamedExpressions;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\LoopsMustIterateNamedExpressions\Message;
 
 use Eightfold\EfqsRules\PHPCSSniffCategory;
@@ -31,17 +32,20 @@ final class PHPCSSniff implements Sniff
     /** @var array<int, array<int, stdClass>> */
     private array $diagnostics = [];
 
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::ControlStructures->value;
     }
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_FOR, T_FOREACH, T_WHILE];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         $fileId = spl_object_id($phpcsFile);
@@ -67,6 +71,7 @@ final class PHPCSSniff implements Sniff
      * @param list<TokenArray> $tokens
      * @return array<int, stdClass>
      */
+    #[Query]
     private static function findDiagnostics(array $tokens): array
     {
         $diagnostics = [];
@@ -113,6 +118,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<TokenArray> $tokens
      */
+    #[Query]
     private static function isDoWhileTail(array $tokens, int $position): bool
     {
         $previous = self::previousMeaningful($tokens, $position - 1);
@@ -129,6 +135,7 @@ final class PHPCSSniff implements Sniff
      * @param list<TokenArray> $tokens
      * @return list<array{start: int, end: int}>
      */
+    #[Query]
     private static function headerSegments(
         array $tokens,
         int $start,
@@ -165,6 +172,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<TokenArray> $tokens
      */
+    #[Query]
     private static function nextToken(array $tokens, int $start, int $end, int|string $target): ?int
     {
         for ($position = $start; $position < $end; ++$position) {
@@ -179,6 +187,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<TokenArray> $tokens
      */
+    #[Query]
     private static function isDirectArrayExpression(array $tokens, int $start, int $end): bool
     {
         $position = self::nextMeaningful($tokens, $start, $end);
@@ -226,6 +235,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param int|string $code
      */
+    #[Query]
     private static function loopName(int|string $code): string
     {
         return match ($code) {
@@ -239,6 +249,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<TokenArray> $tokens
      */
+    #[Query]
     private static function nextMeaningful(array $tokens, int $position, ?int $end = null): ?int
     {
         $limit = $end ?? count($tokens);
@@ -256,6 +267,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<TokenArray> $tokens
      */
+    #[Query]
     private static function previousMeaningful(array $tokens, int $position): ?int
     {
         for (; $position >= 0; --$position) {

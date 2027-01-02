@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures\Message;
 
 use Eightfold\EfqsRules\PHPCSSniffCategory;
@@ -35,17 +36,20 @@ final class PHPCSSniff implements Sniff
     /** @var array<int, array<int, stdClass>> */
     private array $diagnostics = [];
 
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::ControlStructures->value;
     }
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_DO, T_FOR, T_FOREACH, T_WHILE];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         $fileId = spl_object_id($phpcsFile);
@@ -71,6 +75,7 @@ final class PHPCSSniff implements Sniff
      * @param list<TokenArray> $tokens
      * @return array<int, stdClass>
      */
+    #[Query]
     private static function findDiagnostics(array $tokens): array
     {
         $callables = self::callableSpans($tokens);
@@ -105,6 +110,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param int|string $code
      */
+    #[Query]
     private static function isLoopToken(int|string $code): bool
     {
         return in_array($code, [T_DO, T_FOR, T_FOREACH, T_WHILE], true);
@@ -113,6 +119,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param int|string $code
      */
+    #[Query]
     private static function loopName(int|string $code): string
     {
         return match ($code) {
@@ -127,6 +134,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<TokenArray> $tokens
      */
+    #[Query]
     private static function isDoWhileTail(array $tokens, int $position): bool
     {
         $previous = self::previousMeaningful($tokens, $position - 1);
@@ -148,6 +156,7 @@ final class PHPCSSniff implements Sniff
      * @param list<TokenArray> $tokens
      * @return list<array{start: int, end: int, closure: bool, generator: bool}>
      */
+    #[Query]
     private static function callableSpans(array $tokens): array
     {
         $raw = [];
@@ -186,6 +195,7 @@ final class PHPCSSniff implements Sniff
      * @param array{start: int, end: int, closure: bool} $span
      * @param list<array{start: int, end: int, closure: bool}> $allSpans
      */
+    #[Query]
     private static function containsYield(array $tokens, array $span, array $allSpans): bool
     {
         for ($position = $span['start'] + 1; $position < $span['end']; ++$position) {
@@ -207,6 +217,7 @@ final class PHPCSSniff implements Sniff
      * @param list<array{start: int, end: int, closure: bool, generator: bool}> $spans
      * @return array{start: int, end: int, closure: bool, generator: bool}|null
      */
+    #[Query]
     private static function enclosingCallable(int $position, array $spans): ?array
     {
         $match = null;
@@ -229,6 +240,7 @@ final class PHPCSSniff implements Sniff
      * @param array{start: int, end: int, closure: bool} $current
      * @param list<array{start: int, end: int, closure: bool}> $spans
      */
+    #[Query]
     private static function nestedCallableEnd(int $position, array $current, array $spans): ?int
     {
         foreach ($spans as $span) {
@@ -250,6 +262,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<TokenArray> $tokens
      */
+    #[Query]
     private static function previousMeaningful(array $tokens, int $position): ?int
     {
         for (; $position >= 0; --$position) {

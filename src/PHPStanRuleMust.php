@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsContracts\AbstractRationale;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
@@ -33,6 +34,7 @@ abstract class PHPStanRuleMust implements Rule
      * `efqs.` plus the lower-camel convention name, derived from the
      * convention's namespace segment (Eightfold\EfqsRules\<ConventionName>).
      */
+    #[Query]
     final public static function identifier(): string
     {
         return static::class
@@ -45,6 +47,7 @@ abstract class PHPStanRuleMust implements Rule
     }
 
     /** @return class-string<TNode> */
+    #[Query]
     public function getNodeType(): string
     {
         return static::nodeType();
@@ -57,9 +60,11 @@ abstract class PHPStanRuleMust implements Rule
      *
      * @return class-string<TNode>
      */
+    #[Query]
     abstract protected static function nodeType(): string;
 
     /** @param TNode $node */
+    #[Query]
     public function processNode(Node $node, Scope $scope): array
     {
         $errors = [];
@@ -92,9 +97,12 @@ abstract class PHPStanRuleMust implements Rule
      * @param TNode $node
      * @return list<stdClass>
      */
+    #[Query]
     abstract protected static function detect(Node $node, Scope $scope): array;
 
+    #[Query]
     abstract protected static function main(stdClass $diagnostic): string;
 
+    #[Query]
     abstract protected static function help(stdClass $diagnostic): string;
 }

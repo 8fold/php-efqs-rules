@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\SubclassesMustDeclareRationale;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\SubclassesMustDeclareRationale\Message;
 
 use Eightfold\EfqsContracts\SubclassRationale;
@@ -19,16 +20,19 @@ final class PHPCSSniff implements Sniff
     private const string CODE = 'Diagnostic';
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_CLASS];
     }
 
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Classes->value;
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         /** @var list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens */
@@ -72,6 +76,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, ...}> $tokens
      */
+    #[Query]
     private static function isAbstract(array $tokens, int $class): bool
     {
         for ($position = $class - 1; $position >= 0; --$position) {
@@ -108,6 +113,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, ...}> $tokens
      */
+    #[Query]
     private static function hasExtends(array $tokens, int $class): bool
     {
         for ($position = $class + 1, $count = count($tokens); $position < $count; ++$position) {
@@ -131,6 +137,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, ...}> $tokens
      */
+    #[Query]
     private static function className(array $tokens, int $class): ?string
     {
         for ($position = $class + 1, $count = count($tokens); $position < $count; ++$position) {

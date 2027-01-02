@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ConcreteClassesMustBeFinal;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\Message;
 
 use Attribute;
@@ -28,6 +29,7 @@ final class PHPCSSniff implements Sniff
 {
     private const string SHOULD_SNIFF = ClassesShouldBeFinalSniff::class;
 
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Classes->value;
@@ -36,11 +38,13 @@ final class PHPCSSniff implements Sniff
     private const string CODE = 'Diagnostic';
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_CLASS];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         /** @var list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens */
@@ -75,6 +79,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, ...}> $tokens
      */
+    #[Query]
     private static function hasModifier(array $tokens, int $class, int $modifier): bool
     {
         for ($position = $class - 1; $position >= 0; --$position) {
@@ -111,6 +116,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, ...}> $tokens
      */
+    #[Query]
     private static function className(array $tokens, int $class): ?string
     {
         for ($position = $class + 1, $count = count($tokens); $position < $count; ++$position) {

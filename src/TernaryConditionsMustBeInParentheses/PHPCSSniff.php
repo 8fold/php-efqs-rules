@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\TernaryConditionsMustBeInParentheses;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\TernaryConditionsMustBeInParentheses\Message;
 
 use PHP_CodeSniffer\Files\File;
@@ -34,6 +35,7 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
  */
 final class PHPCSSniff implements Sniff
 {
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Operators->value;
@@ -42,11 +44,13 @@ final class PHPCSSniff implements Sniff
     private const string CODE = 'Diagnostic';
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_INLINE_THEN];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): void
     {
         /** @var array<int, TokenArray> $tokens */
@@ -76,6 +80,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param array<int, TokenArray> $tokens
      */
+    #[Query]
     private static function conditionStart(array $tokens, int $end): int
     {
         $start = $end;
@@ -122,6 +127,7 @@ final class PHPCSSniff implements Sniff
      * @param array<int, TokenArray> $tokens
      * @param TokenArray $token
      */
+    #[Query]
     private static function isExpressionBody(array $tokens, array $token): bool
     {
         if (isset($token['scope_condition']) === false) {
@@ -135,6 +141,7 @@ final class PHPCSSniff implements Sniff
         );
     }
 
+    #[Query]
     private static function isBoundary(int|string $code): bool
     {
         if (isset(Tokens::$assignmentTokens[$code])) {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\TernaryOperatorsMustNotBeNested;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeNested\Message;
 
 use Eightfold\EfqsRules\PHPStanRuleMust;
@@ -30,6 +31,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<FileNode> */
+    #[Query]
     protected static function nodeType(): string
     {
         return FileNode::class;
@@ -39,6 +41,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param FileNode $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         $source = file_get_contents($scope->getFile());
@@ -87,11 +90,13 @@ final class PHPStanRule extends PHPStanRuleMust
         return array_values($diagnostics);
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
@@ -100,6 +105,7 @@ final class PHPStanRule extends PHPStanRuleMust
     /**
      * @param list<Token> $tokens
      */
+    #[Query]
     private static function question(Ternary $ternary, array $tokens): int
     {
         $position = $ternary->cond->getEndTokenPos() + 1;

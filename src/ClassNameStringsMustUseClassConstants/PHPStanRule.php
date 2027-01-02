@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ClassNameStringsMustUseClassConstants;
 
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\MagicConstruct;
 use Eightfold\EfqsRules\ClassNameStringsMustUseClassConstants\Message;
 
 use Eightfold\EfqsRules\PHPStanRuleMust;
@@ -23,12 +25,14 @@ final class PHPStanRule extends PHPStanRuleMust
 {
     private static ?ReflectionProvider $reflectionProvider = null;
 
+    #[MagicConstruct]
     public function __construct(ReflectionProvider $reflectionProvider)
     {
         self::$reflectionProvider = $reflectionProvider;
     }
 
     /** @return class-string<FileNode> */
+    #[Query]
     protected static function nodeType(): string
     {
         return FileNode::class;
@@ -38,6 +42,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param FileNode $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         $diagnostics = [];
@@ -66,17 +71,20 @@ final class PHPStanRule extends PHPStanRuleMust
         return $diagnostics;
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }
 
     /** @return list<String_> */
+    #[Query]
     private static function strings(Node $node): array
     {
         $strings = [];
@@ -111,6 +119,7 @@ final class PHPStanRule extends PHPStanRuleMust
         return $strings;
     }
 
+    #[Query]
     private static function isClassNameShape(string $value): bool
     {
         $candidate = ltrim($value, '\\');

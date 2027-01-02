@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\MagicMethods;
 use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\Message;
 
@@ -23,17 +24,20 @@ final class PHPCSSniff implements Sniff
 {
     private const string CODE = 'Diagnostic';
 
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Methods->value;
     }
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): void
     {
         /** @var array<int, TokenArray> $tokens */
@@ -68,6 +72,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param array<int, array{code: int|string, content: string}> $tokens
      */
+    #[Query]
     private static function isParentCall(array $tokens, int $operator): bool
     {
         $classPtr = self::previousNonEmpty($tokens, $operator - 1);
@@ -78,6 +83,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param array<int, array{code: int|string, content: string}> $tokens
      */
+    #[Query]
     private static function nextNonEmpty(array $tokens, int $position): ?int
     {
         while (isset($tokens[$position])) {
@@ -94,6 +100,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param array<int, array{code: int|string, content: string}> $tokens
      */
+    #[Query]
     private static function previousNonEmpty(array $tokens, int $position): ?int
     {
         while ($position >= 0) {

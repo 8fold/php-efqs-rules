@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Configuration;
 
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\Factory;
 use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 
 use RuntimeException;
@@ -36,6 +38,7 @@ final class InstructionStubEmitter
      * @param array<string, bool> $efqs
      * @return array<string, string> stub contents keyed by repository-relative path
      */
+    #[Factory]
     public function render(array $efqs, string $repositoryRoot): array
     {
         $conventionIds = array_keys(array_filter($efqs));
@@ -61,6 +64,7 @@ final class InstructionStubEmitter
      * @param array<string, string> $expected stub contents keyed by repository-relative path
      * @return list<string> orphaned stub paths, repository-relative and sorted
      */
+    #[Query]
     public function orphans(array $expected, string $repositoryRoot): array
     {
         $orphans = [];
@@ -85,6 +89,7 @@ final class InstructionStubEmitter
      * @param array<string, string> $expected stub contents keyed by repository-relative path
      * @return list<string> repository-relative paths, sorted
      */
+    #[Query]
     public function unmanaged(array $expected, string $repositoryRoot): array
     {
         $unmanaged = [];
@@ -104,6 +109,7 @@ final class InstructionStubEmitter
         return $unmanaged;
     }
 
+    #[Query]
     private function stub(string $conventionId, string $repositoryRoot, string $manifest): string
     {
         $source = self::contents($manifest);
@@ -119,6 +125,7 @@ final class InstructionStubEmitter
             . 'Follow the [' . ucfirst($conventionId) . ' instruction](' . $pointer . ').' . "\n";
     }
 
+    #[Query]
     private static function applyTo(string $source, string $manifest): string
     {
         if (preg_match(self::FRONTMATTER, $source, $frontmatter) !== 1) {
@@ -132,6 +139,7 @@ final class InstructionStubEmitter
         return $match[1];
     }
 
+    #[Query]
     private static function title(string $source, string $manifest): string
     {
         $body = (string) preg_replace(self::FRONTMATTER, '', $source, 1);
@@ -142,12 +150,14 @@ final class InstructionStubEmitter
         return trim($match[1]);
     }
 
+    #[Query]
     private static function isManaged(string $contents): bool
     {
         return str_contains($contents, self::NOTICE);
     }
 
     /** @return array<string, string> repository-relative path => absolute path */
+    #[Query]
     private function existingStubs(string $repositoryRoot): array
     {
         $files = glob($repositoryRoot . '/' . self::STUB_DIRECTORY . '/*.instructions.md');
@@ -163,6 +173,7 @@ final class InstructionStubEmitter
         return $stubs;
     }
 
+    #[Query]
     private static function contents(string $path): string
     {
         $contents = file_get_contents($path);

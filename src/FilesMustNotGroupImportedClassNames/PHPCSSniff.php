@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames\Message;
 
 use LogicException;
@@ -15,6 +16,7 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
 
 final class PHPCSSniff implements Sniff
 {
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Files->value;
@@ -23,11 +25,13 @@ final class PHPCSSniff implements Sniff
     private const string CODE = 'Diagnostic';
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_OPEN_USE_GROUP];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         /** @var list<array{code: int|string, content: string}> $tokens */

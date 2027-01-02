@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ChainedConditionsMustBeOnSeparateLines;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\ChainedConditionsMustBeOnSeparateLines\Message;
 use Eightfold\EfqsRules\PHPStanRuleMust;
 use Eightfold\EfqsContracts\SubclassRationale;
@@ -17,12 +18,14 @@ use stdClass;
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<FileNode> */
+    #[Query]
     protected static function nodeType(): string
     {
         return FileNode::class;
     }
 
     /** @return list<stdClass> */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         $source = file_get_contents($scope->getFile());
@@ -67,11 +70,13 @@ final class PHPStanRule extends PHPStanRuleMust
         return $diagnostics;
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
@@ -81,6 +86,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<array{0:int,1:string,2:int}> $tokens
      * @return array{int|null, list<array{line:int,text:string,left:int,right:int}>, list<array{line:int,text:string}>}
      */
+    #[Query]
     private static function condition(array $tokens, int $open): array
     {
         $depth = 0;
@@ -132,6 +138,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<array{0:int,1:string,2:int}> $tokens
      * @return array{line:int,text:string}
      */
+    #[Query]
     private static function operand(array $tokens, int $start, int $end): array
     {
         $first = self::nextSignificant($tokens, $start) ?? $start;
@@ -150,6 +157,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<array{line:int,text:string,left:int,right:int}> $operators
      * @param list<array{line:int,text:string}> $operands
      */
+    #[Query]
     private static function isValidLayout(array $operators, array $operands): bool
     {
         foreach ($operators as $operator) {
@@ -166,6 +174,7 @@ final class PHPStanRule extends PHPStanRuleMust
     /**
      * @return list<array{0:int,1:string,2:int}>
      */
+    #[Query]
     private static function sourceTokens(string $source): array
     {
         $tokens = token_get_all($source);
@@ -186,6 +195,7 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /** @param list<array{0:int,1:string,2:int}> $tokens */
+    #[Query]
     private static function nextSignificant(array $tokens, int $position): ?int
     {
         while (isset($tokens[$position]) && self::isIgnorable($tokens[$position])) {
@@ -200,6 +210,7 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /** @param array{0:int,1:string,2:int} $token */
+    #[Query]
     private static function logical(array|string $token): ?string
     {
         $text = strtolower(self::tokenText($token));
@@ -210,6 +221,7 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /** @param array{0:int,1:string,2:int} $token */
+    #[Query]
     private static function tokenText(array|string $token): string
     {
         if (is_array($token)) {
@@ -220,12 +232,14 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /** @param array{0:int,1:string,2:int} $token */
+    #[Query]
     private static function line(array $token): int
     {
         return $token[2];
     }
 
     /** @param array{0:int,1:string,2:int} $token */
+    #[Query]
     private static function isIgnorable(array|string $token): bool
     {
         return is_array($token) && in_array($token[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true);

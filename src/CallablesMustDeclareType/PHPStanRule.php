@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\CallablesMustDeclareType;
 
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\MagicConstruct;
 use Eightfold\EfqsContracts\Callables\Method;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\CallablesMustDeclareType\Message;
@@ -30,12 +32,14 @@ final class PHPStanRule extends PHPStanRuleMust
 
     private static ?ReflectionProvider $reflectionProvider = null;
 
+    #[MagicConstruct]
     public function __construct(ReflectionProvider $reflectionProvider)
     {
         self::$reflectionProvider = $reflectionProvider;
     }
 
     /** @return class-string<FileNode> */
+    #[Query]
     protected static function nodeType(): string
     {
         return FileNode::class;
@@ -45,6 +49,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param FileNode $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         if (self::isOutOfScope($scope->getFile())) {
@@ -63,22 +68,26 @@ final class PHPStanRule extends PHPStanRuleMust
         return $diagnostics;
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }
 
+    #[Query]
     private static function isOutOfScope(string $file): bool
     {
         return str_contains($file, '/vendor/') || str_ends_with($file, 'Test.php');
     }
 
     /** @return list<stdClass> */
+    #[Query]
     private static function undeclaredFunctions(FileNode $node, Scope $scope): array
     {
         $functions = (new NodeFinder())->findInstanceOf($node->getNodes(), Function_::class);
@@ -99,6 +108,7 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /** @return list<stdClass> */
+    #[Query]
     private static function undeclaredMethods(FileNode $node, Scope $scope): array
     {
         $classLikes = (new NodeFinder())->findInstanceOf($node->getNodes(), ClassLike::class);
@@ -110,6 +120,7 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /** @return list<stdClass> */
+    #[Query]
     private static function undeclaredClassMethods(ClassLike $classLike, Scope $scope): array
     {
         $className = $classLike->name?->toString() ?? 'class@anonymous';
@@ -129,6 +140,7 @@ final class PHPStanRule extends PHPStanRuleMust
         ));
     }
 
+    #[Query]
     private static function diagnostic(string $kind, string $className, string $name, Node $callable): stdClass
     {
         $diagnostic = new stdClass();
@@ -142,6 +154,7 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /** @param array<AttributeGroup> $groups */
+    #[Query]
     private static function hasTaxonomy(array $groups, Scope $scope): bool
     {
         $attributes = array_merge(...array_map(
@@ -155,6 +168,7 @@ final class PHPStanRule extends PHPStanRuleMust
         );
     }
 
+    #[Query]
     private static function isTaxonomyAttribute(string $name): bool
     {
         if (self::$reflectionProvider === null || self::$reflectionProvider->hasClass($name) === false) {
@@ -165,6 +179,7 @@ final class PHPStanRule extends PHPStanRuleMust
             || self::$reflectionProvider->getClass($name)->isSubclassOf(Method::class);
     }
 
+    #[Query]
     private static function isTaxonomyMember(string $name): bool
     {
         if (str_starts_with($name, self::TAXONOMY_NAMESPACE) === false) {

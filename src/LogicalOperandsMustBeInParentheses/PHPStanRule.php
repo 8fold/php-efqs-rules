@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\Message;
 
 use Eightfold\EfqsRules\PHPStanRuleMust;
@@ -32,6 +33,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<FileNode> */
+    #[Query]
     protected static function nodeType(): string
     {
         return FileNode::class;
@@ -41,6 +43,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param FileNode $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         $source = file_get_contents($scope->getFile());
@@ -82,6 +85,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param array<int, int> $parentheses
      * @return list<stdClass>
      */
+    #[Query]
     private static function operandDiagnostics(
         BinaryOp $binaryOp,
         string $enclosing,
@@ -119,16 +123,19 @@ final class PHPStanRule extends PHPStanRuleMust
         return $diagnostics;
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }
 
+    #[Query]
     private static function byOffset(stdClass $a, stdClass $b): int
     {
         $left = (property_exists($a, 'offset') && is_int($a->offset)) ? $a->offset : 0;
@@ -137,6 +144,7 @@ final class PHPStanRule extends PHPStanRuleMust
         return $left <=> $right;
     }
 
+    #[Query]
     private static function operator(Expr $expression): ?string
     {
         return match (true) {
@@ -149,6 +157,7 @@ final class PHPStanRule extends PHPStanRuleMust
         };
     }
 
+    #[Query]
     private static function isConjunction(string $operator): bool
     {
         return $operator === '&&' || $operator === 'and';
@@ -158,6 +167,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<Token> $tokens
      * @return array<int, int>
      */
+    #[Query]
     private static function parentheses(array $tokens): array
     {
         $stack = [];
@@ -178,6 +188,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<Token> $tokens
      * @param array<int, int> $parentheses
      */
+    #[Query]
     private static function isGrouped(Expr $operand, array $tokens, array $parentheses): bool
     {
         $open = $operand->getStartTokenPos() - 1;
@@ -195,6 +206,7 @@ final class PHPStanRule extends PHPStanRuleMust
     }
 
     /** @param list<Token> $tokens */
+    #[Query]
     private static function excerpt(Expr $operand, array $tokens): string
     {
         $text = '';

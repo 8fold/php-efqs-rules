@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\FilesMustImportClassNames;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use stdClass;
 
 final class Message
 {
+    #[Query]
     public static function main(stdClass $diagnostic): string
     {
         if (
@@ -24,6 +26,7 @@ final class Message
         MESSAGE;
     }
 
+    #[Query]
     public static function help(stdClass $diagnostic): string
     {
         return 'Qualified and fully qualified names belong only in use declarations; inline names hide the dependency.';
@@ -32,6 +35,7 @@ final class Message
     /**
      * For analyzers that cannot report a tip separately.
      */
+    #[Query]
     public static function combined(stdClass $diagnostic): string
     {
         return self::main($diagnostic) . ' ' . self::help($diagnostic);
