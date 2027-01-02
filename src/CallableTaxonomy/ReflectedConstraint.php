@@ -14,6 +14,7 @@ final readonly class ReflectedConstraint
     public function __construct(
         public string $name,
         public Rfc2119 $level,
+        public ?string $expectedMethod = null,
     ) {
     }
 

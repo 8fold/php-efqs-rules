@@ -6,6 +6,7 @@ namespace Eightfold\EfqsRules\CallableTaxonomy;
 
 use Eightfold\EfqsContracts\Callables\Factory;
 use Eightfold\EfqsContracts\Rfc2119;
+use Eightfold\EfqsRules\CallableTaxonomy\MagicMethodName;
 use Eightfold\EfqsRules\CallableTaxonomy\ReflectedConstraint;
 use ReflectionClass;
 
@@ -20,7 +21,17 @@ final class TaxonomyConstraints
         }
 
         $constraints = [];
-        $attributes = (new ReflectionClass($attributeClass))->getAttributes();
+        $reflection = new ReflectionClass($attributeClass);
+        $expectedMethod = MagicMethodName::expectedFor($reflection);
+        if ($expectedMethod !== null) {
+            $constraints[] = new ReflectedConstraint(
+                MagicMethodName::class,
+                Rfc2119::MUST,
+                $expectedMethod,
+            );
+        }
+
+        $attributes = $reflection->getAttributes();
         foreach ($attributes as $attribute) {
             $instance = $attribute->newInstance();
             if (property_exists($instance, 'level') === false || $instance->level instanceof Rfc2119 === false) {
