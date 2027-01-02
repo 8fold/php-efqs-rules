@@ -226,6 +226,6 @@ final class UnknownEvidenceReportTest extends VoterTestCase
 
     public static function reportPath(): string
     {
-        return sys_get_temp_dir() . '/efqs-callable-unknown-evidence.json';
+        return dirname(__DIR__, 4) . '/callable-evidence-report.json';
     }
 }
