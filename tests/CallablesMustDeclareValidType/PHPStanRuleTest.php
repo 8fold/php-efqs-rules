@@ -55,6 +55,24 @@ final class PHPStanRuleTest extends RuleTestCase
 
     #[Test]
     #[Group('phpstan')]
+    public function structural_contradictions_recommend_more_appropriate_types(): void
+    {
+        $diagnostics = Diagnostics::all();
+        foreach ($diagnostics as $diagnostic) {
+            if (
+                property_exists($diagnostic, 'recommendation') === false
+                || is_string($diagnostic->recommendation) === false
+                || $diagnostic->recommendation === ''
+            ) {
+                continue;
+            }
+
+            parent::assertStringEndsWith($diagnostic->recommendation, Message::help($diagnostic));
+        }
+    }
+
+    #[Test]
+    #[Group('phpstan')]
     public function diagnostics_cannot_be_ignored(): void
     {
         $errors = $this->gatherAnalyserErrors([__DIR__ . '/Noncompliant.php']);

@@ -19,10 +19,26 @@ final class Diagnostics
     {
         return [
             self::diagnostic(12, 'function', 'invalidStandalonePredicate', 'Predicate', 'ReturnBool'),
-            self::diagnostic(19, 'function', 'invalidMagicFunction', 'MagicToString', 'MagicMethodName'),
+            self::diagnostic(
+                19,
+                'function',
+                'invalidMagicFunction',
+                'MagicToString',
+                'MagicMethodName',
+                recommendation: 'Declare #[StandaloneFunction] instead; '
+                    . 'a standalone function cannot be a magic method.',
+            ),
             self::diagnostic(28, 'method', 'label', 'Predicate', 'ReturnBool', 'Noncompliant'),
             self::diagnostic(35, 'method', 'store', 'Command', 'ReturnVoid', 'Noncompliant'),
-            self::diagnostic(42, 'method', '__get', 'MagicToString', 'MagicMethodName', 'Noncompliant'),
+            self::diagnostic(
+                42,
+                'method',
+                '__get',
+                'MagicToString',
+                'MagicMethodName',
+                'Noncompliant',
+                'Declare #[MagicGet] instead; the method name matches that taxonomy attribute.',
+            ),
         ];
     }
 
@@ -34,6 +50,7 @@ final class Diagnostics
         string $attribute,
         string $constraint,
         string $className = '',
+        ?string $recommendation = null,
     ): stdClass {
         $diagnostic = new stdClass();
         $diagnostic->line = $line;
@@ -46,6 +63,10 @@ final class Diagnostics
         $diagnostic->evidence = 'the native return type is `string`';
         if ($constraint === 'MagicMethodName') {
             $diagnostic->evidence = 'the declared callable is not method `__toString()`';
+        }
+
+        if ($recommendation !== null) {
+            $diagnostic->recommendation = $recommendation;
         }
 
         return $diagnostic;
