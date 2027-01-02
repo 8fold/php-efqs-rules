@@ -23,7 +23,7 @@ final class PHPStanRuleTest extends RuleTestCase
 
     protected function getRule(): PHPStanRule
     {
-        return new PHPStanRule();
+        return new PHPStanRule(self::createReflectionProvider());
     }
 
     #[Test]
