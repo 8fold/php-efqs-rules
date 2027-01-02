@@ -258,6 +258,9 @@ final class PHPStanRule extends PHPStanRuleMust
         $diagnostic->constraint = $constraint->shortName();
         $diagnostic->level = $constraint->level->value;
         $diagnostic->evidence = $vote->evidence;
+        if ($vote->recommendation !== null) {
+            $diagnostic->recommendation = $vote->recommendation;
+        }
 
         return $diagnostic;
     }

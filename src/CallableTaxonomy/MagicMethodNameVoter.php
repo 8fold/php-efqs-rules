@@ -8,6 +8,7 @@ use Eightfold\EfqsContracts\Callables\MagicConstruct;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\CallableTaxonomy\ConstraintVoter;
 use Eightfold\EfqsRules\CallableTaxonomy\EvidenceVote;
+use Eightfold\EfqsRules\CallableTaxonomy\MagicMethodName;
 use PhpParser\Node\FunctionLike;
 use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\Analyser\Scope;
@@ -28,7 +29,7 @@ final class MagicMethodNameVoter implements ConstraintVoter
 
         $evidence = 'the declared callable is not method `' . $this->expectedMethod . '()`';
         if (($callable instanceof ClassMethod) === false) {
-            return EvidenceVote::no($evidence);
+            return EvidenceVote::no($evidence, MagicMethodName::standaloneRecommendation());
         }
 
         $actualMethod = $callable->name->toString();
@@ -36,6 +37,13 @@ final class MagicMethodNameVoter implements ConstraintVoter
             return EvidenceVote::yes('the declared method is `' . $actualMethod . '()`');
         }
 
-        return EvidenceVote::no($evidence);
+        $recommendation = null;
+        $attribute = MagicMethodName::attributeFor($actualMethod);
+        if ($attribute !== null) {
+            $recommendation = 'Declare #[' . $attribute . '] instead; '
+                . 'the method name matches that taxonomy attribute.';
+        }
+
+        return EvidenceVote::no($evidence, $recommendation);
     }
 }

@@ -16,6 +16,7 @@ final readonly class EvidenceVote
     private function __construct(
         public EvidenceState $state,
         public string $evidence,
+        public ?string $recommendation = null,
     ) {
     }
 
@@ -26,9 +27,9 @@ final readonly class EvidenceVote
     }
 
     #[NamedConstructor]
-    public static function no(string $evidence): self
+    public static function no(string $evidence, ?string $recommendation = null): self
     {
-        return new self(EvidenceState::No, $evidence);
+        return new self(EvidenceState::No, $evidence, $recommendation);
     }
 
     #[NamedConstructor]
