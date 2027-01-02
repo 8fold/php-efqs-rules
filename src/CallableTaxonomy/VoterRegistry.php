@@ -9,7 +9,10 @@ use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsContracts\ReturnBool;
 use Eightfold\EfqsContracts\ReturnVoid;
 use Eightfold\EfqsRules\CallableTaxonomy\ConstraintVoter;
+use Eightfold\EfqsRules\CallableTaxonomy\MagicMethodName;
+use Eightfold\EfqsRules\CallableTaxonomy\MagicMethodNameVoter;
 use Eightfold\EfqsRules\CallableTaxonomy\NativeReturnTypeVoter;
+use Eightfold\EfqsRules\CallableTaxonomy\ReflectedConstraint;
 use Eightfold\EfqsRules\CallableTaxonomy\UnknownConstraintVoter;
 
 final class VoterRegistry
@@ -27,8 +30,12 @@ final class VoterRegistry
     }
 
     #[Query]
-    public function voterFor(string $constraintClass): ConstraintVoter
+    public function voterFor(ReflectedConstraint $constraint): ConstraintVoter
     {
-        return $this->voters[$constraintClass] ?? new UnknownConstraintVoter();
+        if ($constraint->name === MagicMethodName::class) {
+            return new MagicMethodNameVoter($constraint->expectedMethod);
+        }
+
+        return $this->voters[$constraint->name] ?? new UnknownConstraintVoter();
     }
 }
