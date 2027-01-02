@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LoopsMustIterateNamedExpressions;
 
+use Eightfold\EfqsContracts\Callables\Command;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\LoopsMustIterateNamedExpressions\Message;
 
@@ -79,7 +80,7 @@ final class PHPStanRule extends PHPStanRuleMust
     /**
      * @param array<int, stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function visit(Node $node, array &$diagnostics): void
     {
         $loop = self::loopName($node);
@@ -100,7 +101,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param mixed $value
      * @param array<int, stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function visitValue(mixed $value, array &$diagnostics): void
     {
         if ($value instanceof Node) {

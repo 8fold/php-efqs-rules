@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\FilesMustImportClassNames;
 
+use Eightfold\EfqsContracts\Callables\Command;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsContracts\Callables\MagicConstruct;
 use Eightfold\EfqsRules\FilesMustImportClassNames\Message;
@@ -242,7 +243,7 @@ final class PHPStanRule extends PHPStanRuleMust
     /**
      * @param array<int, true> $references
      */
-    #[Query]
+    #[Command]
     private static function collectReferenceField(array &$references, Node $parent, string $field): void
     {
         if (property_exists($parent, $field) === false) {

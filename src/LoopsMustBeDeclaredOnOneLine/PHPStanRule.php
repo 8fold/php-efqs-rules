@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LoopsMustBeDeclaredOnOneLine;
 
+use Eightfold\EfqsContracts\Callables\Command;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\LoopsMustBeDeclaredOnOneLine\Message;
 
@@ -80,7 +81,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<stdClass> $tokens
      * @param array<int, stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function visit(Node $node, array $tokens, array &$diagnostics): void
     {
         $loop = self::loopName($node);
@@ -105,7 +106,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<stdClass> $tokens
      * @param array<int, stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function visitValue(mixed $value, array $tokens, array &$diagnostics): void
     {
         if ($value instanceof Node) {

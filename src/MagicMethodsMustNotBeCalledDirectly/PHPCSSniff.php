@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly;
 
+use Eightfold\EfqsContracts\Callables\Command;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\MagicMethods;
 use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\Message;
@@ -37,7 +38,7 @@ final class PHPCSSniff implements Sniff
         return [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON];
     }
 
-    #[Query]
+    #[Command]
     public function process(File $phpcsFile, int $stackPtr): void
     {
         /** @var array<int, TokenArray> $tokens */

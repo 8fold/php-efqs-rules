@@ -21,9 +21,9 @@ final readonly class EvidenceVote
     }
 
     #[NamedConstructor]
-    public static function yes(string $evidence): self
+    public static function yes(string $evidence, ?string $recommendation = null): self
     {
-        return new self(EvidenceState::Yes, $evidence);
+        return new self(EvidenceState::Yes, $evidence, $recommendation);
     }
 
     #[NamedConstructor]

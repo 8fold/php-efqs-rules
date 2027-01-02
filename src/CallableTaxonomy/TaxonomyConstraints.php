@@ -26,6 +26,7 @@ final class TaxonomyConstraints
         if ($expectedMethod !== null) {
             $constraints[] = new ReflectedConstraint(
                 MagicMethodName::class,
+                $attributeClass,
                 Rfc2119::MUST,
                 $expectedMethod,
             );
@@ -38,7 +39,7 @@ final class TaxonomyConstraints
                 continue;
             }
 
-            $constraints[] = new ReflectedConstraint($attribute->getName(), $instance->level);
+            $constraints[] = new ReflectedConstraint($attribute->getName(), $attributeClass, $instance->level);
         }
 
         return $constraints;

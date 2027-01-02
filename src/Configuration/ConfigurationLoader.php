@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Configuration;
 
+use Eightfold\EfqsContracts\Callables\Assertion;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 
@@ -89,7 +90,7 @@ final class ConfigurationLoader
      *
      * @param mixed $efqs
      */
-    #[Query]
+    #[Assertion]
     private static function validateEfqs(mixed $efqs, string $repositoryRoot): void
     {
         if (is_array($efqs) === false) {

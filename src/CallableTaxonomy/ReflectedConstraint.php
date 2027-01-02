@@ -13,6 +13,7 @@ final readonly class ReflectedConstraint
     #[MagicConstruct]
     public function __construct(
         public string $name,
+        public string $attributeClass,
         public Rfc2119 $level,
         public ?string $expectedMethod = null,
     ) {
