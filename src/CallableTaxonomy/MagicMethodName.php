@@ -6,6 +6,7 @@ namespace Eightfold\EfqsRules\CallableTaxonomy;
 
 use Eightfold\EfqsContracts\Callables\Method;
 use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
 use ReflectionClass;
 
 final class MagicMethodName
@@ -28,5 +29,40 @@ final class MagicMethodName
         }
 
         return '__' . lcfirst($suffix);
+    }
+
+    #[Query]
+    public static function attributeFor(string $methodName): ?string
+    {
+        if (str_starts_with($methodName, '__') === false) {
+            return null;
+        }
+
+        $suffix = substr($methodName, strlen('__'));
+        if ($suffix === '') {
+            return null;
+        }
+
+        $attributeClass = 'Eightfold\\EfqsContracts\\Callables\\Magic' . ucfirst($suffix);
+        if (class_exists($attributeClass) === false) {
+            return null;
+        }
+
+        $attribute = new ReflectionClass($attributeClass);
+        $expectedMethod = self::expectedFor($attribute);
+        if ($expectedMethod === null || strtolower($expectedMethod) !== strtolower($methodName)) {
+            return null;
+        }
+
+        return $attribute->getShortName();
+    }
+
+    #[Query]
+    public static function standaloneRecommendation(): string
+    {
+        $attribute = new ReflectionClass(StandaloneFunction::class);
+
+        return 'Declare #[' . $attribute->getShortName() . '] instead; '
+            . 'a standalone function cannot be a magic method.';
     }
 }

@@ -27,8 +27,14 @@ final class Message
     #[Query]
     public static function help(stdClass $diagnostic): string
     {
-        return 'Change the callable or the taxonomy attribute so the reflected constraint is satisfied. '
+        $help = 'Change the callable or the taxonomy attribute so the reflected constraint is satisfied. '
             . 'Unknown evidence and SHOULD-level guidance do not produce this diagnostic.';
+        $recommendation = self::value($diagnostic, 'recommendation', '');
+        if ($recommendation === '') {
+            return $help;
+        }
+
+        return $help . ' ' . $recommendation;
     }
 
     #[Query]
