@@ -10,6 +10,7 @@ use Eightfold\EfqsContracts\ReturnVoid;
 use Eightfold\EfqsContracts\Rfc2119;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\CallableTaxonomy\EvidenceState;
+use Eightfold\EfqsRules\CallableTaxonomy\NativeReturnType;
 use Eightfold\EfqsRules\CallableTaxonomy\NativeReturnTypeVoter;
 use Eightfold\EfqsRules\Tests\CallableTaxonomy\VoterTestCase;
 use PHPUnit\Framework\Attributes\Test;
@@ -20,7 +21,7 @@ final class NativeReturnTypeVoterTest extends VoterTestCase
     #[Test]
     public function matching_native_bool_is_yes(): void
     {
-        $vote = (new NativeReturnTypeVoter('bool'))->vote(
+        $vote = (new NativeReturnTypeVoter(NativeReturnType::Bool))->vote(
             $this->standalone('bool'),
             $this->scope(),
             $this->constraint(),
@@ -33,7 +34,7 @@ final class NativeReturnTypeVoterTest extends VoterTestCase
     #[Test]
     public function different_native_return_is_no(): void
     {
-        $vote = (new NativeReturnTypeVoter('bool'))->vote(
+        $vote = (new NativeReturnTypeVoter(NativeReturnType::Bool))->vote(
             $this->standalone('string'),
             $this->scope(),
             $this->constraint(),
@@ -45,7 +46,7 @@ final class NativeReturnTypeVoterTest extends VoterTestCase
     #[Test]
     public function absent_native_return_is_unknown(): void
     {
-        $vote = (new NativeReturnTypeVoter('bool'))->vote(
+        $vote = (new NativeReturnTypeVoter(NativeReturnType::Bool))->vote(
             $this->standalone(),
             $this->scope(),
             $this->constraint(),
@@ -59,7 +60,7 @@ final class NativeReturnTypeVoterTest extends VoterTestCase
     public function void_query_retains_command_recommendation_on_yes(): void
     {
         $constraint = $this->constraint(ReturnVoid::class, Query::class, Rfc2119::MUST_NOT);
-        $vote = (new NativeReturnTypeVoter('void'))->vote(
+        $vote = (new NativeReturnTypeVoter(NativeReturnType::Void))->vote(
             $this->method('collect', 'void', []),
             $this->scope(),
             $constraint,
@@ -75,7 +76,7 @@ final class NativeReturnTypeVoterTest extends VoterTestCase
     #[Test]
     public function nonvoid_command_recommends_status_type_and_no_discard(): void
     {
-        $vote = (new NativeReturnTypeVoter('void'))->vote(
+        $vote = (new NativeReturnTypeVoter(NativeReturnType::Void))->vote(
             $this->method('run', 'int', []),
             $this->scope(),
             $this->constraint(ReturnVoid::class, Command::class),
