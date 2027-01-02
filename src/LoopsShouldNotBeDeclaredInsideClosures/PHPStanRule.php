@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures;
 
+use Eightfold\EfqsContracts\Callables\Command;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures\Message;
 
@@ -85,7 +86,7 @@ final class PHPStanRule extends PHPStanRuleShould
     /**
      * @param array<int, stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function visit(
         Node $node,
         bool $insideClosure,
@@ -119,7 +120,7 @@ final class PHPStanRule extends PHPStanRuleShould
      * @param mixed $value
      * @param array<int, stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function visitValue(
         mixed $value,
         bool $insideClosure,

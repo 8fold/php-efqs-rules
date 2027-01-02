@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\BlankLineMustFollowControlStructure;
 
+use Eightfold\EfqsContracts\Callables\Command;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\BlankLineMustFollowControlStructure\Message;
@@ -80,7 +81,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<string> $lines
      * @param list<stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function inspectStatements(array $statements, array $lines, array &$diagnostics): void
     {
         $nodes = [];
@@ -105,7 +106,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<string> $lines
      * @param list<stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function inspectNode(Node $node, array $lines, array &$diagnostics): void
     {
         foreach ($node->getSubNodeNames() as $name) {
@@ -125,7 +126,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<string> $lines
      * @param list<stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function inspectBoundary(
         Node $statement,
         Node $next,

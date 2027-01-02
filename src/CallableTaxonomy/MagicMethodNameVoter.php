@@ -9,6 +9,7 @@ use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\CallableTaxonomy\ConstraintVoter;
 use Eightfold\EfqsRules\CallableTaxonomy\EvidenceVote;
 use Eightfold\EfqsRules\CallableTaxonomy\MagicMethodName;
+use Eightfold\EfqsRules\CallableTaxonomy\ReflectedConstraint;
 use PhpParser\Node\FunctionLike;
 use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\Analyser\Scope;
@@ -21,8 +22,11 @@ final class MagicMethodNameVoter implements ConstraintVoter
     }
 
     #[Query]
-    public function vote(FunctionLike $callable, Scope $scope): EvidenceVote
-    {
+    public function vote(
+        FunctionLike $callable,
+        Scope $scope,
+        ReflectedConstraint $constraint,
+    ): EvidenceVote {
         if ($this->expectedMethod === null) {
             return EvidenceVote::unknown('the taxonomy attribute does not identify a magic method name');
         }

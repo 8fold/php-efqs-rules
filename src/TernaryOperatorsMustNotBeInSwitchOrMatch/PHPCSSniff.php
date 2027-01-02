@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch;
 
+use Eightfold\EfqsContracts\Callables\Command;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch\Message;
 
@@ -45,7 +46,7 @@ final class PHPCSSniff implements Sniff
         return [T_INLINE_THEN];
     }
 
-    #[Query]
+    #[Command]
     public function process(File $phpcsFile, int $stackPtr): void
     {
         /** @var array<int, TokenArray> $tokens */

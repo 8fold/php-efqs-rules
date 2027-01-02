@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ClassesMustBeStandalone;
 
+use Eightfold\EfqsContracts\Callables\Command;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\ClassesMustBeStandalone\Message;
 
@@ -150,7 +151,7 @@ final class PHPCSSniff implements Sniff
         return null;
     }
 
-    #[Query]
+    #[Command]
     private static function report(File $phpcsFile, int $stackPtr, string $name, string $violation): void
     {
         $diagnostic = new stdClass();

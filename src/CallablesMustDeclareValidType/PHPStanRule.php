@@ -243,7 +243,7 @@ final class PHPStanRule extends PHPStanRuleMust
         string $className,
         string $name,
     ): ?stdClass {
-        $vote = $voters->voterFor($constraint)->vote($callable, $scope);
+        $vote = $voters->voterFor($constraint)->vote($callable, $scope, $constraint);
         if ($vote->contradicts($constraint->level) === false) {
             return null;
         }

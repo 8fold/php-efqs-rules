@@ -18,9 +18,9 @@ final class Diagnostics
     public static function all(): array
     {
         return [
-            self::diagnostic(12, 'function', 'invalidStandalonePredicate', 'Predicate', 'ReturnBool'),
+            self::diagnostic(14, 'function', 'invalidStandalonePredicate', 'Predicate', 'ReturnBool'),
             self::diagnostic(
-                19,
+                21,
                 'function',
                 'invalidMagicFunction',
                 'MagicToString',
@@ -28,16 +28,47 @@ final class Diagnostics
                 recommendation: 'Declare #[StandaloneFunction] instead; '
                     . 'a standalone function cannot be a magic method.',
             ),
-            self::diagnostic(28, 'method', 'label', 'Predicate', 'ReturnBool', 'Noncompliant'),
-            self::diagnostic(35, 'method', 'store', 'Command', 'ReturnVoid', 'Noncompliant'),
+            self::diagnostic(30, 'method', 'label', 'Predicate', 'ReturnBool', 'Noncompliant'),
             self::diagnostic(
-                42,
+                37,
+                'method',
+                'store',
+                'Command',
+                'ReturnVoid',
+                'Noncompliant',
+                'Declare #[CommandWithStatus] with native #[NoDiscard]; '
+                    . 'the native `string` return provides a non-void status result.',
+            ),
+            self::diagnostic(
+                44,
                 'method',
                 '__get',
                 'MagicToString',
                 'MagicMethodName',
                 'Noncompliant',
                 'Declare #[MagicGet] instead; the method name matches that taxonomy attribute.',
+            ),
+            self::diagnostic(
+                51,
+                'method',
+                'collect',
+                'Query',
+                'ReturnVoid',
+                'Noncompliant',
+                'Declare #[Command] instead; the callable returns void rather than a query result.',
+                'MUST NOT',
+                'the native return type is `void`',
+            ),
+            self::diagnostic(
+                57,
+                'method',
+                'assertReady',
+                'Query',
+                'ReturnVoid',
+                'Noncompliant',
+                'Declare #[Assertion] instead; the callable returns void and contains a throw expression.',
+                'MUST NOT',
+                'the native return type is `void`',
             ),
         ];
     }
@@ -51,6 +82,8 @@ final class Diagnostics
         string $constraint,
         string $className = '',
         ?string $recommendation = null,
+        ?string $level = null,
+        ?string $evidence = null,
     ): stdClass {
         $diagnostic = new stdClass();
         $diagnostic->line = $line;
@@ -59,8 +92,8 @@ final class Diagnostics
         $diagnostic->name = $name;
         $diagnostic->attribute = $attribute;
         $diagnostic->constraint = $constraint;
-        $diagnostic->level = 'MUST';
-        $diagnostic->evidence = 'the native return type is `string`';
+        $diagnostic->level = $level ?? 'MUST';
+        $diagnostic->evidence = $evidence ?? 'the native return type is `string`';
         if ($constraint === 'MagicMethodName') {
             $diagnostic->evidence = 'the declared callable is not method `__toString()`';
         }

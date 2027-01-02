@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LoopsShouldNotBeNested;
 
+use Eightfold\EfqsContracts\Callables\Command;
 use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\LoopsShouldNotBeNested\Message;
 
@@ -83,7 +84,7 @@ final class PHPStanRule extends PHPStanRuleShould
     /**
      * @param array<int, stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function visit(Node $node, int $depth, string $source, array &$diagnostics): void
     {
         if (self::isCallable($node)) {
@@ -107,7 +108,7 @@ final class PHPStanRule extends PHPStanRuleShould
      * @param mixed $value
      * @param array<int, stdClass> $diagnostics
      */
-    #[Query]
+    #[Command]
     private static function visitValue(mixed $value, int $depth, string $source, array &$diagnostics): void
     {
         if ($value instanceof Node) {
