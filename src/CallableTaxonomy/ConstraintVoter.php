@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eightfold\EfqsRules\CallableTaxonomy;
+
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsRules\CallableTaxonomy\EvidenceVote;
+use PhpParser\Node\FunctionLike;
+use PHPStan\Analyser\Scope;
+
+interface ConstraintVoter
+{
+    #[Query]
+    public function vote(FunctionLike $callable, Scope $scope): EvidenceVote;
+}
