@@ -11,6 +11,7 @@ use Eightfold\EfqsContracts\ReturnVoid;
 use Eightfold\EfqsRules\CallableTaxonomy\ConstraintVoter;
 use Eightfold\EfqsRules\CallableTaxonomy\MagicMethodName;
 use Eightfold\EfqsRules\CallableTaxonomy\MagicMethodNameVoter;
+use Eightfold\EfqsRules\CallableTaxonomy\NativeReturnType;
 use Eightfold\EfqsRules\CallableTaxonomy\NativeReturnTypeVoter;
 use Eightfold\EfqsRules\CallableTaxonomy\ReflectedConstraint;
 use Eightfold\EfqsRules\CallableTaxonomy\UnknownConstraintVoter;
@@ -24,8 +25,8 @@ final class VoterRegistry
     public function __construct()
     {
         $this->voters = [
-            ReturnBool::class => new NativeReturnTypeVoter('bool'),
-            ReturnVoid::class => new NativeReturnTypeVoter('void'),
+            ReturnBool::class => new NativeReturnTypeVoter(NativeReturnType::Bool),
+            ReturnVoid::class => new NativeReturnTypeVoter(NativeReturnType::Void),
         ];
     }
 
