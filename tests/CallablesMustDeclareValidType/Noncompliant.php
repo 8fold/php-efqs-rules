@@ -7,6 +7,8 @@ namespace Eightfold\EfqsRules\Tests\CallablesMustDeclareValidType;
 use Eightfold\EfqsContracts\Callables\Command;
 use Eightfold\EfqsContracts\Callables\MagicToString;
 use Eightfold\EfqsContracts\Callables\Predicate;
+use Eightfold\EfqsContracts\Callables\Query;
+use RuntimeException;
 
 // Rationale: Predicate requires a native bool return; string is a verified contradiction.
 #[Predicate]
@@ -43,5 +45,18 @@ final class Noncompliant
     public function __get(string $name): string
     {
         return $name;
+    }
+
+    // Rationale: Query must return data; void supports Command rather than a query result.
+    #[Query]
+    public function collect(): void
+    {
+    }
+
+    // Rationale: a void callable that directly throws on failure fits Assertion instead of Query.
+    #[Query]
+    public function assertReady(): void
+    {
+        throw new RuntimeException('Not ready.');
     }
 }
