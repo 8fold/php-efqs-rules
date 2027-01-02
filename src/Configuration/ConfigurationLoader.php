@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Configuration;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 
 use RuntimeException;
@@ -56,6 +57,7 @@ final class ConfigurationLoader
     /**
      * @return CentralConfig the verified central configuration
      */
+    #[Query]
     public static function load(string $path): array
     {
         if (is_file($path) === false) {
@@ -87,6 +89,7 @@ final class ConfigurationLoader
      *
      * @param mixed $efqs
      */
+    #[Query]
     private static function validateEfqs(mixed $efqs, string $repositoryRoot): void
     {
         if (is_array($efqs) === false) {
@@ -114,6 +117,7 @@ final class ConfigurationLoader
         }
     }
 
+    #[Query]
     private static function hasNoArtifacts(string $conventionId, string $repositoryRoot): bool
     {
         return class_exists(ConventionArtifacts::phpstanRuleClass($conventionId)) === false

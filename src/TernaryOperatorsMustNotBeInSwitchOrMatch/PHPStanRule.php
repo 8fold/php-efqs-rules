@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch\Message;
 
 use Eightfold\EfqsRules\PHPStanRuleMust;
@@ -33,6 +34,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<FileNode> */
+    #[Query]
     protected static function nodeType(): string
     {
         return FileNode::class;
@@ -42,6 +44,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param FileNode $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         $source = file_get_contents($scope->getFile());
@@ -75,21 +78,25 @@ final class PHPStanRule extends PHPStanRuleMust
         return array_values($found);
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }
 
+    #[Query]
     private static function isSelection(Node $node): bool
     {
         return ($node instanceof Switch_) || ($node instanceof Match_);
     }
 
+    #[Query]
     private static function subject(Node $selection): Expr
     {
         if (($selection instanceof Switch_) || ($selection instanceof Match_)) {
@@ -102,6 +109,7 @@ final class PHPStanRule extends PHPStanRuleMust
     /**
      * @param list<Token> $tokens
      */
+    #[Query]
     private static function question(Ternary $ternary, array $tokens): int
     {
         $position = $ternary->cond->getEndTokenPos() + 1;

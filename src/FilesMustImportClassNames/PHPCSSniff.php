@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\FilesMustImportClassNames;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\FilesMustImportClassNames\Message;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
@@ -24,6 +25,7 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
  */
 final class PHPCSSniff implements Sniff
 {
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Files->value;
@@ -58,11 +60,13 @@ final class PHPCSSniff implements Sniff
     private static ?WeakMap $fileFacts = null;
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED, T_NAME_RELATIVE, T_STRING];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         /**
@@ -99,6 +103,7 @@ final class PHPCSSniff implements Sniff
      *
      * @param list<array{code: int|string, conditions: array<int, int|string>, ...}> $tokens
      */
+    #[Query]
     private static function isImportUse(array $tokens, int $position): bool
     {
         for ($statement = $position - 1; $statement >= 0; --$statement) {
@@ -128,6 +133,7 @@ final class PHPCSSniff implements Sniff
      *
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function isSameNamespaceClassReference(File $file, array $tokens, int $position): bool
     {
         $facts = self::factsFor($file, $tokens);
@@ -157,6 +163,7 @@ final class PHPCSSniff implements Sniff
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      * @return array{count: int, namespace: string, imported: array<string, true>}
      */
+    #[Query]
     private static function factsFor(File $file, array $tokens): array
     {
         self::$fileFacts ??= new WeakMap();
@@ -180,6 +187,7 @@ final class PHPCSSniff implements Sniff
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      * @return array<string, true>
      */
+    #[Query]
     private static function importedNames(array $tokens): array
     {
         $names = [];
@@ -202,6 +210,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function isClassImportUse(array $tokens, int $position): bool
     {
         if (self::isImportUse($tokens, $position) === false) {
@@ -228,6 +237,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function importedName(array $tokens, int $position): string
     {
         $next = self::nextSignificant($tokens, $position);
@@ -246,6 +256,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function isDeclaredName(array $tokens, int $position): bool
     {
         $previous = self::previousSignificant($tokens, $position);
@@ -259,6 +270,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function isClassReferenceContext(array $tokens, int $position): bool
     {
         $previous = self::previousSignificant($tokens, $position);
@@ -302,6 +314,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, conditions: array<int, int|string>, ...}> $tokens
      */
+    #[Query]
     private static function isHeritageListContext(array $tokens, int $position): bool
     {
         for ($cursor = $position - 1; $cursor >= 0; --$cursor) {
@@ -321,6 +334,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function namespaceName(array $tokens): string
     {
         foreach ($tokens as $position => $token) {
@@ -337,6 +351,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function namespaceSegments(array $tokens, int $position): string
     {
         $parts = [];
@@ -362,6 +377,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function previousSignificant(array $tokens, int $position): ?int
     {
         for ($cursor = $position - 1; $cursor >= 0; --$cursor) {
@@ -376,6 +392,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function nextSignificant(array $tokens, int $position): ?int
     {
         $count = count($tokens);
@@ -391,6 +408,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function previousToken(array $tokens, int $position, int|string $target): ?int
     {
         for ($cursor = $position - 1; $cursor >= 0; --$cursor) {

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Configuration;
 
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\Factory;
 use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 
 use RuntimeException;
@@ -25,6 +27,7 @@ final class XmlEmitter
     /**
      * @param PhpcsConfig $configuration
      */
+    #[Factory]
     public function render(array $configuration, string $templatePath): string
     {
         $template = file_get_contents($templatePath);
@@ -46,6 +49,7 @@ final class XmlEmitter
     /**
      * @param list<string> $files
      */
+    #[Query]
     private function renderFiles(array $files): string
     {
         $lines = [];
@@ -60,6 +64,7 @@ final class XmlEmitter
      * @param array<string, bool> $efqs
      * @param list<string> $excludePatterns
      */
+    #[Query]
     private function renderRules(array $efqs, array $excludePatterns): string
     {
         $blocks = [];
@@ -82,6 +87,7 @@ final class XmlEmitter
      *
      * @param list<string> $excludePatterns
      */
+    #[Query]
     private function renderRule(string $sniffClass, array $excludePatterns): string
     {
         $segments = explode('\\', $sniffClass);
@@ -104,6 +110,7 @@ final class XmlEmitter
     /**
      * @param list<string> $excludePatterns
      */
+    #[Query]
     private function renderExclusions(array $excludePatterns, int $indent): string
     {
         $lines = [];

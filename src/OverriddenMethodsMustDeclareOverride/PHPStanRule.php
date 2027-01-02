@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\OverriddenMethodsMustDeclareOverride;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\OverriddenMethodsMustDeclareOverride\Message;
 
 use Eightfold\EfqsRules\PHPStanRuleMust;
@@ -22,6 +23,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<ClassMethod> */
+    #[Query]
     protected static function nodeType(): string
     {
         return ClassMethod::class;
@@ -34,6 +36,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param ClassMethod $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         $classReflection = $scope->getClassReflection();
@@ -61,16 +64,19 @@ final class PHPStanRule extends PHPStanRuleMust
         return [$diagnostic];
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }
 
+    #[Query]
     private static function hasOverrideAttribute(ClassMethod $method, Scope $scope): bool
     {
         foreach ($method->attrGroups as $group) {
@@ -85,6 +91,7 @@ final class PHPStanRule extends PHPStanRuleMust
         return false;
     }
 
+    #[Query]
     private static function hasConcreteParentMethod(
         ClassReflection $classReflection,
         string $methodName,
@@ -114,6 +121,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * ExtendedMethodReflection::isPrivate() and ::isAbstract() return TrinaryLogic|bool;
      * a TrinaryLogic object in a boolean context is always truthy, so normalize explicitly.
      */
+    #[Query]
     private static function affirmative(TrinaryLogic|bool $value): bool
     {
         if ($value instanceof TrinaryLogic) {

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly;
 
+use Eightfold\EfqsContracts\Callables\Query;
+
 enum MagicMethods: string
 {
     case UnknownMagicMethod = '';
@@ -25,11 +27,13 @@ enum MagicMethods: string
     case Clone = '__clone';
     case DebugInfo = '__debugInfo';
 
+    #[Query]
     public function lowercaseValue(): string
     {
         return strtolower($this->value);
     }
 
+    #[Query]
     public static function fromMethodName(string $method): self
     {
         $normalized = strtolower($method);

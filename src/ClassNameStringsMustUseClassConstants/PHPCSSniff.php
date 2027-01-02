@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ClassNameStringsMustUseClassConstants;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\ClassNameStringsMustUseClassConstants\Message;
 
 use Eightfold\EfqsRules\PHPCSSniffCategory;
@@ -19,17 +20,20 @@ final class PHPCSSniff implements Sniff
 {
     private const string CODE = 'Diagnostic';
 
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Classes->value;
     }
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_CONSTANT_ENCAPSED_STRING];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         /** @var list<array{code: int|string, content: string}> $tokens */
@@ -57,6 +61,7 @@ final class PHPCSSniff implements Sniff
         return $stackPtr;
     }
 
+    #[Query]
     private static function className(string $content): ?string
     {
         $quote = $content[0] ?? '';
@@ -83,6 +88,7 @@ final class PHPCSSniff implements Sniff
         return $value;
     }
 
+    #[Query]
     private static function exists(string $className): bool
     {
         $className = ltrim($className, '\\');

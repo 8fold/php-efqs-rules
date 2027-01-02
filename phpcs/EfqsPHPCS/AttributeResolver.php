@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsPHPCS;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use PHP_CodeSniffer\Util\Tokens;
 
 final class AttributeResolver
@@ -11,6 +12,7 @@ final class AttributeResolver
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     public static function hasAttribute(array $tokens, int $class, string $target): bool
     {
         $imports = self::imports($tokens);
@@ -46,6 +48,7 @@ final class AttributeResolver
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      * @return array<string, string>
      */
+    #[Query]
     private static function imports(array $tokens): array
     {
         $imports = [];
@@ -88,6 +91,7 @@ final class AttributeResolver
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $statement
      * @return list<array{string, string}>
      */
+    #[Query]
     private static function entries(array $statement): array
     {
         $open = null;
@@ -123,6 +127,7 @@ final class AttributeResolver
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      * @return list<list<array{code: int|string, content: string, conditions: array<int, int|string>}>>
      */
+    #[Query]
     private static function split(array $tokens): array
     {
         $entries = [];
@@ -151,6 +156,7 @@ final class AttributeResolver
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $entry
      * @return array{string, string}
      */
+    #[Query]
     private static function entry(array $entry, string $prefix): array
     {
         $as = null;
@@ -175,6 +181,7 @@ final class AttributeResolver
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function text(array $tokens): string
     {
         $text = '';
@@ -188,6 +195,7 @@ final class AttributeResolver
     /**
      * @param array<string, string> $imports
      */
+    #[Query]
     private static function resolvesTo(string $name, array $imports, string $target): bool
     {
         $name = ltrim($name, '\\');
@@ -199,6 +207,7 @@ final class AttributeResolver
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function attributeStart(array $tokens, int $end): ?int
     {
         for ($position = $end - 1; $position >= 0; --$position) {
@@ -213,6 +222,7 @@ final class AttributeResolver
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function attributeName(array $tokens, int $start, int $end): string
     {
         $name = '';
@@ -235,6 +245,7 @@ final class AttributeResolver
     /**
      * @param list<array{code: int|string, content: string, conditions: array<int, int|string>}> $tokens
      */
+    #[Query]
     private static function previousMeaningful(array $tokens, int $position): ?int
     {
         for (; $position >= 0; --$position) {

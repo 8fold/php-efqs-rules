@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Configuration;
 
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\Factory;
 use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 
 use RuntimeException;
@@ -39,6 +41,7 @@ final class NeonEmitter
     /**
      * @param CentralConfig $configuration
      */
+    #[Factory]
     public function render(array $configuration): string
     {
         $lines = [
@@ -102,6 +105,7 @@ final class NeonEmitter
     /**
      * @return list<string>
      */
+    #[Query]
     private function renderEntry(string $key, mixed $value, int $indent): array
     {
         if (is_array($value)) {
@@ -126,6 +130,7 @@ final class NeonEmitter
      * @param array<string, mixed> $map
      * @return list<string>
      */
+    #[Query]
     private function renderMap(string $key, array $map, int $indent): array
     {
         $lines = [$this->indent($indent) . $key . ':'];
@@ -147,6 +152,7 @@ final class NeonEmitter
      * @param array<int|string, mixed> $map
      * @return list<string>
      */
+    #[Query]
     private function renderMapEntries(array $map, int $indent): array
     {
         $lines = [];
@@ -165,6 +171,7 @@ final class NeonEmitter
      * @param array<string, list<string>> $allow
      * @return list<string>
      */
+    #[Query]
     private function renderDisallowedFunctionCalls(array $allow, int $indent): array
     {
         $lines = [$this->indent($indent) . 'disallowedFunctionCalls:'];
@@ -181,6 +188,7 @@ final class NeonEmitter
         return $lines;
     }
 
+    #[Query]
     private function renderScalar(mixed $value): string
     {
         return match (true) {
@@ -191,11 +199,13 @@ final class NeonEmitter
         };
     }
 
+    #[Query]
     private function indent(int $level): string
     {
         return str_repeat('    ', $level);
     }
 
+    #[Query]
     private function renderBoolean(bool $value): string
     {
         if ($value) {

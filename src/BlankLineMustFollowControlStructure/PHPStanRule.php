@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\BlankLineMustFollowControlStructure;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsContracts\SubclassRationale;
 use Eightfold\EfqsRules\BlankLineMustFollowControlStructure\Message;
 use Eightfold\EfqsRules\PHPStanRuleMust;
@@ -28,12 +29,14 @@ use stdClass;
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<FileNode> */
+    #[Query]
     protected static function nodeType(): string
     {
         return FileNode::class;
     }
 
     /** @return list<stdClass> */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         if ($node instanceof FileNode === false) {
@@ -60,11 +63,13 @@ final class PHPStanRule extends PHPStanRuleMust
         return $diagnostics;
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
@@ -75,6 +80,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<string> $lines
      * @param list<stdClass> $diagnostics
      */
+    #[Query]
     private static function inspectStatements(array $statements, array $lines, array &$diagnostics): void
     {
         $nodes = [];
@@ -99,6 +105,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<string> $lines
      * @param list<stdClass> $diagnostics
      */
+    #[Query]
     private static function inspectNode(Node $node, array $lines, array &$diagnostics): void
     {
         foreach ($node->getSubNodeNames() as $name) {
@@ -118,6 +125,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param list<string> $lines
      * @param list<stdClass> $diagnostics
      */
+    #[Query]
     private static function inspectBoundary(
         Node $statement,
         Node $next,
@@ -138,6 +146,7 @@ final class PHPStanRule extends PHPStanRuleMust
         $diagnostics[] = $diagnostic;
     }
 
+    #[Query]
     private static function structureName(Node $node): ?string
     {
         return match (true) {

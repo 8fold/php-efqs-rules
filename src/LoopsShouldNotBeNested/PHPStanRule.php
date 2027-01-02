@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\LoopsShouldNotBeNested;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\LoopsShouldNotBeNested\Message;
 
 use Eightfold\EfqsRules\PHPStanRuleShould;
@@ -33,6 +34,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class PHPStanRule extends PHPStanRuleShould
 {
     /** @return class-string<FileNode> */
+    #[Query]
     protected static function nodeType(): string
     {
         return FileNode::class;
@@ -42,6 +44,7 @@ final class PHPStanRule extends PHPStanRuleShould
      * @param FileNode $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         $source = file_get_contents($scope->getFile());
@@ -65,11 +68,13 @@ final class PHPStanRule extends PHPStanRuleShould
         return $diagnostics;
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
@@ -78,6 +83,7 @@ final class PHPStanRule extends PHPStanRuleShould
     /**
      * @param array<int, stdClass> $diagnostics
      */
+    #[Query]
     private static function visit(Node $node, int $depth, string $source, array &$diagnostics): void
     {
         if (self::isCallable($node)) {
@@ -101,6 +107,7 @@ final class PHPStanRule extends PHPStanRuleShould
      * @param mixed $value
      * @param array<int, stdClass> $diagnostics
      */
+    #[Query]
     private static function visitValue(mixed $value, int $depth, string $source, array &$diagnostics): void
     {
         if ($value instanceof Node) {
@@ -115,6 +122,7 @@ final class PHPStanRule extends PHPStanRuleShould
         }
     }
 
+    #[Query]
     private static function isCallable(Node $node): bool
     {
         return ($node instanceof ArrowFunction)
@@ -123,6 +131,7 @@ final class PHPStanRule extends PHPStanRuleShould
             || ($node instanceof Function_);
     }
 
+    #[Query]
     private static function loopName(Node $node): ?string
     {
         return match (true) {
@@ -134,6 +143,7 @@ final class PHPStanRule extends PHPStanRuleShould
         };
     }
 
+    #[Query]
     private static function diagnostic(Node $node, int $depth, string $loop, string $source): stdClass
     {
         $offset = $node->getStartFilePos();

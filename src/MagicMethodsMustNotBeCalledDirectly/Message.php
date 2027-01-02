@@ -4,18 +4,21 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\MagicMethods;
 
 use stdClass;
 
 final class Message
 {
+    #[Query]
     public static function main(stdClass $diagnostic): string
     {
         return 'Magic method ' . self::method($diagnostic) . '() must not be called directly;'
             . ' use the language construct it implements.';
     }
 
+    #[Query]
     public static function help(stdClass $diagnostic): string
     {
         return match (MagicMethods::fromMethodName(self::method($diagnostic))) {
@@ -39,11 +42,13 @@ final class Message
         };
     }
 
+    #[Query]
     public static function combined(stdClass $diagnostic): string
     {
         return self::main($diagnostic) . ' ' . self::help($diagnostic);
     }
 
+    #[Query]
     private static function method(stdClass $diagnostic): string
     {
         return (property_exists($diagnostic, 'method') && is_string($diagnostic->method))

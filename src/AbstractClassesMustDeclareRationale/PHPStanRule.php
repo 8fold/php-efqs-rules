@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\AbstractClassesMustDeclareRationale;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\AbstractClassesMustDeclareRationale\Message;
 
 use Eightfold\EfqsContracts\AbstractRationale;
@@ -22,6 +23,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<Class_> */
+    #[Query]
     protected static function nodeType(): string
     {
         return Class_::class;
@@ -35,6 +37,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param Class_ $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         if ($node->name === null) {
@@ -62,16 +65,19 @@ final class PHPStanRule extends PHPStanRuleMust
         return [$diagnostic];
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }
 
+    #[Query]
     private static function hasRationale(Class_ $class, Scope $scope): bool
     {
         foreach ($class->attrGroups as $group) {

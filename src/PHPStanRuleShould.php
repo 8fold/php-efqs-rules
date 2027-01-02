@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules;
 
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\MagicConstruct;
 use Eightfold\EfqsContracts\AbstractRationale;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
@@ -28,11 +30,13 @@ abstract class PHPStanRuleShould implements Rule
 {
     protected static ?Container $container = null;
 
+    #[MagicConstruct]
     public function __construct(?Container $container = null)
     {
         static::$container = $container;
     }
 
+    #[Query]
     public static function identifier(): string
     {
         return static::class
@@ -45,15 +49,18 @@ abstract class PHPStanRuleShould implements Rule
     }
 
     /** @return class-string<TNode> */
+    #[Query]
     public function getNodeType(): string
     {
         return static::nodeType();
     }
 
     /** @return class-string<TNode> */
+    #[Query]
     abstract protected static function nodeType(): string;
 
     /** @param TNode $node */
+    #[Query]
     public function processNode(Node $node, Scope $scope): array
     {
         $errors = [];
@@ -81,6 +88,7 @@ abstract class PHPStanRuleShould implements Rule
         return $errors;
     }
 
+    #[Query]
     protected static function siblingRuleIsActive(string $ruleClass): bool
     {
         foreach (static::$container?->getServicesByTag('phpstan.rules.rule') ?? [] as $rule) {
@@ -96,9 +104,12 @@ abstract class PHPStanRuleShould implements Rule
      * @param TNode $node
      * @return list<stdClass>
      */
+    #[Query]
     abstract protected static function detect(Node $node, Scope $scope): array;
 
+    #[Query]
     abstract protected static function main(stdClass $diagnostic): string;
 
+    #[Query]
     abstract protected static function help(stdClass $diagnostic): string;
 }

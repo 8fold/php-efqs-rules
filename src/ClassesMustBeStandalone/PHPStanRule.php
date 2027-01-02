@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ClassesMustBeStandalone;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\ClassesMustBeStandalone\Message;
 
 use Eightfold\EfqsRules\AttributeClass;
@@ -21,6 +22,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class PHPStanRule extends PHPStanRuleMust
 {
     /** @return class-string<Class_> */
+    #[Query]
     protected static function nodeType(): string
     {
         return Class_::class;
@@ -30,6 +32,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param Class_ $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         if (
@@ -53,16 +56,19 @@ final class PHPStanRule extends PHPStanRuleMust
         return $diagnostics;
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }
 
+    #[Query]
     private static function diagnostic(Class_ $node, string $violation): stdClass
     {
         $diagnostic = new stdClass();

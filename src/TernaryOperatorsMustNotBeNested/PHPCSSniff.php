@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\TernaryOperatorsMustNotBeNested;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\TernaryOperatorsMustNotBeNested\Message;
 
 use PHP_CodeSniffer\Files\File;
@@ -30,6 +31,7 @@ use Eightfold\EfqsRules\PHPCSSniffCategory;
  */
 final class PHPCSSniff implements Sniff
 {
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::Operators->value;
@@ -38,11 +40,13 @@ final class PHPCSSniff implements Sniff
     private const string CODE = 'Diagnostic';
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_INLINE_THEN];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): void
     {
         /** @var array<int, TokenArray> $tokens */
@@ -59,6 +63,7 @@ final class PHPCSSniff implements Sniff
      * @param array<int, TokenArray> $tokens
      * @return array<int, true>
      */
+    #[Query]
     private static function nestedOperators(array $tokens): array
     {
         $nested = [];
@@ -131,6 +136,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param array<int, TokenArray> $tokens
      */
+    #[Query]
     private static function isShorthand(array $tokens, int $question): bool
     {
         $position = $question + 1;
@@ -145,6 +151,7 @@ final class PHPCSSniff implements Sniff
      * @param array<int, TokenArray> $tokens
      * @return list<int>
      */
+    #[Query]
     private static function questionsInShorthandValue(array $tokens, int $question): array
     {
         $position = $question + 1;
@@ -197,6 +204,7 @@ final class PHPCSSniff implements Sniff
      * @param array<int, TokenArray> $tokens
      * @return list<int>
      */
+    #[Query]
     private static function questionsInBranch(array $tokens, int $position): array
     {
         $depth = 0;
@@ -242,6 +250,7 @@ final class PHPCSSniff implements Sniff
     /**
      * @param array<int, TokenArray> $tokens
      */
+    #[Query]
     private static function operator(array $tokens, int $ternary): string
     {
         $next = $ternary + 1;

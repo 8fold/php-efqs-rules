@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ConcreteClassesMustBeFinal;
 
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\MagicConstruct;
 use Eightfold\EfqsRules\ConcreteClassesMustBeFinal\Message;
 
 use Eightfold\EfqsRules\ClassesShouldBeFinal\PHPStanRule as ShouldRule;
@@ -24,12 +26,14 @@ final class PHPStanRule extends PHPStanRuleMust
 {
     private static ?Container $container = null;
 
+    #[MagicConstruct]
     public function __construct(?Container $container = null)
     {
         self::$container = $container;
     }
 
     /** @return class-string<Class_> */
+    #[Query]
     protected static function nodeType(): string
     {
         return Class_::class;
@@ -39,6 +43,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param Class_ $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         if (
@@ -59,16 +64,19 @@ final class PHPStanRule extends PHPStanRuleMust
         return [$diagnostic];
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);
     }
 
+    #[Query]
     private static function siblingRuleIsActive(): bool
     {
         foreach (self::$container?->getServicesByTag('phpstan.rules.rule') ?? [] as $rule) {

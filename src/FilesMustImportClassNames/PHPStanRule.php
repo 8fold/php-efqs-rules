@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\FilesMustImportClassNames;
 
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\MagicConstruct;
 use Eightfold\EfqsRules\FilesMustImportClassNames\Message;
 
 use Eightfold\EfqsRules\PHPStanRuleMust;
@@ -58,12 +60,14 @@ final class PHPStanRule extends PHPStanRuleMust
 
     private const array TYPE_FIELDS = ['type', 'returnType'];
 
+    #[MagicConstruct]
     public function __construct(ReflectionProvider $reflectionProvider)
     {
         self::$reflectionProvider = $reflectionProvider;
     }
 
     /** @return class-string<FileNode> */
+    #[Query]
     protected static function nodeType(): string
     {
         return FileNode::class;
@@ -77,6 +81,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param FileNode $node
      * @return list<stdClass>
      */
+    #[Query]
     protected static function detect(Node $node, Scope $scope): array
     {
         $source = file_get_contents($scope->getFile());
@@ -169,6 +174,7 @@ final class PHPStanRule extends PHPStanRuleMust
         return $diagnostics;
     }
 
+    #[Query]
     private static function resolvesToSameNamespaceClass(Name $name, string $namespace): bool
     {
         if ($namespace === '' || self::$reflectionProvider === null) {
@@ -182,6 +188,7 @@ final class PHPStanRule extends PHPStanRuleMust
      * @param array<Node> $nodes
      * @return array<int, true>
      */
+    #[Query]
     private static function classReferenceNames(array $nodes, NodeFinder $finder): array
     {
         $referenceParents = array_merge(
@@ -235,6 +242,7 @@ final class PHPStanRule extends PHPStanRuleMust
     /**
      * @param array<int, true> $references
      */
+    #[Query]
     private static function collectReferenceField(array &$references, Node $parent, string $field): void
     {
         if (property_exists($parent, $field) === false) {
@@ -256,11 +264,13 @@ final class PHPStanRule extends PHPStanRuleMust
         }
     }
 
+    #[Query]
     protected static function main(stdClass $diagnostic): string
     {
         return Message::main($diagnostic);
     }
 
+    #[Query]
     protected static function help(stdClass $diagnostic): string
     {
         return Message::help($diagnostic);

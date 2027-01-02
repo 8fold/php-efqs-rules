@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\ChainedConditionsMustBeOnSeparateLines;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use Eightfold\EfqsRules\ChainedConditionsMustBeOnSeparateLines\Message;
 use Eightfold\EfqsRules\PHPCSSniffCategory;
 use PHP_CodeSniffer\Files\File;
@@ -12,17 +13,20 @@ use stdClass;
 
 final class PHPCSSniff implements Sniff
 {
+    #[Query]
     public static function categoryName(): string
     {
         return PHPCSSniffCategory::ControlStructures->value;
     }
 
     /** @return list<int|string> */
+    #[Query]
     public function register(): array
     {
         return [T_IF, T_ELSEIF];
     }
 
+    #[Query]
     public function process(File $phpcsFile, int $stackPtr): int
     {
         /** @var array<int, array{code:int|string,content:string,line:int,parenthesis_closer?:int}> $tokens */
@@ -92,6 +96,7 @@ final class PHPCSSniff implements Sniff
      * @param array<int, array{code:int|string,content:string,line:int,parenthesis_closer?:int}> $tokens
      * @return array{line:int,text:string}
      */
+    #[Query]
     private static function operand(array $tokens, int $start, int $end): array
     {
         while ($start <= $end && in_array($tokens[$start]['code'], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)) {
@@ -104,6 +109,7 @@ final class PHPCSSniff implements Sniff
         ];
     }
 
+    #[Query]
     private static function logical(int|string $code): ?string
     {
         return match ($code) {

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Configuration;
 
+use Eightfold\EfqsContracts\Callables\Query;
+use Eightfold\EfqsContracts\Callables\Factory;
 use Eightfold\EfqsRules\Configuration\ConventionArtifacts;
 
 use FilesystemIterator;
@@ -76,6 +78,7 @@ PHP;
      * @param array<string, bool> $efqs
      * @return array<string, string> wrapper contents keyed by repository-relative path
      */
+    #[Factory]
     public function render(array $efqs): array
     {
         $wrappers = [];
@@ -109,6 +112,7 @@ PHP;
      * PHPCS's Sniff interface leaves process() untyped, so each sniff's own declaration
      * decides whether the delegator forwards a value.
      */
+    #[Query]
     private function processReturnType(string $sniffClass): string
     {
         $type = (new ReflectionMethod($sniffClass, 'process'))->getReturnType();
@@ -129,6 +133,7 @@ PHP;
      * @param array<string, string> $expected wrapper contents keyed by repository-relative path
      * @return list<string> orphaned wrapper paths, repository-relative and sorted
      */
+    #[Query]
     public function orphans(array $expected, string $repositoryRoot): array
     {
         $directory = $repositoryRoot . '/' . self::SNIFFS_DIRECTORY;
