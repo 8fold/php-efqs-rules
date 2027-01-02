@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
+
 /**
  * @param list<int> $values
  */
+#[StandaloneFunction]
 function compliantLoopHeaders(array $values): void
 {
     foreach ($values as $value) {

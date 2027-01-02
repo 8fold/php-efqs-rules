@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
 use Eightfold\EfqsContracts\AbstractRationale;
 use DateTime;
 use Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPCSSniff;
@@ -26,6 +27,7 @@ abstract class CompliantExtension extends PHPStanRuleMust
  *
  * @return array{PHPStanRule, string, Scope, DateTime, PHPCSSniff|null}
  */
+#[StandaloneFunction]
 function compliantReferences(Scope $scope): array
 {
     // Instantiation uses the imported unqualified name.

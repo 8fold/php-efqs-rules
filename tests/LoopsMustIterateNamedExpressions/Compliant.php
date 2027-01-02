@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
+
 /**
  * @return iterable<int>
  */
+#[StandaloneFunction]
 function namedLoopInputs(bool $continue): iterable
 {
     $values = [4, 5, 6];

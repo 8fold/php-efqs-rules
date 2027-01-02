@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
+
 /** @return list<mixed> */
+#[StandaloneFunction]
 function compliantNestedTernaries(
     bool $isReady,
     bool $hasAccess,

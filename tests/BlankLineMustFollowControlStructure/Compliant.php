@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
 use RuntimeException;
 
+#[StandaloneFunction]
 function followCompliantIfChain(?string $state): void
 {
     if ($state === 'ready') {
@@ -18,6 +20,7 @@ function followCompliantIfChain(?string $state): void
 }
 
 /** @param list<string> $items */
+#[StandaloneFunction]
 function followCompliantLoops(array $items): void
 {
     foreach ($items as $item) {
@@ -42,6 +45,7 @@ function followCompliantLoops(array $items): void
     echo 'loops complete';
 }
 
+#[StandaloneFunction]
 function followCompliantSwitchAndTry(?string $state): void
 {
     switch ($state) {

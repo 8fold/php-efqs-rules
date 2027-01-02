@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\NamespaceOperatorMustNotBeUsed;
 
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
 use DateTime;
 use function strlen;
 use const PHP_INT_MAX;
 
 /** @return list<mixed> */
+#[StandaloneFunction]
 function compliantReferences(): array
 {
     // A class is imported with use and referenced by its unqualified name.

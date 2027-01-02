@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
 use stdClass;
 
 /** @return list<bool|string|list<bool>> */
+#[StandaloneFunction]
 function compliantCases(
     object $subject,
     bool $isReady,
