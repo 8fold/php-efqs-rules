@@ -181,6 +181,7 @@ We also adopt all 5 sets of [Spaze disallowed function calls](https://github.com
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
+| Callables Must Declare Valid Type | internal | unavailable | available |
 | [Classes Must Be Standalone](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustBeStandalone/instructions.md) ([details](#classes-must-be-standalone)) | available | available | available |
 | [Classes Must Not Extend Other Classes](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesMustNotExtendOtherClasses/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](https://github.com/8fold/efqs-agents/blob/main/conventions/ClassesShouldBeFinal/instructions.md) ([details](#classes-should-be-final)) | available | available | available |
