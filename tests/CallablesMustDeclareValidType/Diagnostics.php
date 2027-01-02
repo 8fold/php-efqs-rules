@@ -18,9 +18,11 @@ final class Diagnostics
     public static function all(): array
     {
         return [
-            self::diagnostic(11, 'function', 'invalidStandalonePredicate', 'Predicate', 'ReturnBool'),
-            self::diagnostic(20, 'method', 'label', 'Predicate', 'ReturnBool', 'Noncompliant'),
-            self::diagnostic(27, 'method', 'store', 'Command', 'ReturnVoid', 'Noncompliant'),
+            self::diagnostic(12, 'function', 'invalidStandalonePredicate', 'Predicate', 'ReturnBool'),
+            self::diagnostic(19, 'function', 'invalidMagicFunction', 'MagicToString', 'MagicMethodName'),
+            self::diagnostic(28, 'method', 'label', 'Predicate', 'ReturnBool', 'Noncompliant'),
+            self::diagnostic(35, 'method', 'store', 'Command', 'ReturnVoid', 'Noncompliant'),
+            self::diagnostic(42, 'method', '__get', 'MagicToString', 'MagicMethodName', 'Noncompliant'),
         ];
     }
 
@@ -42,6 +44,9 @@ final class Diagnostics
         $diagnostic->constraint = $constraint;
         $diagnostic->level = 'MUST';
         $diagnostic->evidence = 'the native return type is `string`';
+        if ($constraint === 'MagicMethodName') {
+            $diagnostic->evidence = 'the declared callable is not method `__toString()`';
+        }
 
         return $diagnostic;
     }
