@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\TernaryConditionsMustBeInParentheses;
 
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
 use DateTimeImmutable;
 use stdClass;
 
 /** @return list<mixed> */
+#[StandaloneFunction]
 function compliantCases(
     object $subject,
     ?DateTimeImmutable $when,

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\CallablesMustDeclareType;
 
+use Eightfold\EfqsContracts\Callables\Factory;
 use stdClass;
 
 /**
@@ -13,6 +14,7 @@ use stdClass;
 final class Diagnostics
 {
     /** @return list<stdClass> */
+    #[Factory]
     public static function all(): array
     {
         return [
@@ -29,6 +31,7 @@ final class Diagnostics
         ];
     }
 
+    #[Factory]
     private static function diagnostic(int $line, string $kind, string $name, string $className = ''): stdClass
     {
         $diagnostic = new stdClass();

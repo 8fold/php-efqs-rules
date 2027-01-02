@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
+
 /**
  * @param list<int> $values
  * @return iterable<int>
  */
+#[StandaloneFunction]
 function compliantFlatLoops(array $values): iterable
 {
     foreach ($values as $value) {
@@ -21,6 +24,7 @@ function compliantFlatLoops(array $values): iterable
  * @param list<int> $values
  * @return iterable<int>
  */
+#[StandaloneFunction]
 function compliantDelegatedLoops(array $values): iterable
 {
     foreach ($values as $value) {
@@ -32,6 +36,7 @@ function compliantDelegatedLoops(array $values): iterable
  * @param list<int> $values
  * @return iterable<int>
  */
+#[StandaloneFunction]
 function valuesFor(int $value, array $values): iterable
 {
     foreach ($values as $other) {
@@ -42,6 +47,7 @@ function valuesFor(int $value, array $values): iterable
 /**
  * @param list<int> $values
  */
+#[StandaloneFunction]
 function compliantCallableBoundary(array $values): int
 {
     $callbacks = [];

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\MagicMethodsMustNotBeCalledDirectly;
 
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
 use Eightfold\EfqsRules\Tests\MagicMethodsMustNotBeCalledDirectly\CompliantMagicMethodsTarget;
 
 /**
  * @return list<mixed>
  */
+#[StandaloneFunction]
 function compliantMagicMethodConstructs(): array
 {
     $object = new CompliantMagicMethodsTarget();

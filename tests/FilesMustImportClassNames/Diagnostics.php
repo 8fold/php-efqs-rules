@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\FilesMustImportClassNames;
 
+use Eightfold\EfqsContracts\Callables\Factory;
 use DateTime;
 use Eightfold\EfqsRules\FilesMustImportClassNames\Message;
 use Eightfold\EfqsRules\FilesMustImportClassNames\PHPStanRule;
@@ -23,6 +24,7 @@ final class Diagnostics
      *
      * @return list<stdClass>
      */
+    #[Factory]
     public static function noncompliant(): array
     {
         return [
@@ -57,6 +59,7 @@ final class Diagnostics
         ];
     }
 
+    #[Factory]
     private static function diagnostic(int $line, int $column, string $operand): stdClass
     {
         $diagnostic = new stdClass();

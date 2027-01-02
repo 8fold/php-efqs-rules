@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsRules\Tests\FilesMustNotGroupImportedClassNames;
 
 // Each imported class name gets its own use declaration.
+use Eightfold\EfqsContracts\Callables\StandaloneFunction;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
 
@@ -14,6 +15,7 @@ use function implode;
 /**
  * @return list<string>
  */
+#[StandaloneFunction]
 function compliantCases(): array
 {
     return [

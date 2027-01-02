@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsRules\Tests\LogicalOperandsMustBeInParentheses;
 
+use Eightfold\EfqsContracts\Callables\Factory;
 use stdClass;
 
 /**
@@ -19,6 +20,7 @@ final class Diagnostics
      *
      * @return list<stdClass>
      */
+    #[Factory]
     public static function noncompliant(): array
     {
         return [
@@ -35,6 +37,7 @@ final class Diagnostics
         ];
     }
 
+    #[Factory]
     private static function diagnostic(
         int $line,
         int $column,
